@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu -->
+    <menuitem id="menu_yoga_studio_root"
+              name="Yoga Studio"
+              sequence="15"/>
+
+    <!-- Members Menu -->
+    <menuitem id="menu_yoga_members"
+              name="Members"
+              parent="menu_yoga_studio_root"
+              action="action_yoga_members"
+              sequence="10"/>
+
+    <!-- Passes / Wallet Menu -->
+    <menuitem id="menu_yoga_passes"
+              name="Dompet Kuota (Passes)"
+              parent="menu_yoga_studio_root"
+              action="action_yoga_member_pass"
+              sequence="20"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_yoga_configuration"
+              name="Konfigurasi"
+              parent="menu_yoga_studio_root"
+              groups="group_yoga_frontdesk"
+              sequence="90"/>
+
+    <menuitem id="menu_yoga_studio_room"
+              name="Ruangan Studio"
+              parent="menu_yoga_configuration"
+              action="action_yoga_studio_room"
+              sequence="10"/>
+
+    <menuitem id="menu_yoga_class_type"
+              name="Jenis Kelas"
+              parent="menu_yoga_configuration"
+              action="action_yoga_class_type"
+              sequence="20"/>
+
+    <menuitem id="menu_yoga_pass_products"
+              name="Katalog Paket Yoga"
+              parent="menu_yoga_configuration"
+              action="action_yoga_pass_products"
+              sequence="30"/>
+</odoo>

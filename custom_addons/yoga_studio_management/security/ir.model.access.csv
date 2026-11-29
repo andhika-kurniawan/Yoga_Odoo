@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_yoga_studio_room_user,yoga.studio.room.user,model_yoga_studio_room,base.group_user,1,0,0,0
+access_yoga_studio_room_frontdesk,yoga.studio.room.frontdesk,model_yoga_studio_room,group_yoga_frontdesk,1,1,1,0
+access_yoga_studio_room_manager,yoga.studio.room.manager,model_yoga_studio_room,group_yoga_manager,1,1,1,1
+access_yoga_class_type_user,yoga.class.type.user,model_yoga_class_type,base.group_user,1,0,0,0
+access_yoga_class_type_frontdesk,yoga.class.type.frontdesk,model_yoga_class_type,group_yoga_frontdesk,1,1,1,0
+access_yoga_class_type_manager,yoga.class.type.manager,model_yoga_class_type,group_yoga_manager,1,1,1,1
+access_yoga_member_pass_user,yoga.member.pass.user,model_yoga_member_pass,base.group_user,1,0,0,0
+access_yoga_member_pass_frontdesk,yoga.member.pass.frontdesk,model_yoga_member_pass,group_yoga_frontdesk,1,1,1,0
+access_yoga_member_pass_finance,yoga.member.pass.finance,model_yoga_member_pass,group_yoga_finance,1,0,0,0
+access_yoga_member_pass_manager,yoga.member.pass.manager,model_yoga_member_pass,group_yoga_manager,1,1,1,1
+access_yoga_freeze_pass_wizard_user,yoga.freeze.pass.wizard.user,model_yoga_freeze_pass_wizard,group_yoga_frontdesk,1,1,1,1

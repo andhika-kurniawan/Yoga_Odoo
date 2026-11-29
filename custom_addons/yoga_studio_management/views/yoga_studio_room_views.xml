@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_yoga_studio_room_list" model="ir.ui.view">
+        <field name="name">yoga.studio.room.list</field>
+        <field name="model">yoga.studio.room</field>
+        <field name="arch" type="xml">
+            <list string="Ruangan Studio">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="room_type"/>
+                <field name="max_capacity"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_yoga_studio_room_form" model="ir.ui.view">
+        <field name="name">yoga.studio.room.form</field>
+        <field name="model">yoga.studio.room</field>
+        <field name="arch" type="xml">
+            <form string="Ruangan Studio">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="mis. Main Shala Studio A"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" placeholder="mis. RM-A"/>
+                            <field name="room_type"/>
+                            <field name="max_capacity"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Perlengkapan Studio" name="equipment">
+                            <field name="equipment_notes" placeholder="Catatan jumlah matras, hammock, bolster, balok, dll..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_yoga_studio_room" model="ir.actions.act_window">
+        <field name="name">Ruangan Studio</field>
+        <field name="res_model">yoga.studio.room</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tambahkan Ruangan Studio Yoga Pertama Anda
+            </p>
+            <p>
+                Definisikan ruangan beserta kapasitas maksimal matras atau hammock untuk mencegah overbooking.
+            </p>
+        </field>
+    </record>
+</odoo>

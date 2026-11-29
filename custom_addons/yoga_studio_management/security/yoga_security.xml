@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Category for Yoga Studio RBAC -->
+        <record id="module_category_yoga_studio" model="ir.module.category">
+            <field name="name">Yoga Studio Management</field>
+            <field name="description">Hak akses operasional Studio Yoga (PRD 5.2)</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- Role 1: Instruktur Yoga -->
+        <record id="group_yoga_instructor" model="res.groups">
+            <field name="name">Instruktur Yoga</field>
+            <field name="category_id" ref="module_category_yoga_studio"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Dapat melihat jadwal mengajar, daftar peserta kelas, catatan cedera peserta di kelasnya, dan rekap komisi sendiri.</field>
+        </record>
+
+        <!-- Role 2: Admin Operasional / Front Desk -->
+        <record id="group_yoga_frontdesk" model="res.groups">
+            <field name="name">Admin / Front Desk</field>
+            <field name="category_id" ref="module_category_yoga_studio"/>
+            <field name="implied_ids" eval="[(4, ref('group_yoga_instructor'))]"/>
+            <field name="comment">Dapat mengelola profil member, jadwal kelas, booking, check-in console, dan penjualan paket.</field>
+        </record>
+
+        <!-- Role 3: Akuntan / Finance -->
+        <record id="group_yoga_finance" model="res.groups">
+            <field name="name">Akuntan / Finance</field>
+            <field name="category_id" ref="module_category_yoga_studio"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Akses baca ke dompet kuota, jadwal, rekonsiliasi penjualan, dan proses payroll komisi instruktur.</field>
+        </record>
+
+        <!-- Role 4: Owner / Studio Manager -->
+        <record id="group_yoga_manager" model="res.groups">
+            <field name="name">Owner / Studio Manager</field>
+            <field name="category_id" ref="module_category_yoga_studio"/>
+            <field name="implied_ids" eval="[(4, ref('group_yoga_frontdesk')), (4, ref('group_yoga_finance'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Akses penuh CRUD, freeze/adjust kuota, override penalti, dan persetujuan skema komisi.</field>
+        </record>
+    </data>
+</odoo>

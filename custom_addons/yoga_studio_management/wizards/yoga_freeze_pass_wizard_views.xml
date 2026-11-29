@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_yoga_freeze_pass_wizard_form" model="ir.ui.view">
+        <field name="name">yoga.freeze.pass.wizard.form</field>
+        <field name="model">yoga.freeze.pass.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cuti / Freeze Paket Yoga">
+                <sheet>
+                    <p class="text-muted">
+                        Membekukan paket akan menunda sisa masa aktif dan memperpanjang tanggal kedaluwarsa secara otomatis.
+                    </p>
+                    <group>
+                        <field name="pass_id"/>
+                        <field name="freeze_days"/>
+                        <field name="reason"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Konfirmasi Freeze" name="action_confirm_freeze" type="object" class="btn-warning"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_yoga_freeze_pass_wizard" model="ir.actions.act_window">
+        <field name="name">Freeze / Cuti Paket</field>
+        <field name="res_model">yoga.freeze.pass.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

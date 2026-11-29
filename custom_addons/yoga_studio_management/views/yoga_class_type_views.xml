@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_yoga_class_type_list" model="ir.ui.view">
+        <field name="name">yoga.class.type.list</field>
+        <field name="model">yoga.class.type</field>
+        <field name="arch" type="xml">
+            <list string="Jenis Kelas Yoga">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="level"/>
+                <field name="duration_minutes"/>
+                <field name="base_session_fee"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_yoga_class_type_form" model="ir.ui.view">
+        <field name="name">yoga.class.type.form</field>
+        <field name="model">yoga.class.type</field>
+        <field name="arch" type="xml">
+            <form string="Jenis Kelas Yoga">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="mis. Morning Vinyasa Flow"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Informasi Kelas">
+                            <field name="code" placeholder="mis. VIN-01"/>
+                            <field name="category"/>
+                            <field name="level"/>
+                            <field name="duration_minutes"/>
+                            <field name="minimum_quorum"/>
+                        </group>
+                        <group string="Remunerasi &amp; Tampilan">
+                            <field name="base_session_fee"/>
+                            <field name="required_equipment" placeholder="mis. Matras, 2 Yoga Blocks"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Deskripsi Kelas" name="description">
+                            <field name="description" placeholder="Deskripsi kelas yang akan tampil di Portal Member..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_yoga_class_type" model="ir.actions.act_window">
+        <field name="name">Jenis Kelas Yoga</field>
+        <field name="res_model">yoga.class.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat Master Jenis Kelas Yoga
+            </p>
+            <p>
+                Atur kategori kelas (Regular, Aerial, Private), durasi default, dan tarif dasar mengajar instruktur.
+            </p>
+        </field>
+    </record>
+</odoo>

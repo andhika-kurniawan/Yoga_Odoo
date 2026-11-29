@@ -1,0 +1,32 @@
+# ==============================================================================
+# TEMPLATE KONFIGURASI ODOO DENGAN SUPABASE POSTGRESQL
+# Salin file ini menjadi 'config/odoo.conf' dan isi password Supabase Anda.
+# ==============================================================================
+
+[options]
+; --- KONEKSI DATABASE SUPABASE ---
+; Masukkan host Supabase Anda (Port 5432 Direct Connection / Session Pooler)
+; Contoh host: db.abcdefghijklmno.supabase.co
+db_host = db.YOUR_SUPABASE_PROJECT_REF.supabase.co
+db_port = 5432
+db_user = postgres
+db_password = YOUR_SUPABASE_DB_PASSWORD
+db_name = postgres
+db_sslmode = require
+
+; Kunci database agar Odoo tidak membuka selector dan tidak mencoba CREATE DATABASE
+list_db = False
+
+; --- PATH ADDONS ---
+; Letak folder addons kustom ERP Yoga kita
+addons_path = /Users/andikakurniawan/Yoga_Odoo/odoo/addons,/Users/andikakurniawan/Yoga_Odoo/custom_addons
+
+; --- NETWORK & PORTS ---
+http_port = 8069
+longpolling_port = 8072
+
+; --- PERFORMA & LOGGING ---
+workers = 0
+limit_time_cpu = 120
+limit_time_real = 240
+log_level = info

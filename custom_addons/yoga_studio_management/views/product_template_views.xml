@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_yoga_inherit" model="ir.ui.view">
+        <field name="name">product.template.form.yoga.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-block">
+                    <field name="is_yoga_pass"/>
+                    <label for="is_yoga_pass" string="Paket Sesi Yoga (Pass)"/>
+                </span>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Yoga Pass Settings" name="yoga_pass_settings" invisible="not is_yoga_pass">
+                    <group>
+                        <group string="Konfigurasi Kuota &amp; Masa Berlaku">
+                            <field name="session_credits"/>
+                            <field name="validity_days"/>
+                            <field name="activation_rule"/>
+                        </group>
+                        <group string="Batasan Kelas &amp; Kebijakan Cuti">
+                            <field name="allowed_class_type_ids" widget="many2many_tags" placeholder="Semua Kelas (All-Access)"/>
+                            <field name="max_freeze_days"/>
+                            <field name="max_freeze_count"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_yoga_pass_products" model="ir.actions.act_window">
+        <field name="name">Katalog Paket Yoga Pass</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_yoga_pass', '=', True)]</field>
+        <field name="context">{'default_is_yoga_pass': True, 'default_type': 'service'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat Paket Yoga Pass Pertama Anda
+            </p>
+            <p>
+                Konfigurasikan jumlah kuota pertemuan (misal: 10 sesi), masa aktif (60 hari), dan jenis kelas yang diizinkan.
+            </p>
+        </field>
+    </record>
+</odoo>
