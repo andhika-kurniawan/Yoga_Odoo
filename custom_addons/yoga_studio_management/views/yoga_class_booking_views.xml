@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_yoga_class_booking_list" model="ir.ui.view">
+        <field name="name">yoga.class.booking.list</field>
+        <field name="model">yoga.class.booking</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Booking &amp; Check-in Console"
+                  decoration-success="state == 'attended'"
+                  decoration-warning="state == 'waitlisted' or (state == 'booked' and has_medical_alert)"
+                  decoration-danger="state in ('late_cancelled', 'no_show')"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="session_start"/>
+                <field name="session_id"/>
+                <field name="room_id"/>
+                <field name="partner_id"/>
+                <field name="partner_mobile"/>
+                <field name="has_medical_alert" widget="boolean_favorite" readonly="1" string="Alert Cedera!"/>
+                <field name="pass_id"/>
+                <field name="checkin_datetime"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'booked'"
+                       decoration-warning="state == 'waitlisted'"
+                       decoration-success="state == 'attended'"
+                       decoration-danger="state in ('late_cancelled', 'no_show')"/>
+                <button name="action_checkin" string="Check-in" type="object" class="btn-primary"
+                        icon="fa-check-circle" invisible="state != 'booked'"/>
+                <button name="action_cancel_booking" string="Batal" type="object" class="btn-secondary"
+                        icon="fa-times-circle" invisible="state not in ('booked', 'waitlisted')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_yoga_class_booking_form" model="ir.ui.view">
+        <field name="name">yoga.class.booking.form</field>
+        <field name="model">yoga.class.booking</field>
+        <field name="arch" type="xml">
+            <form string="Booking Kelas Yoga">
+                <header>
+                    <button name="action_checkin" string="Check-in (Hadir)" type="object" class="btn-primary" invisible="state != 'booked'"/>
+                    <button name="action_cancel_booking" string="Batalkan Booking" type="object" class="btn-warning"
+                            invisible="state not in ('booked', 'waitlisted')"
+                            confirm="Pembatalan di bawah batas waktu (default 6 jam) akan dianggap Late Cancel dan memotong 1 kuota. Lanjutkan?"/>
+                    <button name="action_override_refund" string="Override Refund Kuota (Manager)" type="object" class="btn-info"
+                            groups="yoga_studio_management.group_yoga_manager"
+                            invisible="state not in ('late_cancelled', 'no_show')"
+                            confirm="Kembalikan 1 kuota yang hangus ke Dompet Kuota Member?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="booked,attended,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not has_medical_alert">
+                        <strong>PERHATIAN MEDIS / CEDERA!</strong>
+                        <span invisible="not injury_low_back"> [Low Back Pain] </span>
+                        <span invisible="not injury_knee"> [Knee Injury] </span>
+                        <span invisible="not injury_wrist"> [Wrist Sensitive] </span>
+                        <span invisible="not pregnancy"> [Pregnancy] </span>
+                        <div class="mt-1">
+                            <field name="medical_notes" readonly="1"/>
+                        </div>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Detail Peserta &amp; Kuota">
+                            <field name="partner_id" readonly="id"/>
+                            <field name="partner_mobile"/>
+                            <field name="partner_phone"/>
+                            <field name="pass_id"/>
+                        </group>
+                        <group string="Detail Sesi &amp; Kehadiran">
+                            <field name="session_id" readonly="id" domain="[('state', 'in', ('open', 'full', 'in_progress'))]"/>
+                            <field name="class_type_id"/>
+                            <field name="room_id"/>
+                            <field name="effective_instructor_id"/>
+                            <field name="session_start"/>
+                            <field name="booking_datetime"/>
+                            <field name="checkin_datetime"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_yoga_class_booking_search" model="ir.ui.view">
+        <field name="name">yoga.class.booking.search</field>
+        <field name="model">yoga.class.booking</field>
+        <field name="arch" type="xml">
+            <search string="Cari Booking / Check-in">
+                <field name="name"/>
+                <field name="partner_id" string="Member / Nama"/>
+                <field name="partner_mobile" string="No. WhatsApp"/>
+                <field name="partner_phone" string="No. Telepon"/>
+                <field name="session_id"/>
+                <separator/>
+                <filter name="filter_booked" string="Siap Check-in (Booked)" domain="[('state', '=', 'booked')]"/>
+                <filter name="filter_waitlist" string="Antrean Waitlist" domain="[('state', '=', 'waitlisted')]"/>
+                <filter name="filter_attended" string="Sudah Hadir (Attended)" domain="[('state', '=', 'attended')]"/>
+                <filter name="filter_today" string="Jadwal Hari Ini"
+                        domain="[('session_start', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')), ('session_start', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Sesi Kelas" name="group_session" context="{'group_by': 'session_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Member" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action: Front Desk Check-in Console -->
+    <record id="action_yoga_checkin_console" model="ir.actions.act_window">
+        <field name="name">Front Desk Check-in Console</field>
+        <field name="res_model">yoga.class.booking</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_booked': 1, 'search_default_filter_today': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada peserta yang siap check-in hari ini
+            </p>
+            <p>
+                Cari nama atau nomor WhatsApp member di kotak pencarian, periksa peringatan cedera, lalu klik Check-in.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action: All Bookings -->
+    <record id="action_yoga_class_booking_all" model="ir.actions.act_window">
+        <field name="name">Semua Booking &amp; Waitlist</field>
+        <field name="res_model">yoga.class.booking</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

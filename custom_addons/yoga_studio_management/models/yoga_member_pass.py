@@ -1,6 +1,6 @@
 from datetime import timedelta
 from odoo import api, fields, models, _
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 
 
 class YogaMemberPass(models.Model):
@@ -159,18 +159,18 @@ class YogaMemberPass(models.Model):
     # FEFO (FIRST-EXPIRED, FIRST-OUT) ENGINE & WALLET OPERATIONS (PRD 3.2.B)
     # =========================================================================
     @api.model
-    def get_fefo_pass_for_member(self, partner_id, class_type_id=None):
+    def get_fefo_pass_for_member(self, partner_id, class_type_id=None, target_date=None):
         """
         Mencari paket aktif milik member yang memiliki sisa kuota,
-        masih berlaku, mendukung tipe kelas yang dipesan,
+        masih berlaku hingga target_date (tanggal kelas), mendukung tipe kelas yang dipesan,
         dan diurutkan berdasarkan expiry_date ASC (FEFO).
         """
-        today = fields.Date.context_today(self)
+        check_date = fields.Date.to_date(target_date) if target_date else fields.Date.context_today(self)
         domain = [
             ("partner_id", "=", partner_id),
             ("state", "=", "active"),
             ("remaining_credits", ">", 0),
-            ("expiry_date", ">=", today),
+            ("expiry_date", ">=", check_date),
         ]
         passes = self.search(domain, order="expiry_date asc, id asc")
         if not class_type_id:

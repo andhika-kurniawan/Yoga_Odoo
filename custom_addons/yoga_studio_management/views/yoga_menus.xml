@@ -5,19 +5,52 @@
               name="Yoga Studio"
               sequence="15"/>
 
+    <!-- Front Desk Check-in Console -->
+    <menuitem id="menu_yoga_checkin_console"
+              name="Check-in Console"
+              parent="menu_yoga_studio_root"
+              action="action_yoga_checkin_console"
+              groups="group_yoga_instructor"
+              sequence="5"/>
+
+    <!-- Schedule & Booking Parent Menu -->
+    <menuitem id="menu_yoga_schedule_root"
+              name="Jadwal &amp; Booking"
+              parent="menu_yoga_studio_root"
+              sequence="10"/>
+
+    <menuitem id="menu_yoga_class_session"
+              name="Jadwal Sesi Kelas"
+              parent="menu_yoga_schedule_root"
+              action="action_yoga_class_session"
+              sequence="10"/>
+
+    <menuitem id="menu_yoga_schedule_generator"
+              name="Generate Jadwal Massal"
+              parent="menu_yoga_schedule_root"
+              action="action_yoga_schedule_generator_wizard"
+              groups="group_yoga_frontdesk"
+              sequence="20"/>
+
+    <menuitem id="menu_yoga_class_booking_all"
+              name="Semua Booking &amp; Waitlist"
+              parent="menu_yoga_schedule_root"
+              action="action_yoga_class_booking_all"
+              sequence="30"/>
+
     <!-- Members Menu -->
     <menuitem id="menu_yoga_members"
               name="Members"
               parent="menu_yoga_studio_root"
               action="action_yoga_members"
-              sequence="10"/>
+              sequence="20"/>
 
     <!-- Passes / Wallet Menu -->
     <menuitem id="menu_yoga_passes"
               name="Dompet Kuota (Passes)"
               parent="menu_yoga_studio_root"
               action="action_yoga_member_pass"
-              sequence="20"/>
+              sequence="30"/>
 
     <!-- Configuration Menu -->
     <menuitem id="menu_yoga_configuration"
@@ -43,4 +76,10 @@
               parent="menu_yoga_configuration"
               action="action_yoga_pass_products"
               sequence="30"/>
+
+    <menuitem id="menu_yoga_instructors"
+              name="Instruktur Yoga"
+              parent="menu_yoga_configuration"
+              action="action_yoga_instructors"
+              sequence="40"/>
 </odoo>

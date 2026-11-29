@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_yoga" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.yoga</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Yoga Studio" string="Yoga Studio" name="yoga_studio_management" groups="yoga_studio_management.group_yoga_manager">
+                    <block title="Kebijakan Booking &amp; Pembatalan" name="yoga_booking_policy">
+                        <setting id="yoga_cancellation_window" help="Batas minimal pembatalan gratis sebelum kelas dimulai (default 6 jam).">
+                            <field name="yoga_cancellation_window_hours"/>
+                        </setting>
+                        <setting id="yoga_waitlist_hold" help="Wajibkan validasi saldo kuota saat member masuk ke daftar tunggu (Waitlist).">
+                            <field name="yoga_hold_waitlist_credit"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

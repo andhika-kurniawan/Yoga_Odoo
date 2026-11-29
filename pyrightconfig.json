@@ -1,0 +1,14 @@
+{
+    "extraPaths": [
+        ".odoo_lib",
+        "custom_addons"
+    ],
+    "exclude": [
+        ".odoo_lib",
+        "**/__pycache__"
+    ],
+    "typeCheckingMode": "off",
+    "reportMissingImports": "warning",
+    "reportMissingModuleSource": "none",
+    "pythonVersion": "3.12"
+}

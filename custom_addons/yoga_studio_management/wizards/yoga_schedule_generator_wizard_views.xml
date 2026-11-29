@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_yoga_schedule_generator_wizard_form" model="ir.ui.view">
+        <field name="name">yoga.schedule.generator.wizard.form</field>
+        <field name="model">yoga.schedule.generator.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generator Jadwal Kelas Berulang">
+                <sheet>
+                    <group>
+                        <group string="Detail Kelas &amp; Pengajar">
+                            <field name="class_type_id"/>
+                            <field name="room_id"/>
+                            <field name="instructor_id"/>
+                        </group>
+                        <group string="Rentang Tanggal &amp; Jam">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="start_hour" widget="float_time"/>
+                            <field name="auto_open"/>
+                            <field name="skip_conflicts"/>
+                        </group>
+                    </group>
+                    <group string="Pilih Hari Pengulangan">
+                        <group>
+                            <field name="mon"/>
+                            <field name="tue"/>
+                            <field name="wed"/>
+                            <field name="thu"/>
+                        </group>
+                        <group>
+                            <field name="fri"/>
+                            <field name="sat"/>
+                            <field name="sun"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Generate Jadwal" name="action_generate_sessions" type="object" class="btn-primary"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_yoga_schedule_generator_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Jadwal Massal</field>
+        <field name="res_model">yoga.schedule.generator.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -10,3 +10,11 @@ access_yoga_member_pass_frontdesk,yoga.member.pass.frontdesk,model_yoga_member_p
 access_yoga_member_pass_finance,yoga.member.pass.finance,model_yoga_member_pass,group_yoga_finance,1,0,0,0
 access_yoga_member_pass_manager,yoga.member.pass.manager,model_yoga_member_pass,group_yoga_manager,1,1,1,1
 access_yoga_freeze_pass_wizard_user,yoga.freeze.pass.wizard.user,model_yoga_freeze_pass_wizard,group_yoga_frontdesk,1,1,1,1
+access_yoga_class_session_instructor,yoga.class.session.instructor,model_yoga_class_session,group_yoga_instructor,1,0,0,0
+access_yoga_class_session_frontdesk,yoga.class.session.frontdesk,model_yoga_class_session,group_yoga_frontdesk,1,1,1,0
+access_yoga_class_session_finance,yoga.class.session.finance,model_yoga_class_session,group_yoga_finance,1,0,0,0
+access_yoga_class_session_manager,yoga.class.session.manager,model_yoga_class_session,group_yoga_manager,1,1,1,1
+access_yoga_class_booking_instructor,yoga.class.booking.instructor,model_yoga_class_booking,group_yoga_instructor,1,1,0,0
+access_yoga_class_booking_frontdesk,yoga.class.booking.frontdesk,model_yoga_class_booking,group_yoga_frontdesk,1,1,1,0
+access_yoga_class_booking_manager,yoga.class.booking.manager,model_yoga_class_booking,group_yoga_manager,1,1,1,1
+access_yoga_schedule_generator_wizard_frontdesk,yoga.schedule.generator.wizard.frontdesk,model_yoga_schedule_generator_wizard,group_yoga_frontdesk,1,1,1,1
