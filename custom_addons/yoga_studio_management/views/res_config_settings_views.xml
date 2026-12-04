@@ -15,6 +15,36 @@
                             <field name="yoga_hold_waitlist_credit"/>
                         </setting>
                     </block>
+                    <block title="Aturan Komisi Instruktur (3-Lapis)" name="yoga_commission_policy">
+                        <setting id="yoga_commission_noshow" help="Jika aktif, peserta Late Cancel/No-Show ikut dihitung dalam bonus headcount.">
+                            <field name="yoga_commission_include_noshow"/>
+                        </setting>
+                        <setting id="yoga_commission_quorum" help="Aturan pembayaran fee sesi apabila jumlah peserta di bawah kuorum minimal kelas.">
+                            <field name="yoga_commission_pay_below_quorum"/>
+                        </setting>
+                    </block>
+                    <block title="Integrasi WhatsApp Gateway" name="yoga_whatsapp_gateway">
+                        <setting id="yoga_wa_enabled_setting" help="Aktifkan pengiriman API WhatsApp ke penyedia layanan (Fonnte / Wati / Meta Cloud API).">
+                            <field name="yoga_wa_enabled"/>
+                            <div class="content-group mt-2" invisible="not yoga_wa_enabled">
+                                <div class="row mt-1">
+                                    <label for="yoga_wa_provider" class="col-lg-4 o_light_label"/>
+                                    <field name="yoga_wa_provider"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="yoga_wa_api_url" class="col-lg-4 o_light_label"/>
+                                    <field name="yoga_wa_api_url" placeholder="https://api.fonnte.com/send"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="yoga_wa_api_token" class="col-lg-4 o_light_label"/>
+                                    <field name="yoga_wa_api_token" password="True"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="yoga_portal_url_setting" help="Link Portal Member yang disisipkan pada pesan WhatsApp.">
+                            <field name="yoga_portal_url"/>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

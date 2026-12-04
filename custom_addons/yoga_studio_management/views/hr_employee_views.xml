@@ -13,6 +13,10 @@
                             <field name="yoga_instructor_level" invisible="not is_yoga_instructor"/>
                             <field name="yoga_employment_type" invisible="not is_yoga_instructor"/>
                         </group>
+                        <group string="Kompensasi 3-Lapis" invisible="not is_yoga_instructor">
+                            <field name="yoga_base_salary"/>
+                            <field name="yoga_session_fee_multiplier"/>
+                        </group>
                     </group>
                 </page>
             </xpath>

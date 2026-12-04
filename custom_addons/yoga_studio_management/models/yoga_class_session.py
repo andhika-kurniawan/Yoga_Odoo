@@ -119,6 +119,12 @@ class YogaClassSession(models.Model):
         tracking=True,
         index=True,
     )
+    commission_line_id = fields.Many2one(
+        comodel_name="yoga.instructor.commission.line",
+        string="Baris Komisi Instruktur",
+        readonly=True,
+        copy=False,
+    )
     color = fields.Integer(related="class_type_id.color", store=True)
 
     _sql_constraints = [
@@ -254,6 +260,15 @@ class YogaClassSession(models.Model):
             self.message_post(
                 body=_("Member %s otomatis naik dari Waitlist ke daftar peserta (Booked).") % wl.partner_id.name
             )
+            dt_local = fields.Datetime.context_timestamp(self, self.start_datetime)
+            self.env["yoga.whatsapp.log"].send_trigger_message(
+                "WA-04",
+                wl.partner_id,
+                {
+                    "class_name": self.class_type_id.name,
+                    "class_datetime": dt_local.strftime("%d %b %Y %H:%M"),
+                },
+            )
             return wl
         return False
 
@@ -271,10 +286,16 @@ class YogaClassSession(models.Model):
 
     def action_complete(self):
         """
-        Penutupan sesi (PRD 3.2.C & 4.3):
+        Penutupan sesi (PRD 3.2.C, 4.3, & 4.4):
         - Peserta yang masih berstatus Booked otomatis ditandai No-Show dan kuotanya hangus.
         - Sisa antrean Waitlist dibatalkan tanpa pemotongan kuota.
+        - Menghasilkan baris komisi instruktur 3-lapis secara otomatis.
         """
+        params = self.env["ir.config_parameter"].sudo()
+        include_noshow = params.get_param("yoga_studio_management.commission_include_noshow", "False") == "True"
+        pay_below_quorum = params.get_param("yoga_studio_management.commission_pay_below_quorum", "True") == "True"
+        CommissionLine = self.env["yoga.instructor.commission.line"]
+
         for rec in self:
             if rec.state not in ("open", "full", "in_progress"):
                 raise UserError(_("Sesi harus berstatus Open/Full/In Progress untuk diselesaikan."))
@@ -291,20 +312,59 @@ class YogaClassSession(models.Model):
                 waitlist_bookings.write({"state": "cancelled"})
 
             rec.state = "completed"
+
+            # Hitung Komisi Instruktur Otomatis (PRD 4.4)
+            if not rec.commission_line_id and rec.effective_instructor_id:
+                if include_noshow:
+                    valid_states = ("attended", "late_cancelled", "no_show")
+                else:
+                    valid_states = ("attended",)
+                headcount_valid = len(rec.booking_ids.filtered(lambda b: b.state in valid_states))
+
+                base_fee = (rec.class_type_id.base_session_fee or 0.0) * (
+                    rec.effective_instructor_id.yoga_session_fee_multiplier or 1.0
+                )
+                quorum = rec.class_type_id.minimum_quorum or 0
+                if not pay_below_quorum and quorum > 0 and headcount_valid < quorum:
+                    base_fee = base_fee * (headcount_valid / float(quorum))
+
+                headcount_bonus = CommissionLine.compute_tiered_bonus(headcount_valid)
+                session_dt_local = fields.Datetime.context_timestamp(rec, rec.start_datetime)
+                comm_line = CommissionLine.create({
+                    "session_id": rec.id,
+                    "instructor_id": rec.effective_instructor_id.id,
+                    "session_date": session_dt_local.date(),
+                    "class_type_id": rec.class_type_id.id,
+                    "headcount_valid": headcount_valid,
+                    "base_session_fee": base_fee,
+                    "headcount_bonus": headcount_bonus,
+                })
+                rec.commission_line_id = comm_line.id
+
             rec.message_post(
                 body=_("Sesi kelas selesai. Total hadir: %s peserta, No-Show: %s peserta.")
                 % (rec.attended_count, len(no_show_bookings))
             )
 
     def action_cancel(self):
-        """Pembatalan darurat oleh studio: semua kuota peserta Booked dikembalikan 100%."""
+        """Pembatalan darurat oleh studio: semua kuota peserta Booked dikembalikan 100% & kirim WA-07."""
+        dt_local = False
         for rec in self:
             if rec.state == "completed":
                 raise UserError(_("Sesi yang sudah selesai tidak dapat dibatalkan."))
+            dt_local = fields.Datetime.context_timestamp(rec, rec.start_datetime)
             for b in rec.booking_ids.filtered(lambda x: x.state == "booked"):
                 if b.pass_id:
                     b.pass_id.refund_reserved_credit()
                 b.state = "cancelled"
                 b.message_post(body=_("Booking dibatalkan karena sesi kelas dibatalkan oleh studio (kuota dikembalikan 100%)."))
+                self.env["yoga.whatsapp.log"].send_trigger_message(
+                    "WA-07",
+                    b.partner_id,
+                    {
+                        "class_name": rec.class_type_id.name,
+                        "class_datetime": dt_local.strftime("%d %b %Y %H:%M"),
+                    },
+                )
             rec.booking_ids.filtered(lambda x: x.state == "waitlisted").write({"state": "cancelled"})
             rec.state = "cancelled"

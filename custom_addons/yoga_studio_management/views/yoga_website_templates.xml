@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fonts & Generator Metadata -->
+    <template id="yoga_frontend_fonts" name="Yoga Studio Fonts &amp; Meta" inherit_id="web.frontend_layout">
+        <xpath expr="//head/meta[last()]" position="after">
+            <meta name="generator" content="Build by konoha"/>
+            <meta name="description" content="Surya Shala Jakarta — Studio yoga butik dengan sistem booking matras transparan dan paket Class Pass fleksibel."/>
+        </xpath>
+        <xpath expr="//head/link[last()]" position="after">
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+            <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+        </xpath>
+    </template>
+
+    <!-- Website Navigation Menu Links (for Odoo Sitemap / Fallback) -->
+    <data noupdate="1">
+        <record id="menu_website_yoga_classes" model="website.menu">
+            <field name="name">Jadwal Kelas</field>
+            <field name="url">/classes</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">20</field>
+        </record>
+        <record id="menu_website_yoga_packages" model="website.menu">
+            <field name="name">Paket Class Pass</field>
+            <field name="url">/packages</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">30</field>
+        </record>
+        <record id="menu_website_yoga_portal" model="website.menu">
+            <field name="name">Portal Member</field>
+            <field name="url">/my/yoga</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">40</field>
+        </record>
+    </data>
+
+    <!-- Reusable Minimalist Floating Glass Navbar -->
+    <template id="yoga_navbar" name="Surya Shala Minimal Navbar">
+        <a href="#main-content" class="ys-skip-link">Langsung ke konten utama</a>
+        <header class="ys-header">
+            <div class="ys-container ys-header-inner">
+                <a href="/" class="ys-brand">
+                    Surya Shala<span>Jakarta</span>
+                </a>
+                <nav class="ys-nav" aria-label="Navigasi Utama">
+                    <a href="/" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'home' else ''}">Beranda</a>
+                    <a href="/classes" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'classes' else ''}">Jadwal</a>
+                    <a href="/packages" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'packages' else ''}">Paket Pass</a>
+                    <a href="/my/yoga" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'portal' else ''}">Portal Member</a>
+                </nav>
+                <div class="ys-nav-actions">
+                    <a t-if="request.env.user._is_public()" href="/web/login?redirect=/my/yoga" class="ys-btn-primary ys-btn-sm">Masuk</a>
+                    <a t-else="" href="/my/yoga" class="ys-btn-primary ys-btn-sm">Dompet Kuota</a>
+                </div>
+            </div>
+        </header>
+    </template>
+
+    <!-- Reusable Minimalist Architectural Footer -->
+    <template id="yoga_footer" name="Surya Shala Minimal Footer">
+        <footer class="ys-footer">
+            <div class="ys-container">
+                <div class="ys-footer-grid">
+                    <div>
+                        <div class="ys-brand mb-2" style="font-size: 1.35rem;">Surya Shala Jakarta</div>
+                        <p class="mb-1" style="max-width: 36ch;">Studio yoga butik yang tenang dan terukur di Jakarta Selatan. Buka setiap hari pukul 06.30 – 20.30 WIB.</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-4">
+                        <a href="/classes" class="ys-text-link">Jadwal Kelas</a>
+                        <a href="/packages" class="ys-text-link">Paket Class Pass</a>
+                        <a href="/my/yoga" class="ys-text-link">Portal Member</a>
+                    </div>
+                </div>
+                <div class="ys-footer-bottom">
+                    <span>© Surya Shala Jakarta. Seluruh hak cipta dilindungi.</span>
+                    <span>Build by konoha</span>
+                </div>
+            </div>
+        </footer>
+    </template>
+
+    <!-- 1. HOMEPAGE: SURYA SHALA JAKARTA (Minimalist Editorial + True Glass Focal Hero) -->
+    <template id="website_yoga_homepage" name="Surya Shala Jakarta Homepage">
+        <t t-call="website.layout">
+            <t t-set="title">Surya Shala Jakarta — Urban Yoga Sanctuary</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="active_nav" t-value="'home'"/>
+
+            <div class="ys-page">
+                <t t-call="yoga_studio_management.yoga_navbar"/>
+
+                <main id="main-content" class="ys-main">
+                    <!-- Hero: Full-bleed studio architecture + ONE refined floating glass panel -->
+                    <section class="ys-hero">
+                        <img src="/yoga_studio_management/static/src/img/hero_studio.jpg"
+                             alt="Ruang shala Surya Shala Jakarta bermandikan cahaya pagi alami dengan matras linen dan dinding aksen hijau sage"
+                             class="ys-hero-media"/>
+                        <div class="ys-hero-scrim"/>
+                        <div class="ys-container ys-hero-inner">
+                            <div class="ys-glass-panel">
+                                <h1 class="ys-hero-title">
+                                    Ruang hening untuk napas dan gerak yang sadar
+                                </h1>
+                                <p class="ys-hero-desc">
+                                    Studio yoga urban dengan kapasitas matras terbatas per sesi, cahaya alami, dan reservasi mandiri tanpa antre.
+                                </p>
+                                <div class="d-flex flex-wrap align-items-center gap-3">
+                                    <a href="/classes" class="ys-btn-primary">Lihat jadwal kelas</a>
+                                    <a href="/my/yoga" class="ys-text-link">Masuk portal member</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Studio Sanctuary & Rooms (Asymmetric Split) -->
+                    <section class="ys-section">
+                        <div class="ys-container">
+                            <div class="ys-split">
+                                <div class="ys-photo-frame">
+                                    <img src="/yoga_studio_management/static/src/img/studio_sanctuary.jpg"
+                                         alt="Sudut lounge tenang Surya Shala dengan bangku batu travertine dan bantal linen hijau sage"/>
+                                </div>
+                                <div>
+                                    <h2 class="ys-section-title">Tenang di tengah ritme kota</h2>
+                                    <p class="ys-section-sub">
+                                        Material batu kapur hangat, kayu ek muda, dan tanaman botani dirancang agar pikiran melambat begitu Anda menaruh matras.
+                                    </p>
+
+                                    <div class="ys-room-list" t-if="rooms">
+                                        <div t-foreach="rooms[:4]" t-as="rm" class="ys-room-row">
+                                            <span class="ys-room-name" t-out="rm.name"/>
+                                            <span class="ys-room-meta ys-tabular">Maks. <t t-out="rm.max_capacity"/> matras</span>
+                                        </div>
+                                    </div>
+                                    <div class="ys-room-list" t-else="">
+                                        <div class="ys-room-row">
+                                            <span class="ys-room-name">Main Shala</span>
+                                            <span class="ys-room-meta">Ruang matras bercahaya alami</span>
+                                        </div>
+                                        <div class="ys-room-row">
+                                            <span class="ys-room-name">Private Sanctuary</span>
+                                            <span class="ys-room-meta">Sesi privat 1-on-1 terkurasi</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Live Schedule Architectural Timetable -->
+                    <section class="ys-section ys-section-soft">
+                        <div class="ys-container">
+                            <div class="ys-section-head">
+                                <div>
+                                    <h2 class="ys-section-title">Jadwal terdekat</h2>
+                                    <p class="ys-section-sub">Ketersediaan matras diperbarui langsung dari sistem studio.</p>
+                                </div>
+                                <a href="/classes" class="ys-text-link">Lihat seluruh jadwal</a>
+                            </div>
+
+                            <div t-if="not upcoming_sessions" class="py-4 ys-muted">
+                                Jadwal kelas mingguan sedang disiapkan. Silakan periksa kembali melalui <a href="/my/yoga" class="ys-text-link">Portal Member</a>.
+                            </div>
+
+                            <div t-else="" class="ys-timetable">
+                                <div t-foreach="upcoming_sessions" t-as="sess" class="ys-timetable-row">
+                                    <div>
+                                        <div class="ys-tt-time ys-tabular" t-out="format_dt(sess.start_datetime)"/>
+                                        <div class="ys-tt-dur ys-tabular"><t t-out="sess.duration_minutes"/> menit</div>
+                                    </div>
+                                    <div>
+                                        <div class="ys-tt-title" t-out="sess.class_type_id.name"/>
+                                        <div class="ys-tt-sub">
+                                            <t t-out="sess.effective_instructor_id.name"/>
+                                            <t t-if="sess.class_type_id.level"> · <span class="text-capitalize" t-out="sess.class_type_id.level"/></t>
+                                        </div>
+                                    </div>
+                                    <div class="ys-tt-room-col ys-muted small" t-out="sess.room_id.name"/>
+                                    <div>
+                                        <span t-if="sess.state == 'full'" class="ys-slot-tag is-waitlist">Waitlist</span>
+                                        <span t-else="" class="ys-slot-tag ys-tabular"><t t-out="sess.available_slots"/> slot tersedia</span>
+                                    </div>
+                                    <div>
+                                        <a href="/my/yoga" class="ys-btn-outline ys-btn-sm">
+                                            <t t-if="sess.state == 'full'">Antre</t>
+                                            <t t-else="">Pesan</t>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Class Pass Packages (Minimal Solid Surfaces, Aligned Baselines) -->
+                    <section class="ys-section">
+                        <div class="ys-container">
+                            <div class="ys-section-head">
+                                <div>
+                                    <h2 class="ys-section-title">Paket Class Pass</h2>
+                                    <p class="ys-section-sub">Satu dompet kuota untuk seluruh kelas yang diizinkan, dengan pemotongan otomatis masa berlaku terdekat.</p>
+                                </div>
+                                <a href="/packages" class="ys-text-link">Bandingkan semua paket</a>
+                            </div>
+
+                            <div t-if="not packages" class="py-4 ys-muted">
+                                Katalog paket Class Pass belum dipublikasikan. Tambahkan melalui menu Konfigurasi → Katalog Paket Yoga.
+                            </div>
+
+                            <div t-else="" class="ys-pass-grid">
+                                <article t-foreach="packages" t-as="pkg" class="ys-pass-item">
+                                    <div>
+                                        <div class="ys-pass-credits ys-tabular"><t t-out="pkg.session_credits"/> sesi · aktif <t t-out="pkg.validity_days"/> hari</div>
+                                        <h3 class="ys-pass-name" t-out="pkg.name"/>
+                                        <div class="ys-pass-price ys-tabular" t-out="format_idr(pkg.list_price)"/>
+                                        <ul class="ys-pass-meta">
+                                            <li>
+                                                <t t-if="pkg.activation_rule == 'first_booking'">Aktif saat booking kelas pertama</t>
+                                                <t t-else="">Aktif segera setelah pembelian</t>
+                                            </li>
+                                            <li>
+                                                <t t-if="pkg.allowed_class_type_ids">Akses kelas terkurasi</t>
+                                                <t t-else="">Akses penuh seluruh jenis kelas</t>
+                                            </li>
+                                            <li class="ys-tabular">Opsi cuti hingga <t t-out="pkg.max_freeze_days"/> hari</li>
+                                        </ul>
+                                    </div>
+                                    <a href="/my/yoga" class="ys-btn-outline w-100">Lihat di portal</a>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 5: Quiet Instructor Index -->
+                    <section class="ys-section ys-section-soft" t-if="instructors">
+                        <div class="ys-container">
+                            <div class="ys-section-head">
+                                <div>
+                                    <h2 class="ys-section-title">Pengajar studio</h2>
+                                    <p class="ys-section-sub">Instruktur tersertifikasi yang menyesuaikan panduan dengan kondisi fisik setiap peserta.</p>
+                                </div>
+                            </div>
+                            <div class="ys-instructor-grid">
+                                <div t-foreach="instructors" t-as="inst" class="ys-instructor-item">
+                                    <div class="ys-avatar-sq" t-out="(inst.name or 'S')[:1].upper()"/>
+                                    <div>
+                                        <div class="fw-semibold" style="font-size: 0.95rem;" t-out="inst.name"/>
+                                        <div class="small ys-muted text-capitalize" t-out="(inst.yoga_instructor_level or 'instructor').replace('_', ' ')"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <t t-call="yoga_studio_management.yoga_footer"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- 2. PUBLIC PAGE: /classes -->
+    <template id="website_yoga_classes_page" name="Jadwal Kelas Yoga">
+        <t t-call="website.layout">
+            <t t-set="title">Jadwal Kelas — Surya Shala Jakarta</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="active_nav" t-value="'classes'"/>
+
+            <div class="ys-page">
+                <t t-call="yoga_studio_management.yoga_navbar"/>
+
+                <main id="main-content" class="ys-main">
+                    <section class="ys-section">
+                        <div class="ys-container">
+                            <div class="ys-section-head">
+                                <div>
+                                    <h1 class="ys-section-title">Jadwal kelas mingguan</h1>
+                                    <p class="ys-section-sub">Semua ketersediaan slot diperbarui real-time. Masuk ke Portal Member untuk langsung memesan matras.</p>
+                                </div>
+                                <a href="/my/yoga" class="ys-btn-primary">Buka portal booking</a>
+                            </div>
+
+                            <div t-if="not upcoming_sessions" class="py-5 ys-muted border-top">
+                                Belum ada sesi kelas terbuka saat ini.
+                            </div>
+
+                            <div t-else="" class="ys-timetable">
+                                <div t-foreach="upcoming_sessions" t-as="sess" class="ys-timetable-row">
+                                    <div>
+                                        <div class="ys-tt-time ys-tabular" t-out="format_dt(sess.start_datetime)"/>
+                                        <div class="ys-tt-dur ys-tabular"><t t-out="sess.duration_minutes"/> menit</div>
+                                    </div>
+                                    <div>
+                                        <div class="ys-tt-title" t-out="sess.class_type_id.name"/>
+                                        <div class="ys-tt-sub">
+                                            <t t-out="sess.effective_instructor_id.name"/>
+                                            <t t-if="sess.class_type_id.category"> · <span class="text-capitalize" t-out="sess.class_type_id.category.replace('_', ' ')"/></t>
+                                        </div>
+                                    </div>
+                                    <div class="ys-tt-room-col ys-muted small" t-out="sess.room_id.name"/>
+                                    <div>
+                                        <span t-if="sess.state == 'full'" class="ys-slot-tag is-waitlist">Waitlist</span>
+                                        <span t-else="" class="ys-slot-tag ys-tabular"><t t-out="sess.available_slots"/> / <t t-out="sess.max_capacity"/> slot</span>
+                                    </div>
+                                    <div>
+                                        <a href="/my/yoga" class="ys-btn-primary ys-btn-sm">
+                                            <t t-if="sess.state == 'full'">Antre</t>
+                                            <t t-else="">Pesan</t>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <t t-call="yoga_studio_management.yoga_footer"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- 3. PUBLIC PAGE: /packages -->
+    <template id="website_yoga_packages_page" name="Paket Class Pass Yoga">
+        <t t-call="website.layout">
+            <t t-set="title">Paket Class Pass — Surya Shala Jakarta</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="active_nav" t-value="'packages'"/>
+
+            <div class="ys-page">
+                <t t-call="yoga_studio_management.yoga_navbar"/>
+
+                <main id="main-content" class="ys-main">
+                    <section class="ys-section">
+                        <div class="ys-container">
+                            <div class="ys-section-head">
+                                <div>
+                                    <h1 class="ys-section-title">Paket Class Pass</h1>
+                                    <p class="ys-section-sub">Pilih jumlah sesi yang sesuai dengan rutinitas latihan Anda. Pembelian di resepsionis maupun invoice otomatis mengisi Dompet Kuota Anda.</p>
+                                </div>
+                                <a href="/my/yoga" class="ys-text-link">Cek saldo kuota saya</a>
+                            </div>
+
+                            <div t-if="not packages" class="py-5 ys-muted border-top">
+                                Belum ada paket Class Pass yang tersedia saat ini.
+                            </div>
+
+                            <div t-else="" class="ys-pass-grid">
+                                <article t-foreach="packages" t-as="pkg" class="ys-pass-item">
+                                    <div>
+                                        <div class="ys-pass-credits ys-tabular"><t t-out="pkg.session_credits"/> sesi · aktif <t t-out="pkg.validity_days"/> hari</div>
+                                        <h2 class="ys-pass-name" t-out="pkg.name"/>
+                                        <div class="ys-pass-price ys-tabular" t-out="format_idr(pkg.list_price)"/>
+                                        <ul class="ys-pass-meta">
+                                            <li>
+                                                <t t-if="pkg.activation_rule == 'first_booking'">Aktif saat booking kelas pertama</t>
+                                                <t t-else="">Aktif segera setelah pembayaran lunas</t>
+                                            </li>
+                                            <li>
+                                                <t t-if="pkg.allowed_class_type_ids">Berlaku untuk tipe kelas tertentu</t>
+                                                <t t-else="">Akses penuh seluruh tipe kelas</t>
+                                            </li>
+                                            <li class="ys-tabular">Fasilitas cuti hingga <t t-out="pkg.max_freeze_days"/> hari</li>
+                                        </ul>
+                                    </div>
+                                    <a href="/my/yoga" class="ys-btn-primary w-100">Kelola di portal</a>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <t t-call="yoga_studio_management.yoga_footer"/>
+            </div>
+        </t>
+    </template>
+</odoo>

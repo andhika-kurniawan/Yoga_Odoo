@@ -52,6 +52,77 @@
               action="action_yoga_member_pass"
               sequence="30"/>
 
+    <!-- Komisi & Payroll Instruktur Menu -->
+    <menuitem id="menu_yoga_payroll_root"
+              name="Komisi &amp; Payroll"
+              parent="menu_yoga_studio_root"
+              sequence="40"/>
+
+    <menuitem id="menu_yoga_commission_lines"
+              name="Komisi per Sesi"
+              parent="menu_yoga_payroll_root"
+              action="action_yoga_commission_line"
+              sequence="10"/>
+
+    <menuitem id="menu_yoga_instructor_payout"
+              name="Slip Gaji Instruktur"
+              parent="menu_yoga_payroll_root"
+              action="action_yoga_instructor_payout"
+              groups="group_yoga_finance,group_yoga_manager,group_yoga_instructor"
+              sequence="20"/>
+
+    <menuitem id="menu_yoga_commission_tiers"
+              name="Aturan Bonus Tier"
+              parent="menu_yoga_payroll_root"
+              action="action_yoga_commission_tier"
+              groups="group_yoga_manager"
+              sequence="30"/>
+
+    <!-- Notifikasi WhatsApp Menu -->
+    <menuitem id="menu_yoga_whatsapp_root"
+              name="WhatsApp"
+              parent="menu_yoga_studio_root"
+              groups="group_yoga_frontdesk"
+              sequence="50"/>
+
+    <menuitem id="menu_yoga_whatsapp_logs"
+              name="Log Pengiriman WA"
+              parent="menu_yoga_whatsapp_root"
+              action="action_yoga_whatsapp_log"
+              sequence="10"/>
+
+    <menuitem id="menu_yoga_whatsapp_templates"
+              name="Template Pesan (WA-01..07)"
+              parent="menu_yoga_whatsapp_root"
+              action="action_yoga_whatsapp_template"
+              groups="group_yoga_manager"
+              sequence="20"/>
+
+    <!-- Laporan & BI Menu -->
+    <menuitem id="menu_yoga_reporting_root"
+              name="Laporan &amp; BI"
+              parent="menu_yoga_studio_root"
+              groups="group_yoga_finance,group_yoga_manager"
+              sequence="60"/>
+
+    <menuitem id="menu_yoga_pass_liability"
+              name="Kewajiban Kuota (Deferred)"
+              parent="menu_yoga_reporting_root"
+              action="action_yoga_pass_liability"
+              sequence="10"/>
+
+    <menuitem id="menu_yoga_bi_occupancy"
+              name="Keterisian Kelas (Occupancy)"
+              parent="menu_yoga_reporting_root"
+              action="action_yoga_class_session"
+              sequence="20"/>
+
+    <menuitem id="menu_yoga_bi_commission"
+              name="Performa &amp; Komisi Instruktur"
+              parent="menu_yoga_reporting_root"
+              action="action_yoga_commission_line"
+              sequence="30"/>
+
     <!-- Configuration Menu -->
     <menuitem id="menu_yoga_configuration"
               name="Konfigurasi"

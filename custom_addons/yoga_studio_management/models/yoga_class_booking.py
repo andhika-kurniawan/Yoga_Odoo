@@ -1,3 +1,4 @@
+from datetime import timedelta
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
@@ -86,6 +87,8 @@ class YogaClassBooking(models.Model):
     injury_knee = fields.Boolean(related="partner_id.yoga_injury_knee")
     injury_wrist = fields.Boolean(related="partner_id.yoga_injury_wrist")
     pregnancy = fields.Boolean(related="partner_id.yoga_pregnancy")
+    reminder_24h_sent = fields.Boolean(default=False, copy=False)
+    reminder_2h_sent = fields.Boolean(default=False, copy=False)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -159,10 +162,24 @@ class YogaClassBooking(models.Model):
 
         records = super().create(vals_list)
         records.mapped("session_id")._sync_capacity_state()
+        for rec in records:
+            if rec.state == "booked":
+                dt_local = fields.Datetime.context_timestamp(rec, rec.session_id.start_datetime)
+                self.env["yoga.whatsapp.log"].send_trigger_message(
+                    "WA-02",
+                    rec.partner_id,
+                    {
+                        "class_name": rec.class_type_id.name,
+                        "class_datetime": dt_local.strftime("%d %b %Y %H:%M"),
+                        "instructor_name": rec.effective_instructor_id.name or "-",
+                        "room_name": rec.room_id.name or "-",
+                        "remaining_credits": rec.pass_id.remaining_credits if rec.pass_id else 0,
+                    },
+                )
         return records
 
     def action_checkin(self):
-        """Front Desk Check-in Console action: Booked -> Attended, finalisasi kuota."""
+        """Front Desk Check-in Console action: Booked -> Attended, finalisasi kuota & cek WA-05."""
         now = fields.Datetime.now()
         for rec in self:
             if rec.state != "booked":
@@ -177,6 +194,15 @@ class YogaClassBooking(models.Model):
                 "checkin_datetime": now,
             })
             rec.message_post(body=_("Member melakukan Check-in dan hadir di kelas."))
+            if rec.pass_id and 0 < rec.pass_id.remaining_credits <= 2:
+                self.env["yoga.whatsapp.log"].send_trigger_message(
+                    "WA-05",
+                    rec.partner_id,
+                    {
+                        "remaining_credits": rec.pass_id.remaining_credits,
+                        "expiry_date": rec.pass_id.expiry_date.strftime("%d %b %Y") if rec.pass_id.expiry_date else "-",
+                    },
+                )
 
     def action_cancel_booking(self):
         """
@@ -241,3 +267,70 @@ class YogaClassBooking(models.Model):
                 body=_("Override Penalty oleh %s: Status diubah ke Cancelled dan 1 kuota dikembalikan ke Pass.")
                 % self.env.user.name
             )
+
+    @api.model
+    def _cron_send_class_reminders(self):
+        """
+        Cron setiap 15 menit (PRD WA-03):
+        Mengirim pengingat kelas otomatis H-24 jam dan H-2 jam sebelum kelas dimulai.
+        """
+        now = fields.Datetime.now()
+        window_str = self.env["ir.config_parameter"].sudo().get_param(
+            "yoga_studio_management.cancellation_window_hours", "6.0"
+        )
+        try:
+            window_hours = float(window_str)
+        except (TypeError, ValueError):
+            window_hours = 6.0
+
+        portal_url = self.env["ir.config_parameter"].sudo().get_param(
+            "yoga_studio_management.portal_url", "http://localhost:8069"
+        )
+
+        # H-24 jam (antara 23 jam hingga 24.5 jam sebelum mulai)
+        bookings_24h = self.search([
+            ("state", "=", "booked"),
+            ("reminder_24h_sent", "=", False),
+            ("session_start", ">=", now + timedelta(hours=23)),
+            ("session_start", "<=", now + timedelta(hours=24, minutes=30)),
+        ])
+        for b in bookings_24h:
+            dt_local = fields.Datetime.context_timestamp(b, b.session_start)
+            deadline_local = fields.Datetime.context_timestamp(
+                b, b.session_start - timedelta(hours=window_hours)
+            )
+            self.env["yoga.whatsapp.log"].send_trigger_message(
+                "WA-03",
+                b.partner_id,
+                {
+                    "class_name": b.class_type_id.name,
+                    "start_time": dt_local.strftime("%d %b %Y %H:%M"),
+                    "cancel_deadline_time": deadline_local.strftime("%d %b %Y %H:%M"),
+                    "cancel_link": portal_url,
+                },
+            )
+            b.reminder_24h_sent = True
+
+        # H-2 jam (antara 1.5 jam hingga 2.25 jam sebelum mulai)
+        bookings_2h = self.search([
+            ("state", "=", "booked"),
+            ("reminder_2h_sent", "=", False),
+            ("session_start", ">=", now + timedelta(hours=1, minutes=30)),
+            ("session_start", "<=", now + timedelta(hours=2, minutes=15)),
+        ])
+        for b in bookings_2h:
+            dt_local = fields.Datetime.context_timestamp(b, b.session_start)
+            deadline_local = fields.Datetime.context_timestamp(
+                b, b.session_start - timedelta(hours=window_hours)
+            )
+            self.env["yoga.whatsapp.log"].send_trigger_message(
+                "WA-03",
+                b.partner_id,
+                {
+                    "class_name": b.class_type_id.name,
+                    "start_time": dt_local.strftime("%d %b %Y %H:%M"),
+                    "cancel_deadline_time": deadline_local.strftime("%d %b %Y %H:%M"),
+                    "cancel_link": portal_url,
+                },
+            )
+            b.reminder_2h_sent = True

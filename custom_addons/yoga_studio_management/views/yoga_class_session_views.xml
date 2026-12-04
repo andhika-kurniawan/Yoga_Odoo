@@ -92,6 +92,7 @@
                         <group>
                             <field name="instructor_id" readonly="state in ('completed', 'cancelled')"/>
                             <field name="effective_instructor_id"/>
+                            <field name="commission_line_id" invisible="not commission_line_id"/>
                         </group>
                         <group>
                             <field name="substitute_instructor_id" readonly="state in ('completed', 'cancelled')"/>
@@ -154,10 +155,36 @@
         </field>
     </record>
 
+    <record id="view_yoga_class_session_pivot" model="ir.ui.view">
+        <field name="name">yoga.class.session.pivot</field>
+        <field name="model">yoga.class.session</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisis Keterisian Kelas (Occupancy)">
+                <field name="class_type_id" type="row"/>
+                <field name="start_datetime" interval="week" type="col"/>
+                <field name="max_capacity" type="measure"/>
+                <field name="booked_count" type="measure"/>
+                <field name="attended_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_yoga_class_session_graph" model="ir.ui.view">
+        <field name="name">yoga.class.session.graph</field>
+        <field name="model">yoga.class.session</field>
+        <field name="arch" type="xml">
+            <graph string="Grafik Kehadiran Kelas" type="bar">
+                <field name="class_type_id"/>
+                <field name="attended_count" type="measure"/>
+                <field name="max_capacity" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
     <record id="action_yoga_class_session" model="ir.actions.act_window">
         <field name="name">Jadwal Sesi Kelas</field>
         <field name="res_model">yoga.class.session</field>
-        <field name="view_mode">calendar,list,form</field>
+        <field name="view_mode">calendar,list,form,pivot,graph</field>
         <field name="context">{'search_default_filter_open': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">

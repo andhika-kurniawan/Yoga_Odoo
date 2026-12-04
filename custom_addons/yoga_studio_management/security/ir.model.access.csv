@@ -18,3 +18,17 @@ access_yoga_class_booking_instructor,yoga.class.booking.instructor,model_yoga_cl
 access_yoga_class_booking_frontdesk,yoga.class.booking.frontdesk,model_yoga_class_booking,group_yoga_frontdesk,1,1,1,0
 access_yoga_class_booking_manager,yoga.class.booking.manager,model_yoga_class_booking,group_yoga_manager,1,1,1,1
 access_yoga_schedule_generator_wizard_frontdesk,yoga.schedule.generator.wizard.frontdesk,model_yoga_schedule_generator_wizard,group_yoga_frontdesk,1,1,1,1
+access_yoga_commission_tier_instructor,yoga.commission.tier.instructor,model_yoga_instructor_commission_tier,group_yoga_instructor,1,0,0,0
+access_yoga_commission_tier_finance,yoga.commission.tier.finance,model_yoga_instructor_commission_tier,group_yoga_finance,1,0,0,0
+access_yoga_commission_tier_manager,yoga.commission.tier.manager,model_yoga_instructor_commission_tier,group_yoga_manager,1,1,1,1
+access_yoga_commission_line_instructor,yoga.commission.line.instructor,model_yoga_instructor_commission_line,group_yoga_instructor,1,0,0,0
+access_yoga_commission_line_frontdesk,yoga.commission.line.frontdesk,model_yoga_instructor_commission_line,group_yoga_frontdesk,1,0,1,0
+access_yoga_commission_line_finance,yoga.commission.line.finance,model_yoga_instructor_commission_line,group_yoga_finance,1,1,0,0
+access_yoga_commission_line_manager,yoga.commission.line.manager,model_yoga_instructor_commission_line,group_yoga_manager,1,1,1,1
+access_yoga_payout_instructor,yoga.payout.instructor,model_yoga_instructor_payout,group_yoga_instructor,1,0,0,0
+access_yoga_payout_finance,yoga.payout.finance,model_yoga_instructor_payout,group_yoga_finance,1,1,1,0
+access_yoga_payout_manager,yoga.payout.manager,model_yoga_instructor_payout,group_yoga_manager,1,1,1,1
+access_yoga_wa_template_frontdesk,yoga.wa.template.frontdesk,model_yoga_whatsapp_template,group_yoga_frontdesk,1,0,0,0
+access_yoga_wa_template_manager,yoga.wa.template.manager,model_yoga_whatsapp_template,group_yoga_manager,1,1,1,1
+access_yoga_wa_log_frontdesk,yoga.wa.log.frontdesk,model_yoga_whatsapp_log,group_yoga_frontdesk,1,1,1,0
+access_yoga_wa_log_manager,yoga.wa.log.manager,model_yoga_whatsapp_log,group_yoga_manager,1,1,1,1

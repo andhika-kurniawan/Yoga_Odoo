@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Tiered Headcount Bonus Rules -->
+    <record id="view_yoga_commission_tier_list" model="ir.ui.view">
+        <field name="name">yoga.instructor.commission.tier.list</field>
+        <field name="model">yoga.instructor.commission.tier</field>
+        <field name="arch" type="xml">
+            <list string="Aturan Bonus Headcount Berjenjang" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="min_participants"/>
+                <field name="max_participants"/>
+                <field name="bonus_per_participant"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_yoga_commission_tier" model="ir.actions.act_window">
+        <field name="name">Aturan Bonus Berjenjang (Tiers)</field>
+        <field name="res_model">yoga.instructor.commission.tier</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 2. Commission Lines Per Session -->
+    <record id="view_yoga_commission_line_list" model="ir.ui.view">
+        <field name="name">yoga.instructor.commission.line.list</field>
+        <field name="model">yoga.instructor.commission.line</field>
+        <field name="arch" type="xml">
+            <list string="Rekap Komisi per Sesi"
+                  decoration-info="state == 'draft'"
+                  decoration-primary="state == 'approved'"
+                  decoration-success="state == 'paid'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="session_date"/>
+                <field name="instructor_id"/>
+                <field name="class_type_id"/>
+                <field name="session_id"/>
+                <field name="headcount_valid" sum="Total Peserta"/>
+                <field name="base_session_fee" sum="Total Fee Sesi"/>
+                <field name="headcount_bonus" sum="Total Bonus"/>
+                <field name="total_commission" sum="Grand Total" decoration-bf="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="payout_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-primary="state == 'approved'"
+                       decoration-success="state == 'paid'"
+                       decoration-danger="state == 'cancelled'"/>
+                <button name="action_approve" string="Approve" type="object" class="btn-primary"
+                        icon="fa-check" groups="yoga_studio_management.group_yoga_manager"
+                        invisible="state != 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_yoga_commission_line_form" model="ir.ui.view">
+        <field name="name">yoga.instructor.commission.line.form</field>
+        <field name="model">yoga.instructor.commission.line</field>
+        <field name="arch" type="xml">
+            <form string="Detail Komisi Sesi">
+                <header>
+                    <button name="action_approve" string="Approve Komisi" type="object" class="btn-primary"
+                            groups="yoga_studio_management.group_yoga_manager" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Batalkan" type="object" class="btn-secondary"
+                            groups="yoga_studio_management.group_yoga_manager" invisible="state in ('paid', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Informasi Sesi">
+                            <field name="session_id" readonly="1"/>
+                            <field name="instructor_id" readonly="state == 'paid'"/>
+                            <field name="session_date" readonly="1"/>
+                            <field name="class_type_id" readonly="1"/>
+                            <field name="headcount_valid" readonly="state == 'paid'"/>
+                        </group>
+                        <group string="Rincian Nominal Komisi">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="base_session_fee" readonly="state == 'paid'"/>
+                            <field name="headcount_bonus" readonly="state == 'paid'"/>
+                            <field name="total_commission" class="oe_subtotal_footer_separator"/>
+                            <field name="payout_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_yoga_commission_line_pivot" model="ir.ui.view">
+        <field name="name">yoga.instructor.commission.line.pivot</field>
+        <field name="model">yoga.instructor.commission.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisis Performa &amp; Komisi Instruktur">
+                <field name="instructor_id" type="row"/>
+                <field name="session_date" interval="month" type="col"/>
+                <field name="headcount_valid" type="measure"/>
+                <field name="base_session_fee" type="measure"/>
+                <field name="headcount_bonus" type="measure"/>
+                <field name="total_commission" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_yoga_commission_line_graph" model="ir.ui.view">
+        <field name="name">yoga.instructor.commission.line.graph</field>
+        <field name="model">yoga.instructor.commission.line</field>
+        <field name="arch" type="xml">
+            <graph string="Grafik Komisi Instruktur" type="bar">
+                <field name="instructor_id"/>
+                <field name="total_commission" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_yoga_commission_line" model="ir.actions.act_window">
+        <field name="name">Komisi Sesi Instruktur</field>
+        <field name="res_model">yoga.instructor.commission.line</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <!-- 3. Monthly Instructor Payout Slips -->
+    <record id="view_yoga_instructor_payout_list" model="ir.ui.view">
+        <field name="name">yoga.instructor.payout.list</field>
+        <field name="model">yoga.instructor.payout</field>
+        <field name="arch" type="xml">
+            <list string="Slip Gaji &amp; Komisi Instruktur"
+                  decoration-info="state == 'draft'"
+                  decoration-primary="state == 'approved'"
+                  decoration-success="state == 'paid'">
+                <field name="name"/>
+                <field name="instructor_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="total_sessions"/>
+                <field name="base_salary"/>
+                <field name="total_session_fee"/>
+                <field name="total_headcount_bonus"/>
+                <field name="net_payout" sum="Total Payroll" decoration-bf="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-primary="state == 'approved'"
+                       decoration-success="state == 'paid'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_yoga_instructor_payout_form" model="ir.ui.view">
+        <field name="name">yoga.instructor.payout.form</field>
+        <field name="model">yoga.instructor.payout</field>
+        <field name="arch" type="xml">
+            <form string="Slip Gaji &amp; Komisi Instruktur">
+                <header>
+                    <button name="action_fetch_commissions" string="Tarik Komisi Sesi Periode Ini" type="object"
+                            class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve Slip" type="object" class="btn-primary"
+                            groups="yoga_studio_management.group_yoga_manager,yoga_studio_management.group_yoga_finance"
+                            invisible="state != 'draft'"/>
+                    <button name="action_mark_paid" string="Tandai Lunas (Paid)" type="object" class="btn-success"
+                            groups="yoga_studio_management.group_yoga_manager,yoga_studio_management.group_yoga_finance"
+                            invisible="state != 'approved'"/>
+                    <button name="action_cancel" string="Batalkan" type="object" class="btn-secondary"
+                            invisible="state in ('paid', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Periode &amp; Instruktur">
+                            <field name="instructor_id" readonly="state != 'draft'"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="total_sessions"/>
+                            <field name="total_headcount"/>
+                        </group>
+                        <group string="Komponen Gaji 3-Lapis">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="base_salary" readonly="state != 'draft'"/>
+                            <field name="total_session_fee"/>
+                            <field name="total_headcount_bonus"/>
+                            <field name="tax_deduction" readonly="state == 'paid'"/>
+                            <field name="net_payout" class="oe_subtotal_footer_separator"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Daftar Sesi Mengajar" name="commission_lines">
+                            <field name="commission_line_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="session_date"/>
+                                    <field name="class_type_id"/>
+                                    <field name="headcount_valid"/>
+                                    <field name="base_session_fee"/>
+                                    <field name="headcount_bonus"/>
+                                    <field name="total_commission"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Catatan" name="notes">
+                            <field name="notes" placeholder="Catatan transfer atau rincian potongan pajak..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_yoga_instructor_payout" model="ir.actions.act_window">
+        <field name="name">Slip Gaji &amp; Komisi Instruktur</field>
+        <field name="res_model">yoga.instructor.payout</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

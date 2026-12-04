@@ -5,5 +5,9 @@ from . import yoga_member_pass
 from . import res_partner
 from . import hr_employee
 from . import res_config_settings
+from . import yoga_instructor_commission
+from . import yoga_whatsapp
 from . import yoga_class_session
 from . import yoga_class_booking
+from . import account_move
+from . import pos_order

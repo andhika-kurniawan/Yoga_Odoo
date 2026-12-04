@@ -46,3 +46,9 @@ class ProductTemplate(models.Model):
         default=1,
         help="Berapa kali paket ini boleh dibekukan/cuti oleh member.",
     )
+
+    @api.onchange("is_yoga_pass")
+    def _onchange_is_yoga_pass(self):
+        if self.is_yoga_pass:
+            self.type = "service"
+            self.available_in_pos = True

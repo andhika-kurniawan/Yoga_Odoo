@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default 3-Tier Headcount Bonus Rules (PRD 3.2.D.3) -->
+        <record id="yoga_commission_tier_1" model="yoga.instructor.commission.tier">
+            <field name="name">Tier 1 (1–5 Peserta)</field>
+            <field name="sequence">10</field>
+            <field name="min_participants">1</field>
+            <field name="max_participants">5</field>
+            <field name="bonus_per_participant">0.0</field>
+        </record>
+        <record id="yoga_commission_tier_2" model="yoga.instructor.commission.tier">
+            <field name="name">Tier 2 (6–12 Peserta)</field>
+            <field name="sequence">20</field>
+            <field name="min_participants">6</field>
+            <field name="max_participants">12</field>
+            <field name="bonus_per_participant">20000.0</field>
+        </record>
+        <record id="yoga_commission_tier_3" model="yoga.instructor.commission.tier">
+            <field name="name">Tier 3 (13+ Peserta / Full Class)</field>
+            <field name="sequence">30</field>
+            <field name="min_participants">13</field>
+            <field name="max_participants">0</field>
+            <field name="bonus_per_participant">30000.0</field>
+        </record>
+
+        <!-- Default WhatsApp Templates WA-01 s/d WA-07 (PRD 5.3) -->
+        <record id="wa_template_01" model="yoga.whatsapp.template">
+            <field name="code">WA-01</field>
+            <field name="name">Welcome &amp; Pass Activation</field>
+            <field name="body_template">Halo {{member_name}}, selamat datang! Paket {{pass_name}} ({{total_credits}} sesi) Anda telah aktif s/d {{expiry_date}}. Jadwal &amp; booking mandiri: {{portal_url}}</field>
+        </record>
+        <record id="wa_template_02" model="yoga.whatsapp.template">
+            <field name="code">WA-02</field>
+            <field name="name">Booking Confirmation</field>
+            <field name="body_template">Halo {{member_name}}, booking kelas {{class_name}} pada {{class_datetime}} bersama {{instructor_name}} di {{room_name}} berhasil! Sisa kuota Anda: {{remaining_credits}} sesi.</field>
+        </record>
+        <record id="wa_template_03" model="yoga.whatsapp.template">
+            <field name="code">WA-03</field>
+            <field name="name">Class Reminder (H-24 &amp; H-2)</field>
+            <field name="body_template">Pengingat: Halo {{member_name}}, kelas {{class_name}} Anda akan dimulai pada {{start_time}}. Batas pembatalan gratis sebelum {{cancel_deadline_time}}. Info: {{cancel_link}}</field>
+        </record>
+        <record id="wa_template_04" model="yoga.whatsapp.template">
+            <field name="code">WA-04</field>
+            <field name="name">Waitlist Slot Promoted</field>
+            <field name="body_template">Kabar baik {{member_name}}! Slot matras tersedia dan Anda resmi masuk kelas {{class_name}} pada {{class_datetime}} (Booked). Sampai jumpa di matras!</field>
+        </record>
+        <record id="wa_template_05" model="yoga.whatsapp.template">
+            <field name="code">WA-05</field>
+            <field name="name">Low Credit Alert (&lt;= 2 Sesi)</field>
+            <field name="body_template">Terima kasih telah hadir {{member_name}}! Sisa kuota paket Anda tinggal {{remaining_credits}} sesi (berlaku s/d {{expiry_date}}). Perpanjang paket di: {{renewal_promo_link}}</field>
+        </record>
+        <record id="wa_template_06" model="yoga.whatsapp.template">
+            <field name="code">WA-06</field>
+            <field name="name">Pass Expiry Warning (H-7 &amp; H-3)</field>
+            <field name="body_template">Halo {{member_name}}, sisa kuota {{remaining_credits}} sesi Anda akan kedaluwarsa pada {{expiry_date}}. Segera booking kelas sebelum hangus: {{schedule_url}}</field>
+        </record>
+        <record id="wa_template_07" model="yoga.whatsapp.template">
+            <field name="code">WA-07</field>
+            <field name="name">Class Cancelled by Studio</field>
+            <field name="body_template">Mohon maaf {{member_name}}, kelas {{class_name}} pada {{class_datetime}} terpaksa dibatalkan oleh studio. Kuota sesi Anda telah dikembalikan 100% secara otomatis.</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_yoga_instructor_payout" model="ir.actions.report">
+        <field name="name">Slip Komisi &amp; Gaji Instruktur (PDF)</field>
+        <field name="model">yoga.instructor.payout</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">yoga_studio_management.report_yoga_instructor_payout_doc</field>
+        <field name="report_file">yoga_studio_management.report_yoga_instructor_payout_doc</field>
+        <field name="binding_model_id" ref="model_yoga_instructor_payout"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_yoga_instructor_payout_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Slip Komisi &amp; Gaji Instruktur Yoga</h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <strong>No. Slip:</strong> <span t-field="o.name"/><br/>
+                                <strong>Instruktur:</strong> <span t-field="o.instructor_id.name"/><br/>
+                                <strong>Status Kerja:</strong> <span t-field="o.instructor_id.yoga_employment_type"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Periode:</strong> <span t-field="o.date_from"/> s/d <span t-field="o.date_to"/><br/>
+                                <strong>Total Sesi:</strong> <span t-field="o.total_sessions"/> sesi<br/>
+                                <strong>Status Slip:</strong> <span t-field="o.state"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis Kelas</th>
+                                    <th class="text-end">Peserta</th>
+                                    <th class="text-end">Fee Sesi</th>
+                                    <th class="text-end">Bonus Tier</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.commission_line_ids" t-as="line">
+                                    <td><span t-field="line.name"/></td>
+                                    <td><span t-field="line.session_date"/></td>
+                                    <td><span t-field="line.class_type_id.name"/></td>
+                                    <td class="text-end"><span t-field="line.headcount_valid"/></td>
+                                    <td class="text-end"><span t-field="line.base_session_fee" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    <td class="text-end"><span t-field="line.headcount_bonus" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    <td class="text-end"><span t-field="line.total_commission" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row justify-content-end mt-4">
+                            <div class="col-6">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>Lapis 1: Gaji Pokok</td>
+                                        <td class="text-end"><span t-field="o.base_salary" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lapis 2: Total Fee Sesi</td>
+                                        <td class="text-end"><span t-field="o.total_session_fee" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lapis 3: Total Bonus Headcount</td>
+                                        <td class="text-end"><span t-field="o.total_headcount_bonus" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Potongan PPh 21 / Kasbon</td>
+                                        <td class="text-end">- <span t-field="o.tax_deduction" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    </tr>
+                                    <tr class="border-top">
+                                        <td><strong>Total Diterima (Take Home Pay)</strong></td>
+                                        <td class="text-end"><strong><span t-field="o.net_payout" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

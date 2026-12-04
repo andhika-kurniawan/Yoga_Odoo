@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- WhatsApp Templates -->
+    <record id="view_yoga_whatsapp_template_list" model="ir.ui.view">
+        <field name="name">yoga.whatsapp.template.list</field>
+        <field name="model">yoga.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <list string="Template Notifikasi WhatsApp">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="body_template"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_yoga_whatsapp_template_form" model="ir.ui.view">
+        <field name="name">yoga.whatsapp.template.form</field>
+        <field name="model">yoga.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <form string="Template WhatsApp">
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="body_template" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_yoga_whatsapp_template" model="ir.actions.act_window">
+        <field name="name">Template Pesan WhatsApp</field>
+        <field name="res_model">yoga.whatsapp.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- WhatsApp Logs -->
+    <record id="view_yoga_whatsapp_log_list" model="ir.ui.view">
+        <field name="name">yoga.whatsapp.log.list</field>
+        <field name="model">yoga.whatsapp.log</field>
+        <field name="arch" type="xml">
+            <list string="Log Pengiriman WhatsApp"
+                  decoration-success="state == 'sent'"
+                  decoration-info="state == 'simulated'"
+                  decoration-danger="state == 'failed'">
+                <field name="sent_datetime"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="phone_number"/>
+                <field name="provider"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'sent'"
+                       decoration-info="state == 'simulated'"
+                       decoration-danger="state == 'failed'"/>
+                <button name="action_retry_send" string="Kirim Ulang" type="object"
+                        icon="fa-refresh" invisible="state == 'sent'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_yoga_whatsapp_log_form" model="ir.ui.view">
+        <field name="name">yoga.whatsapp.log.form</field>
+        <field name="model">yoga.whatsapp.log</field>
+        <field name="arch" type="xml">
+            <form string="Detail Log WhatsApp">
+                <header>
+                    <button name="action_retry_send" string="Kirim Ulang" type="object"
+                            class="btn-primary" invisible="state == 'sent'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="phone_number"/>
+                        </group>
+                        <group>
+                            <field name="provider"/>
+                            <field name="sent_datetime"/>
+                        </group>
+                    </group>
+                    <group string="Isi Pesan">
+                        <field name="message_body" nolabel="1"/>
+                    </group>
+                    <group string="Respons Gateway">
+                        <field name="response_text" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_yoga_whatsapp_log" model="ir.actions.act_window">
+        <field name="name">Log Notifikasi WhatsApp</field>
+        <field name="res_model">yoga.whatsapp.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

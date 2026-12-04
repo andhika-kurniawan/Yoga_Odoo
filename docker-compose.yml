@@ -2,6 +2,8 @@ services:
   db:
     image: postgres:16
     container_name: odoo_yoga_db
+    ports:
+      - "5432:5432"
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=odoo

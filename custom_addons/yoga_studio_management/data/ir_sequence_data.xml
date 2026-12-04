@@ -24,5 +24,21 @@
             <field name="padding">4</field>
             <field name="company_id" eval="False"/>
         </record>
+
+        <record id="seq_yoga_instructor_commission_line" model="ir.sequence">
+            <field name="name">Yoga Instructor Commission Sequence</field>
+            <field name="code">yoga.instructor.commission.line</field>
+            <field name="prefix">COMM/%(year)s/%(month)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_yoga_instructor_payout" model="ir.sequence">
+            <field name="name">Yoga Instructor Payout Sequence</field>
+            <field name="code">yoga.instructor.payout</field>
+            <field name="prefix">PAY/%(year)s/%(month)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
     </data>
 </odoo>

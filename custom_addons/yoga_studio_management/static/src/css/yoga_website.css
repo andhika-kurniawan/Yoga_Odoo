@@ -1,0 +1,728 @@
+/* ==========================================================================
+   SURYA SHALA JAKARTA — Minimalist Urban Sanctuary Design System
+   Natural Sage + Warm Limestone + Dose-Capped True Glassmorphism
+   ========================================================================== */
+
+:root {
+    --ys-canvas: #F6F7F3;
+    --ys-surface: #FFFFFF;
+    --ys-surface-soft: #EEF2EC;
+    --ys-sage: #556B5B;
+    --ys-sage-hover: #425547;
+    --ys-sage-tint: rgba(85, 107, 91, 0.09);
+    --ys-ink: #1E2821;
+    --ys-ink-secondary: #59655C;
+    --ys-hairline: rgba(30, 40, 33, 0.11);
+    --ys-hairline-strong: rgba(30, 40, 33, 0.22);
+
+    /* True Glassmorphism (used intentionally on Navbar & Focal Hero/Wallet panels only) */
+    --ys-glass-bg: rgba(246, 247, 243, 0.68);
+    --ys-glass-bg-nav: rgba(246, 247, 243, 0.78);
+    --ys-glass-border: rgba(255, 255, 255, 0.78);
+    --ys-glass-shadow: 0 20px 50px rgba(30, 40, 33, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    --ys-font-display: 'Cormorant Garamond', Georgia, serif;
+    --ys-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --ys-radius-sm: 8px;
+    --ys-radius-md: 14px;
+    --ys-radius-lg: 20px;
+    --ys-radius-pill: 999px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.ys-page {
+    font-family: var(--ys-font-sans);
+    color: var(--ys-ink);
+    background-color: var(--ys-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.ys-main {
+    flex: 1 0 auto;
+}
+
+.ys-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1.25rem, 4vw, 2.5rem);
+    padding-right: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.ys-page h1,
+.ys-page h2,
+.ys-page h3,
+.ys-display {
+    font-family: var(--ys-font-display);
+    color: var(--ys-ink);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.ys-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.ys-muted {
+    color: var(--ys-ink-secondary);
+}
+
+/* Skip link for keyboard accessibility */
+.ys-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ys-ink);
+    color: #FFFFFF;
+    padding: 0.65rem 1rem;
+    z-index: 100;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.ys-skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    border-radius: var(--ys-radius-sm);
+}
+
+/* ==========================================================================
+   1. MINIMALIST FLOATING GLASS NAVBAR (Glass Surface #1)
+   ========================================================================== */
+.ys-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--ys-glass-bg-nav);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-bottom: 1px solid var(--ys-hairline);
+}
+
+.ys-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 72px;
+}
+
+.ys-brand {
+    font-family: var(--ys-font-display);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ys-ink) !important;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ys-brand span {
+    font-family: var(--ys-font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ys-ink-secondary);
+    margin-left: 0.45rem;
+    letter-spacing: 0.04em;
+}
+
+.ys-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.ys-nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ys-ink-secondary) !important;
+    text-decoration: none;
+    padding: 0.35rem 0;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.ys-nav-link:hover,
+.ys-nav-link.is-active {
+    color: var(--ys-ink) !important;
+    border-bottom-color: var(--ys-sage);
+}
+
+.ys-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ==========================================================================
+   2. BUTTONS & INTERACTIVE STATES
+   ========================================================================== */
+.ys-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: var(--ys-sage);
+    color: #FFFFFF !important;
+    border: 1px solid var(--ys-sage);
+    border-radius: var(--ys-radius-pill);
+    padding: 0.65rem 1.45rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+.ys-btn-primary:hover {
+    background-color: var(--ys-sage-hover);
+    border-color: var(--ys-sage-hover);
+    color: #FFFFFF !important;
+}
+
+.ys-btn-primary:active {
+    transform: scale(0.98);
+}
+
+.ys-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: transparent;
+    color: var(--ys-ink) !important;
+    border: 1px solid var(--ys-hairline-strong);
+    border-radius: var(--ys-radius-pill);
+    padding: 0.6rem 1.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+.ys-btn-outline:hover {
+    border-color: var(--ys-sage);
+    background-color: var(--ys-sage-tint);
+    color: var(--ys-ink) !important;
+}
+
+.ys-btn-outline:active {
+    transform: scale(0.98);
+}
+
+.ys-btn-sm {
+    padding: 0.45rem 1.05rem;
+    font-size: 0.82rem;
+}
+
+.ys-text-link {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ys-ink) !important;
+    text-decoration: none;
+    border-bottom: 1px solid var(--ys-hairline-strong);
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ys-text-link:hover {
+    color: var(--ys-sage) !important;
+    border-bottom-color: var(--ys-sage);
+}
+
+/* ==========================================================================
+   3. HERO — FULL-BLEED ARCHITECTURAL PHOTO + SINGLE FOCAL GLASS PANEL (#2)
+   ========================================================================== */
+.ys-hero {
+    position: relative;
+    min-height: 88dvh;
+    display: flex;
+    align-items: flex-end;
+    padding: 4rem 0 clamp(2.5rem, 6vw, 4.5rem);
+    overflow: hidden;
+    background-color: var(--ys-surface-soft);
+}
+
+.ys-hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    z-index: 0;
+}
+
+.ys-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(30, 40, 33, 0.06) 0%,
+        rgba(30, 40, 33, 0.02) 45%,
+        rgba(30, 40, 33, 0.36) 100%
+    );
+    z-index: 1;
+}
+
+.ys-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+/* True Glassmorphism focal panel */
+.ys-glass-panel {
+    background: var(--ys-glass-bg);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    border: 1px solid var(--ys-glass-border);
+    border-radius: var(--ys-radius-lg);
+    box-shadow: var(--ys-glass-shadow);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    max-width: 560px;
+}
+
+.ys-hero-title {
+    font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+    line-height: 1.05;
+    margin: 0 0 1rem;
+}
+
+.ys-hero-desc {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--ys-ink);
+    opacity: 0.86;
+    margin: 0 0 1.75rem;
+    max-width: 44ch;
+}
+
+/* ==========================================================================
+   4. SECTIONS & EDITORIAL LAYOUTS (Clean Solid Surfaces + Hairlines)
+   ========================================================================== */
+.ys-section {
+    padding: clamp(4rem, 7vw, 6.5rem) 0;
+}
+
+.ys-section-soft {
+    background-color: var(--ys-surface-soft);
+    border-top: 1px solid var(--ys-hairline);
+    border-bottom: 1px solid var(--ys-hairline);
+}
+
+.ys-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.ys-section-title {
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    line-height: 1.1;
+    margin: 0;
+}
+
+.ys-section-sub {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--ys-ink-secondary);
+    max-width: 52ch;
+    margin: 0.5rem 0 0;
+}
+
+/* Asymmetric Sanctuary Split */
+.ys-split {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+.ys-photo-frame {
+    border-radius: var(--ys-radius-md);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--ys-surface-soft);
+}
+
+.ys-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ys-room-list {
+    margin-top: 2rem;
+    border-top: 1px solid var(--ys-hairline);
+}
+
+.ys-room-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--ys-hairline);
+}
+
+.ys-room-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.ys-room-meta {
+    font-size: 0.85rem;
+    color: var(--ys-ink-secondary);
+}
+
+/* ==========================================================================
+   5. ARCHITECTURAL TIMETABLE (Schedule — Hairline Rows, Zero Card Clutter)
+   ========================================================================== */
+.ys-timetable {
+    border-top: 1px solid var(--ys-hairline-strong);
+}
+
+.ys-timetable-row {
+    display: grid;
+    grid-template-columns: 155px 1.4fr 1fr 125px auto;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 1.2rem 0.75rem;
+    border-bottom: 1px solid var(--ys-hairline);
+    transition: background-color 0.2s ease;
+}
+
+.ys-timetable-row:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.ys-tt-time {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ys-ink);
+}
+
+.ys-tt-dur {
+    font-size: 0.8rem;
+    color: var(--ys-ink-secondary);
+    margin-top: 0.15rem;
+}
+
+.ys-tt-title {
+    font-family: var(--ys-font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ys-ink);
+}
+
+.ys-tt-sub {
+    font-size: 0.84rem;
+    color: var(--ys-ink-secondary);
+    margin-top: 0.2rem;
+}
+
+.ys-slot-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--ys-radius-sm);
+    background: var(--ys-sage-tint);
+    color: var(--ys-ink);
+}
+
+.ys-slot-tag.is-waitlist {
+    background: rgba(168, 128, 68, 0.14);
+    color: #5E431A;
+}
+
+/* ==========================================================================
+   6. MINIMALIST CLASS PASS GRID (Clean Architectural Borders, Aligned Baselines)
+   ========================================================================== */
+.ys-pass-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+}
+
+.ys-pass-item {
+    background: var(--ys-surface);
+    border: 1px solid var(--ys-hairline);
+    border-radius: var(--ys-radius-md);
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s ease;
+}
+
+.ys-pass-item:hover {
+    border-color: var(--ys-sage);
+}
+
+.ys-pass-credits {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ys-sage);
+    margin-bottom: 0.5rem;
+}
+
+.ys-pass-name {
+    font-family: var(--ys-font-display);
+    font-size: 1.65rem;
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+}
+
+.ys-pass-price {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ys-ink);
+    margin-bottom: 1.25rem;
+}
+
+.ys-pass-meta {
+    list-style: none;
+    padding: 1rem 0 0;
+    margin: 0 0 1.75rem;
+    border-top: 1px solid var(--ys-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--ys-ink-secondary);
+}
+
+/* ==========================================================================
+   7. QUIET INSTRUCTOR INDEX
+   ========================================================================== */
+.ys-instructor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem 2rem;
+    border-top: 1px solid var(--ys-hairline);
+    padding-top: 1.75rem;
+}
+
+.ys-instructor-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.ys-avatar-sq {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--ys-sage-tint);
+    border: 1px solid var(--ys-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ys-font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ys-sage);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   8. MEMBER PORTAL (/my/yoga) — SERENE WORKSPACE
+   ========================================================================== */
+.ys-portal-hero {
+    padding: 2.5rem 0 1.5rem;
+}
+
+.ys-wallet-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.ys-wallet-glass {
+    background: var(--ys-glass-bg);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--ys-glass-border);
+    border-radius: var(--ys-radius-lg);
+    box-shadow: var(--ys-glass-shadow);
+    padding: 1.75rem;
+}
+
+.ys-solid-panel {
+    background: var(--ys-surface);
+    border: 1px solid var(--ys-hairline);
+    border-radius: var(--ys-radius-md);
+    padding: 1.75rem;
+}
+
+.ys-credit-figure {
+    font-family: var(--ys-font-display);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--ys-ink);
+}
+
+.ys-clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.ys-clean-table th {
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ys-ink-secondary);
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid var(--ys-hairline-strong);
+}
+
+.ys-clean-table td {
+    padding: 0.85rem 0.5rem;
+    border-bottom: 1px solid var(--ys-hairline);
+    vertical-align: middle;
+}
+
+.ys-alert-banner {
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--ys-radius-sm);
+    font-size: 0.88rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--ys-hairline);
+    background: var(--ys-surface);
+}
+
+.ys-alert-banner.is-success {
+    border-color: rgba(85, 107, 91, 0.45);
+    background: var(--ys-surface-soft);
+    color: var(--ys-ink);
+}
+
+.ys-alert-banner.is-error {
+    border-color: rgba(168, 56, 56, 0.35);
+    background: #FBF1F1;
+    color: #6B1F1F;
+}
+
+/* ==========================================================================
+   9. MINIMAL ARCHITECTURAL FOOTER
+   ========================================================================== */
+.ys-footer {
+    border-top: 1px solid var(--ys-hairline);
+    background-color: var(--ys-canvas);
+    padding: 3rem 0 2.25rem;
+    font-size: 0.85rem;
+    color: var(--ys-ink-secondary);
+}
+
+.ys-footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--ys-hairline);
+}
+
+.ys-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    font-size: 0.8rem;
+}
+
+/* Focus visibility */
+.ys-page a:focus-visible,
+.ys-page button:focus-visible {
+    outline: 2px solid var(--ys-sage);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS (375px / 768px / 1440px)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .ys-split,
+    .ys-wallet-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ys-timetable-row {
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem 1rem;
+        padding: 1.1rem 0.25rem;
+    }
+
+    .ys-tt-room-col {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .ys-header-inner {
+        flex-wrap: wrap;
+        padding: 0.75rem 0;
+        gap: 0.65rem;
+    }
+
+    .ys-nav {
+        order: 3;
+        width: 100%;
+        gap: 1.25rem;
+        border-top: 1px solid var(--ys-hairline);
+        padding-top: 0.55rem;
+        overflow-x: auto;
+    }
+
+    .ys-brand span {
+        display: none;
+    }
+
+    .ys-hero {
+        min-height: 80dvh;
+        padding-top: 3rem;
+    }
+
+    .ys-timetable-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .ys-btn-primary,
+    .ys-btn-outline,
+    .ys-nav-link,
+    .ys-timetable-row,
+    .ys-pass-item {
+        transition: none;
+    }
+}

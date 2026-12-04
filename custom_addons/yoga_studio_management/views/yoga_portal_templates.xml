@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Card di Halaman Utama Portal /my -->
+    <template id="portal_my_home_yoga" name="Portal My Home: Yoga Studio" inherit_id="portal.portal_my_home" priority="25">
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/portal/static/src/img/portal-connection.svg'"/>
+                <t t-set="title">Surya Shala — Yoga &amp; Booking Kelas</t>
+                <t t-set="text">Lihat sisa kuota Class Pass, jadwal kelas, QR tiket, dan booking mandiri</t>
+                <t t-set="url" t-value="'/my/yoga'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Halaman Portal Member /my/yoga (Minimalist Sanctuary System) -->
+    <template id="portal_my_yoga_page" name="Portal Member Yoga Studio">
+        <t t-call="website.layout">
+            <t t-set="title">Portal Member — Surya Shala Jakarta</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="active_nav" t-value="'portal'"/>
+
+            <div class="ys-page">
+                <t t-call="yoga_studio_management.yoga_navbar"/>
+
+                <main id="main-content" class="ys-main">
+                    <div class="ys-container ys-portal-hero">
+                        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 pb-4 border-bottom" style="border-color: var(--ys-hairline) !important;">
+                            <div>
+                                <h1 class="ys-section-title mb-1">Portal member</h1>
+                                <p class="ys-muted mb-0">Halo, <strong style="color: var(--ys-ink);" t-out="partner.name"/>. Kelola kuota sesi dan reservasi matras Anda di sini.</p>
+                            </div>
+                            <a href="/my" class="ys-text-link">Pengaturan akun</a>
+                        </div>
+                    </div>
+
+                    <div class="ys-container pb-5">
+                        <!-- Flash Messages -->
+                        <div t-if="yoga_msg" class="ys-alert-banner is-success" role="status">
+                            <t t-out="yoga_msg"/>
+                        </div>
+                        <div t-if="yoga_err" class="ys-alert-banner is-error" role="alert">
+                            <t t-out="yoga_err"/>
+                        </div>
+
+                        <!-- 1. Wallet Glass Panel + QR Check-in Solid Panel -->
+                        <div class="ys-wallet-grid mb-5">
+                            <section class="ys-wallet-glass">
+                                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+                                    <div>
+                                        <div class="small ys-muted mb-1">Total kuota aktif</div>
+                                        <div class="ys-credit-figure ys-tabular">
+                                            <t t-out="total_credits"/> <span style="font-family: var(--ys-font-sans); font-size: 0.95rem; font-weight: 500; color: var(--ys-ink-secondary);">sesi tersisa</span>
+                                        </div>
+                                    </div>
+                                    <span class="ys-slot-tag">Pemotongan otomatis FEFO</span>
+                                </div>
+
+                                <t t-if="not passes">
+                                    <p class="ys-muted small mb-0 pt-3 border-top" style="border-color: var(--ys-hairline) !important;">
+                                        Anda belum memiliki paket Class Pass aktif. Kunjungi meja resepsionis studio atau halaman <a href="/packages" class="ys-text-link">Paket Pass</a>.
+                                    </p>
+                                </t>
+                                <div t-else="" class="table-responsive pt-2">
+                                    <table class="ys-clean-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Kode Pass</th>
+                                                <th>Paket</th>
+                                                <th>Sisa</th>
+                                                <th>Berlaku s/d</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="passes" t-as="p">
+                                                <td class="fw-semibold ys-tabular" t-out="p.name"/>
+                                                <td t-out="p.product_id.display_name"/>
+                                                <td class="ys-tabular fw-semibold" style="color: var(--ys-sage);">
+                                                    <t t-out="p.remaining_credits"/> / <t t-out="p.total_credits"/>
+                                                </td>
+                                                <td class="ys-tabular ys-muted" t-out="p.expiry_date"/>
+                                                <td>
+                                                    <span t-attf-class="ys-slot-tag text-capitalize #{'is-waitlist' if p.state == 'frozen' else ''}" t-out="p.state"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <aside class="ys-solid-panel d-flex flex-column justify-content-center align-items-center text-center">
+                                <h2 class="h4 mb-3">QR check-in</h2>
+                                <div class="p-2 rounded-3 mb-3" style="border: 1px solid var(--ys-hairline);">
+                                    <img t-attf-src="/report/barcode/?barcode_type=QR&amp;value={{partner.mobile or partner.phone or partner.id}}&amp;width=144&amp;height=144"
+                                         alt="Kode QR Check-in Member Surya Shala" class="img-fluid" style="max-width: 144px;"/>
+                                </div>
+                                <p class="small ys-muted mb-0" style="max-width: 24ch;">Tunjukkan kode ini di meja resepsionis saat tiba di studio.</p>
+                            </aside>
+                        </div>
+
+                        <!-- 2. Jadwal Tersedia (Self-Service Architectural Timetable) -->
+                        <section class="mb-5">
+                            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+                                <h2 class="h3 mb-0">Pesan kelas mendatang</h2>
+                                <span class="small ys-muted">Pembatalan gratis hingga 6 jam sebelum kelas</span>
+                            </div>
+
+                            <div t-if="not upcoming_sessions" class="py-4 ys-muted border-top" style="border-color: var(--ys-hairline) !important;">
+                                Belum ada jadwal kelas terbuka saat ini.
+                            </div>
+
+                            <div t-else="" class="ys-timetable">
+                                <div t-foreach="upcoming_sessions" t-as="sess" class="ys-timetable-row">
+                                    <div>
+                                        <div class="ys-tt-time ys-tabular" t-out="format_dt(sess.start_datetime)"/>
+                                        <div class="ys-tt-dur ys-tabular"><t t-out="sess.duration_minutes"/> menit</div>
+                                    </div>
+                                    <div>
+                                        <div class="ys-tt-title" t-out="sess.class_type_id.name"/>
+                                        <div class="ys-tt-sub" t-out="sess.effective_instructor_id.name"/>
+                                    </div>
+                                    <div class="ys-tt-room-col ys-muted small" t-out="sess.room_id.name"/>
+                                    <div>
+                                        <span t-if="sess.state == 'full'" class="ys-slot-tag is-waitlist">Waitlist</span>
+                                        <span t-else="" class="ys-slot-tag ys-tabular"><t t-out="sess.available_slots"/> slot</span>
+                                    </div>
+                                    <div>
+                                        <t t-set="existing_b" t-value="booked_session_map.get(sess.id)"/>
+                                        <t t-if="existing_b">
+                                            <span class="ys-slot-tag ys-tabular">Terdaftar · <t t-out="existing_b.name"/></span>
+                                        </t>
+                                        <form t-else="" t-attf-action="/my/yoga/book/{{sess.id}}" method="post">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <button type="submit"
+                                                    t-attf-class="ys-btn-sm #{'ys-btn-outline' if sess.state == 'full' else 'ys-btn-primary'}">
+                                                <t t-if="sess.state == 'full'">Masuk waitlist</t>
+                                                <t t-else="">Pesan (1 kuota)</t>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 3. Riwayat & Booking Aktif Saya -->
+                        <section>
+                            <h2 class="h3 mb-3">Booking saya</h2>
+                            <div t-if="not my_bookings" class="py-4 ys-muted border-top" style="border-color: var(--ys-hairline) !important;">
+                                Anda belum memiliki reservasi kelas.
+                            </div>
+                            <div t-else="" class="table-responsive">
+                                <table class="ys-clean-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Kode Tiket</th>
+                                            <th>Kelas</th>
+                                            <th>Jadwal</th>
+                                            <th>Ruangan</th>
+                                            <th>Status</th>
+                                            <th class="text-end">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="my_bookings" t-as="b">
+                                            <td class="fw-semibold ys-tabular" t-out="b.name"/>
+                                            <td t-out="b.class_type_id.name"/>
+                                            <td class="ys-tabular ys-muted" t-out="format_dt(b.session_start)"/>
+                                            <td class="ys-muted" t-out="b.room_id.name"/>
+                                            <td>
+                                                <span t-attf-class="ys-slot-tag text-capitalize #{'is-waitlist' if b.state == 'waitlisted' else ''}" t-out="b.state"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <form t-if="b.state in ('booked', 'waitlisted')"
+                                                      t-attf-action="/my/yoga/cancel/{{b.id}}" method="post" class="d-inline">
+                                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                                    <button type="submit" class="ys-btn-outline ys-btn-sm"
+                                                            style="border-color: rgba(168,56,56,0.35); color: #7A2323 !important;"
+                                                            onclick="return confirm('Batalkan booking ini? Pembatalan di bawah 6 jam sebelum kelas akan memotong 1 kuota.')">
+                                                        Batalkan
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </main>
+
+                <t t-call="yoga_studio_management.yoga_footer"/>
+            </div>
+        </t>
+    </template>
+</odoo>

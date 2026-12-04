@@ -1,13 +1,15 @@
 {
     "name": "Yoga Studio Management",
-    "version": "18.0.3.0.0",
+    "version": "18.0.5.2.0",
     "category": "Services/Wellness",
-    "summary": "Integrated ERP for Yoga Studio: Class Pass Wallet (FEFO), Hybrid Booking, Check-in & Instructor Commission",
+    "summary": "Integrated ERP for Yoga Studio: Class Pass Wallet (FEFO), POS/Invoice Auto-Pass, Portal Booking, Check-in & Commission",
     "description": """
         Custom module implementing Yoga Studio ERP based on PRD v1.0:
         - Sprint 1: Master Studio Rooms, Class Types, Member 360° Health & Waiver Profile, RBAC Security.
         - Sprint 2: Class Pass Wallet Engine, FEFO Credit Consumption, Freeze Pass Wizard, Product Template Config.
         - Sprint 3: Class Scheduling, Conflict Detection, Recurring Generator, Booking & Waitlist Engine, Front Desk Check-in Console.
+        - Sprint 4: 3-Tier Instructor Commission & Payout Engine, PDF Payslip Report, WhatsApp Automated Triggers (WA-01..07), Cron Jobs & BI Pivot/Graph Views.
+        - Fase 2: Auto-generate Member Pass on POS & Invoice Payment, Deferred Revenue Valuation & Liability BI, Website & Member Portal (/my/yoga) with Natural Sage Glassmorphism UI.
     """,
     "author": "Yoga Studio ERP Team",
     "website": "https://localhost:8069",
@@ -18,24 +20,41 @@
         "contacts",
         "product",
         "hr",
+        "account",
+        "sale_management",
+        "point_of_sale",
+        "portal",
+        "website",
     ],
     "data": [
         "security/yoga_security.xml",
         "security/ir.model.access.csv",
         "data/ir_sequence_data.xml",
+        "data/yoga_default_data.xml",
+        "data/ir_cron_data.xml",
         "wizards/yoga_freeze_pass_wizard_views.xml",
         "wizards/yoga_schedule_generator_wizard_views.xml",
+        "reports/yoga_instructor_payout_report.xml",
         "views/yoga_studio_room_views.xml",
         "views/yoga_class_type_views.xml",
         "views/product_template_views.xml",
         "views/yoga_member_pass_views.xml",
         "views/yoga_class_session_views.xml",
         "views/yoga_class_booking_views.xml",
+        "views/yoga_instructor_commission_views.xml",
+        "views/yoga_whatsapp_views.xml",
+        "views/yoga_website_templates.xml",
+        "views/yoga_portal_templates.xml",
         "views/res_partner_views.xml",
         "views/hr_employee_views.xml",
         "views/res_config_settings_views.xml",
         "views/yoga_menus.xml",
     ],
+    "assets": {
+        "web.assets_frontend": [
+            "yoga_studio_management/static/src/css/yoga_website.css",
+        ],
+    },
     "application": True,
     "installable": True,
     "auto_install": False,
