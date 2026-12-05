@@ -50,8 +50,14 @@
                     <a href="/my/yoga" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'portal' else ''}">Portal Member</a>
                 </nav>
                 <div class="ys-nav-actions">
-                    <a t-if="request.env.user._is_public()" href="/web/login?redirect=/my/yoga" class="ys-btn-primary ys-btn-sm">Masuk</a>
-                    <a t-else="" href="/my/yoga" class="ys-btn-primary ys-btn-sm">Dompet Kuota</a>
+                    <t t-if="request.env.user._is_public()">
+                        <a href="/yoga/register" class="ys-btn-outline ys-btn-sm">Daftar</a>
+                        <a href="/yoga/login?redirect=/my/yoga" class="ys-btn-primary ys-btn-sm">Masuk</a>
+                    </t>
+                    <t t-else="">
+                        <a href="/my/yoga" class="ys-btn-primary ys-btn-sm">Dompet Kuota</a>
+                        <a href="/web/session/logout?redirect=/" class="ys-btn-outline ys-btn-sm">Keluar</a>
+                    </t>
                 </div>
             </div>
         </header>

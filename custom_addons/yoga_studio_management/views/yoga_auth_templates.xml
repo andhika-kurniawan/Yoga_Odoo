@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. HALAMAN LOGIN MEMBER: /yoga/login -->
+    <template id="yoga_login_page" name="Masuk Member — Surya Shala Jakarta">
+        <t t-call="website.layout">
+            <t t-set="title">Masuk Member — Surya Shala Jakarta</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="active_nav" t-value="'portal'"/>
+
+            <div class="ys-page">
+                <t t-call="yoga_studio_management.yoga_navbar"/>
+
+                <main id="main-content" class="ys-main ys-auth-wrap">
+                    <div class="ys-container">
+                        <div class="ys-auth-grid">
+                            <!-- Left visual sanctuary note (hidden on very small screens or stacked cleanly) -->
+                            <div class="ys-auth-intro">
+                                <h1 class="ys-auth-title">Selamat datang kembali di ruang latihan Anda</h1>
+                                <p class="ys-section-sub">
+                                    Masuk untuk melihat sisa kuota Class Pass, memesan matras pada sesi pilihan, dan membuka kode QR check-in studio.
+                                </p>
+                                <div class="ys-auth-photo mt-4">
+                                    <img src="/yoga_studio_management/static/src/img/studio_sanctuary.jpg"
+                                         alt="Ruang tunggu tenang Surya Shala Jakarta"/>
+                                </div>
+                            </div>
+
+                            <!-- Right Focal Glass Form -->
+                            <div class="ys-auth-card">
+                                <h2 class="h3 mb-1">Masuk ke akun</h2>
+                                <p class="small ys-muted mb-4">
+                                    Belum memiliki akun member?
+                                    <a t-attf-href="/yoga/register?redirect={{redirect or '/my/yoga'}}" class="ys-text-link">Daftar member baru</a>
+                                </p>
+
+                                <div t-if="error" class="ys-alert-banner is-error" role="alert">
+                                    <t t-out="error"/>
+                                </div>
+                                <div t-if="info_msg" class="ys-alert-banner is-success" role="status">
+                                    <t t-out="info_msg"/>
+                                </div>
+
+                                <form action="/yoga/login" method="post" class="ys-form">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="redirect" t-att-value="redirect or '/my/yoga'"/>
+
+                                    <div class="ys-field">
+                                        <label for="ys_login_email" class="ys-label">Alamat email</label>
+                                        <input type="email" id="ys_login_email" name="login"
+                                               t-att-value="login"
+                                               class="ys-input"
+                                               placeholder="nama@email.com"
+                                               autocomplete="username"
+                                               required="required"/>
+                                    </div>
+
+                                    <div class="ys-field">
+                                        <div class="d-flex justify-content-between align-items-baseline">
+                                            <label for="ys_login_password" class="ys-label">Kata sandi</label>
+                                        </div>
+                                        <input type="password" id="ys_login_password" name="password"
+                                               class="ys-input"
+                                               placeholder="Masukkan kata sandi"
+                                               autocomplete="current-password"
+                                               required="required"/>
+                                    </div>
+
+                                    <button type="submit" class="ys-btn-primary w-100 mt-2">Masuk ke portal</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+                <t t-call="yoga_studio_management.yoga_footer"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- 2. HALAMAN PENDAFTARAN MEMBER BARU: /yoga/register -->
+    <template id="yoga_register_page" name="Daftar Member Baru — Surya Shala Jakarta">
+        <t t-call="website.layout">
+            <t t-set="title">Daftar Member — Surya Shala Jakarta</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="active_nav" t-value="'portal'"/>
+
+            <div class="ys-page">
+                <t t-call="yoga_studio_management.yoga_navbar"/>
+
+                <main id="main-content" class="ys-main ys-auth-wrap">
+                    <div class="ys-container">
+                        <div class="ys-register-shell">
+                            <div class="mb-4">
+                                <h1 class="ys-section-title mb-2">Pendaftaran member baru</h1>
+                                <p class="ys-muted mb-0">
+                                    Buat akun untuk memesan kelas secara mandiri dan memantau sisa kuota sesi Anda. Sudah terdaftar?
+                                    <a t-attf-href="/yoga/login?redirect={{redirect or '/my/yoga'}}" class="ys-text-link">Masuk di sini</a>
+                                </p>
+                            </div>
+
+                            <div t-if="error" class="ys-alert-banner is-error" role="alert">
+                                <t t-out="error"/>
+                            </div>
+
+                            <form action="/yoga/register" method="post" class="ys-auth-card ys-register-card">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="redirect" t-att-value="redirect or '/my/yoga'"/>
+
+                                <!-- Bagian 1: Informasi Akun & Kontak -->
+                                <div class="ys-form-section">
+                                    <h2 class="h4 mb-3">Data diri &amp; akun</h2>
+                                    <div class="ys-form-row">
+                                        <div class="ys-field">
+                                            <label for="ys_reg_name" class="ys-label">Nama lengkap</label>
+                                            <input type="text" id="ys_reg_name" name="name"
+                                                   t-att-value="name"
+                                                   class="ys-input"
+                                                   placeholder="Sesuai identitas Anda"
+                                                   autocomplete="name"
+                                                   required="required"/>
+                                        </div>
+                                        <div class="ys-field">
+                                            <label for="ys_reg_mobile" class="ys-label">Nomor WhatsApp aktif</label>
+                                            <input type="tel" id="ys_reg_mobile" name="mobile"
+                                                   t-att-value="mobile"
+                                                   class="ys-input ys-tabular"
+                                                   placeholder="0812xxxxxxxx"
+                                                   autocomplete="tel"
+                                                   required="required"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="ys-field">
+                                        <label for="ys_reg_email" class="ys-label">Alamat email (digunakan untuk login)</label>
+                                        <input type="email" id="ys_reg_email" name="login"
+                                               t-att-value="login"
+                                               class="ys-input"
+                                               placeholder="nama@email.com"
+                                               autocomplete="email"
+                                               required="required"/>
+                                    </div>
+
+                                    <div class="ys-form-row">
+                                        <div class="ys-field">
+                                            <label for="ys_reg_pw" class="ys-label">Kata sandi (min. 8 karakter)</label>
+                                            <input type="password" id="ys_reg_pw" name="password"
+                                                   class="ys-input"
+                                                   minlength="8"
+                                                   autocomplete="new-password"
+                                                   required="required"/>
+                                        </div>
+                                        <div class="ys-field">
+                                            <label for="ys_reg_pw2" class="ys-label">Ulangi kata sandi</label>
+                                            <input type="password" id="ys_reg_pw2" name="confirm_password"
+                                                   class="ys-input"
+                                                   minlength="8"
+                                                   autocomplete="new-password"
+                                                   required="required"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bagian 2: Profil Latihan & Kondisi Fisik -->
+                                <div class="ys-form-section pt-4 mt-4 border-top" style="border-color: var(--ys-hairline) !important;">
+                                    <h2 class="h4 mb-1">Profil latihan &amp; catatan kesehatan</h2>
+                                    <p class="small ys-muted mb-3">
+                                        Informasi ini bersifat rahasia dan hanya terlihat oleh tim resepsionis serta instruktur yang mengajar kelas Anda agar penyesuaian postur tetap aman.
+                                    </p>
+
+                                    <div class="ys-field">
+                                        <label for="ys_reg_level" class="ys-label">Pengalaman latihan yoga</label>
+                                        <select id="ys_reg_level" name="experience_level" class="ys-input">
+                                            <option value="beginner" t-att-selected="'selected' if experience_level == 'beginner' else None">Pemula (Beginner)</option>
+                                            <option value="intermediate" t-att-selected="'selected' if experience_level == 'intermediate' else None">Menengah (Intermediate)</option>
+                                            <option value="advanced" t-att-selected="'selected' if experience_level == 'advanced' else None">Lanjutan (Advanced)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="ys-field">
+                                        <span class="ys-label d-block mb-2">Kondisi khusus yang perlu diperhatikan instruktur (opsional)</span>
+                                        <div class="ys-check-grid">
+                                            <label class="ys-check-item">
+                                                <input type="checkbox" name="injury_low_back" value="1" t-att-checked="'checked' if injury_low_back else None"/>
+                                                <span>Nyeri punggung bawah (Low back)</span>
+                                            </label>
+                                            <label class="ys-check-item">
+                                                <input type="checkbox" name="injury_knee" value="1" t-att-checked="'checked' if injury_knee else None"/>
+                                                <span>Cedera lutut (Knee)</span>
+                                            </label>
+                                            <label class="ys-check-item">
+                                                <input type="checkbox" name="injury_wrist" value="1" t-att-checked="'checked' if injury_wrist else None"/>
+                                                <span>Pergelangan tangan sensitif (Wrist)</span>
+                                            </label>
+                                            <label class="ys-check-item">
+                                                <input type="checkbox" name="pregnancy" value="1" t-att-checked="'checked' if pregnancy else None"/>
+                                                <span>Kehamilan (Prenatal)</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="ys-field">
+                                        <label for="ys_reg_notes" class="ys-label">Catatan medis tambahan (opsional)</label>
+                                        <textarea id="ys_reg_notes" name="medical_notes" rows="2" class="ys-input"
+                                                  placeholder="Contoh: pasca pemulihan bahu kanan, trimester ke-2, dll."><t t-out="medical_notes or ''"/></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Bagian 3: Digital Waiver -->
+                                <div class="pt-3 mt-3 border-top" style="border-color: var(--ys-hairline) !important;">
+                                    <label class="ys-check-item align-items-start mb-4">
+                                        <input type="checkbox" name="waiver_accepted" value="1"
+                                               t-att-checked="'checked' if waiver_accepted else None"
+                                               required="required" class="mt-1"/>
+                                        <span class="small ys-muted">
+                                            Saya menyatakan bahwa informasi kondisi kesehatan di atas benar, memahami batas kemampuan tubuh saya selama berlatih di studio, dan menyetujui ketentuan keselamatan latihan Surya Shala Jakarta (Digital Liability Waiver).
+                                        </span>
+                                    </label>
+
+                                    <button type="submit" class="ys-btn-primary w-100">Buat akun member</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+
+                <t t-call="yoga_studio_management.yoga_footer"/>
+            </div>
+        </t>
+    </template>
+</odoo>

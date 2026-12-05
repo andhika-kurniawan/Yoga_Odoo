@@ -17,8 +17,10 @@ class YogaCustomerPortal(CustomerPortal):
             ])
         return values
 
-    @http.route(["/my/yoga"], type="http", auth="user", website=True)
+    @http.route(["/my/yoga"], type="http", auth="public", website=True)
     def portal_my_yoga(self, **kw):
+        if request.env.user._is_public():
+            return request.redirect("/yoga/login?redirect=/my/yoga")
         partner = request.env.user.partner_id
         now = fields.Datetime.now()
 

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data noupdate="0">
+        <!-- Enable Free B2C Portal Self-Registration safely via set_param -->
+        <function model="ir.config_parameter" name="set_param" eval="('auth_signup.invitation_scope', 'b2c')"/>
+    </data>
+
     <data noupdate="1">
         <!-- Default 3-Tier Headcount Bonus Rules (PRD 3.2.D.3) -->
         <record id="yoga_commission_tier_1" model="yoga.instructor.commission.tier">

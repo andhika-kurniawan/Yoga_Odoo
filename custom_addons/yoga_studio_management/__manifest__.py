@@ -1,6 +1,6 @@
 {
     "name": "Yoga Studio Management",
-    "version": "18.0.5.2.0",
+    "version": "18.0.5.3.0",
     "category": "Services/Wellness",
     "summary": "Integrated ERP for Yoga Studio: Class Pass Wallet (FEFO), POS/Invoice Auto-Pass, Portal Booking, Check-in & Commission",
     "description": """
@@ -9,7 +9,7 @@
         - Sprint 2: Class Pass Wallet Engine, FEFO Credit Consumption, Freeze Pass Wizard, Product Template Config.
         - Sprint 3: Class Scheduling, Conflict Detection, Recurring Generator, Booking & Waitlist Engine, Front Desk Check-in Console.
         - Sprint 4: 3-Tier Instructor Commission & Payout Engine, PDF Payslip Report, WhatsApp Automated Triggers (WA-01..07), Cron Jobs & BI Pivot/Graph Views.
-        - Fase 2: Auto-generate Member Pass on POS & Invoice Payment, Deferred Revenue Valuation & Liability BI, Website & Member Portal (/my/yoga) with Natural Sage Glassmorphism UI.
+        - Fase 2: Auto-generate Member Pass on POS & Invoice Payment, Deferred Revenue Valuation & Liability BI, Minimalist Website, Self-Service Portal Auth (/yoga/login & /yoga/register) & Member Portal (/my/yoga).
     """,
     "author": "Yoga Studio ERP Team",
     "website": "https://localhost:8069",
@@ -25,6 +25,7 @@
         "point_of_sale",
         "portal",
         "website",
+        "auth_signup",
     ],
     "data": [
         "security/yoga_security.xml",
@@ -44,6 +45,7 @@
         "views/yoga_instructor_commission_views.xml",
         "views/yoga_whatsapp_views.xml",
         "views/yoga_website_templates.xml",
+        "views/yoga_auth_templates.xml",
         "views/yoga_portal_templates.xml",
         "views/res_partner_views.xml",
         "views/hr_employee_views.xml",
