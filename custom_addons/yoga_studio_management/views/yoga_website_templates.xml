@@ -35,29 +35,38 @@
         </record>
     </data>
 
-    <!-- Reusable Minimalist Floating Glass Navbar -->
+    <!-- Reusable Symmetrical 3-Column Sage Navbar -->
     <template id="yoga_navbar" name="Surya Shala Minimal Navbar">
         <a href="#main-content" class="ys-skip-link">Langsung ke konten utama</a>
         <header class="ys-header">
-            <div class="ys-container ys-header-inner">
-                <a href="/" class="ys-brand">
-                    Surya Shala<span>Jakarta</span>
-                </a>
-                <nav class="ys-nav" aria-label="Navigasi Utama">
-                    <a href="/" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'home' else ''}">Beranda</a>
-                    <a href="/classes" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'classes' else ''}">Jadwal</a>
-                    <a href="/packages" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'packages' else ''}">Paket Pass</a>
-                    <a href="/my/yoga" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'portal' else ''}">Portal Member</a>
-                </nav>
-                <div class="ys-nav-actions">
-                    <t t-if="request.env.user._is_public()">
-                        <a href="/yoga/register" class="ys-btn-outline ys-btn-sm">Daftar</a>
-                        <a href="/yoga/login?redirect=/my/yoga" class="ys-btn-primary ys-btn-sm">Masuk</a>
-                    </t>
-                    <t t-else="">
-                        <a href="/my/yoga" class="ys-btn-primary ys-btn-sm">Dompet Kuota</a>
-                        <a href="/web/session/logout?redirect=/" class="ys-btn-outline ys-btn-sm">Keluar</a>
-                    </t>
+            <div class="ys-header-wrap">
+                <div class="ys-header-inner">
+                    <a href="/" class="ys-brand">
+                        <svg class="ys-brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M16 6C13.5 10.5 12.5 14.8 16 21C19.5 14.8 18.5 10.5 16 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M16 21C11.5 19.5 7.5 16.2 6.5 11.5C10.5 12.2 13.8 15 16 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M16 21C20.5 19.5 24.5 16.2 25.5 11.5C21.5 12.2 18.2 15 16 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M9 24.5C13.5 23.2 18.5 23.2 23 24.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                        Surya Shala<span>Jakarta</span>
+                    </a>
+                    <nav class="ys-nav" aria-label="Navigasi Utama">
+                        <a href="/" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'home' else ''}">Beranda</a>
+                        <a href="/#tentang-studio" class="ys-nav-link">Ruang Studio</a>
+                        <a href="/classes" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'classes' else ''}">Jadwal Kelas</a>
+                        <a href="/packages" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'packages' else ''}">Paket Pass</a>
+                        <a href="/my/yoga" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'portal' else ''}">Portal Member</a>
+                    </nav>
+                    <div class="ys-nav-actions">
+                        <t t-if="request.env.user._is_public()">
+                            <a href="/yoga/register" class="ys-nav-quiet-link">Daftar</a>
+                            <a href="/yoga/login?redirect=/my/yoga" class="ys-btn-primary">Masuk Portal</a>
+                        </t>
+                        <t t-else="">
+                            <a href="/web/session/logout?redirect=/" class="ys-nav-quiet-link">Keluar</a>
+                            <a href="/my/yoga" class="ys-btn-primary">Dompet Kuota</a>
+                        </t>
+                    </div>
                 </div>
             </div>
         </header>
@@ -98,30 +107,46 @@
                 <t t-call="yoga_studio_management.yoga_navbar"/>
 
                 <main id="main-content" class="ys-main">
-                    <!-- Hero: Full-bleed studio architecture + ONE refined floating glass panel -->
-                    <section class="ys-hero">
-                        <img src="/yoga_studio_management/static/src/img/hero_studio.jpg"
-                             alt="Ruang shala Surya Shala Jakarta bermandikan cahaya pagi alami dengan matras linen dan dinding aksen hijau sage"
-                             class="ys-hero-media"/>
-                        <div class="ys-hero-scrim"/>
-                        <div class="ys-container ys-hero-inner">
-                            <div class="ys-glass-panel">
-                                <h1 class="ys-hero-title">
-                                    Ruang hening untuk napas dan gerak yang sadar
-                                </h1>
-                                <p class="ys-hero-desc">
-                                    Studio yoga urban dengan kapasitas matras terbatas per sesi, cahaya alami, dan reservasi mandiri tanpa antre.
-                                </p>
-                                <div class="d-flex flex-wrap align-items-center gap-3">
-                                    <a href="/classes" class="ys-btn-primary">Lihat jadwal kelas</a>
-                                    <a href="/my/yoga" class="ys-text-link">Masuk portal member</a>
+                    <!-- Hero: Inset Rounded Frame (Nivaya Editorial Layout + Natural Sage Theme) -->
+                    <section class="ys-hero-outer">
+                        <div class="ys-hero-frame">
+                            <img src="/yoga_studio_management/static/src/img/hero_pose_sage.jpg"
+                                 alt="Praktisi yoga dalam pose Vrksasana menghadap kolam reflektif tenang dan siluet kota Jakarta di pagi hari"
+                                 class="ys-hero-media"/>
+                            <div class="ys-hero-scrim"/>
+                            <div class="ys-hero-bottom">
+                                <div class="ys-hero-left">
+                                    <div class="ys-hero-kicker">Ketenangan · Keseimbangan · Kesadaran</div>
+                                    <h1 class="ys-hero-title">
+                                        Gerak Bebas,<br/>
+                                        Napas Dalam,<br/>
+                                        Hidup Utuh
+                                    </h1>
+                                </div>
+                                <div class="ys-hero-right">
+                                    <p class="ys-hero-desc">
+                                        Kelas berkapasitas terbatas, pengajar tersertifikasi, dan ruang tenang di jantung Jakarta. Temukan latihan yang menyatu dengan minggu Anda.
+                                    </p>
+                                    <div class="ys-hero-proof">
+                                        <div class="ys-avatar-stack" aria-hidden="true">
+                                            <span class="ys-avatar-dot">A</span>
+                                            <span class="ys-avatar-dot">N</span>
+                                            <span class="ys-avatar-dot">R</span>
+                                            <span class="ys-avatar-dot">S</span>
+                                        </div>
+                                        <div>
+                                            <div class="ys-proof-stars" aria-hidden="true">★★★★★</div>
+                                            <div class="ys-proof-label ys-tabular">4.9/5 Studio Jakarta</div>
+                                        </div>
+                                    </div>
+                                    <a href="/classes" class="ys-btn-hero-light">Mulai Latihan</a>
                                 </div>
                             </div>
                         </div>
                     </section>
 
                     <!-- Section 2: Studio Sanctuary & Rooms (Asymmetric Split) -->
-                    <section class="ys-section">
+                    <section id="tentang-studio" class="ys-section">
                         <div class="ys-container">
                             <div class="ys-split">
                                 <div class="ys-photo-frame">
