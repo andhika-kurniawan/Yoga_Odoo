@@ -241,7 +241,7 @@
                                     <div class="ys-tt-dark-action">
                                         <a href="/my/yoga" class="ys-btn-forest-action">
                                             <t t-if="sess.state == 'full'">Masuk Waitlist</t>
-                                            <t t-else="">Pesan Matras</t>
+                                            <t t-else="">Pesan Kelas</t>
                                         </a>
                                     </div>
                                 </div>
@@ -299,7 +299,7 @@
                                             </div>
                                         </dl>
                                     </div>
-                                    <a t-attf-href="/yoga/checkout/{{pkg.id}}" class="ys-btn-primary ys-btn-touch w-100">Beli paket dengan QRIS</a>
+                                    <a t-attf-href="/yoga/checkout/{{pkg.id}}" class="ys-btn-primary ys-btn-touch w-100">Beli Paket</a>
                                 </article>
                             </div>
                         </div>
@@ -487,7 +487,7 @@
                                                     <button type="submit"
                                                             t-attf-class="ys-btn-sched #{'is-waitlist' if sess.state == 'full' else ''}">
                                                         <t t-if="sess.state == 'full'">Masuk Waitlist</t>
-                                                        <t t-else="">Pesan Matras</t>
+                                                        <t t-else="">Pesan Kelas</t>
                                                     </button>
                                                 </form>
                                                 <a t-else="" t-attf-href="/yoga/login?redirect=/classes" class="ys-btn-sched">
@@ -590,7 +590,7 @@
                                                 <div class="ys-dropin-unit">per 1 kunjungan</div>
                                             </div>
                                             <a t-attf-href="/yoga/checkout/{{dpkg.id}}" class="ys-btn-outline ys-btn-touch">
-                                                Beli 1 sesi (QRIS)
+                                                Beli Paket
                                             </a>
                                         </div>
                                     </article>
@@ -642,7 +642,7 @@
                                             </dl>
                                         </div>
                                         <a t-attf-href="/yoga/checkout/{{pkg.id}}" class="ys-btn-primary ys-btn-touch w-100">
-                                            Beli paket (QRIS)
+                                            Beli Paket
                                         </a>
                                     </article>
                                 </div>
@@ -664,7 +664,7 @@
                                     <div class="ys-policy-cell">
                                         <h3 class="ys-policy-title">Pembayaran QRIS instan</h3>
                                         <p class="ys-policy-desc">
-                                            Transaksi QRIS yang terkonfirmasi langsung mengaktifkan kuota di Portal Member dan siap dipakai untuk memesan matras.
+                                            Transaksi QRIS yang terkonfirmasi langsung mengaktifkan kuota di Portal Member dan siap dipakai untuk memesan kelas.
                                         </p>
                                     </div>
                                     <div class="ys-policy-cell">

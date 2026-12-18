@@ -128,7 +128,7 @@
                                 </div>
 
                                 <div t-if="not my_bookings" class="ys-empty-box">
-                                    <p class="ys-muted mb-0">Belum ada reservasi kelas. Pilih salah satu jadwal tersedia di bawah untuk memesan matras.</p>
+                                    <p class="ys-muted mb-0">Belum ada reservasi kelas. Pilih salah satu jadwal tersedia di bawah untuk memesan kelas.</p>
                                 </div>
 
                                 <div t-else="" class="ys-schedule-ledger">
@@ -222,7 +222,7 @@
                                                 <button type="submit"
                                                         t-attf-class="ys-btn-sched #{'is-waitlist' if sess.state == 'full' else ''}">
                                                     <t t-if="sess.state == 'full'">Masuk Waitlist</t>
-                                                    <t t-else="">Pesan (1 Kuota)</t>
+                                                    <t t-else="">Ikut Kelas</t>
                                                 </button>
                                             </form>
                                         </div>

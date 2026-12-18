@@ -18,7 +18,7 @@
                             <div class="ys-auth-intro">
                                 <h1 class="ys-auth-title">Selamat datang kembali di ruang latihan Anda</h1>
                                 <p class="ys-section-sub">
-                                    Masuk untuk melihat sisa kuota Class Pass, memesan matras pada sesi pilihan, dan membuka kode QR check-in studio.
+                                    Masuk untuk melihat sisa kuota Class Pass, memesan kelas pada sesi pilihan, dan membuka kode QR check-in studio.
                                 </p>
                                 <div class="ys-auth-photo mt-4">
                                     <img src="/yoga_studio_management/static/src/img/studio_sanctuary.jpg"

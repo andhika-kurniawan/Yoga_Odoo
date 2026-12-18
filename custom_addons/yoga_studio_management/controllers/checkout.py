@@ -22,6 +22,36 @@ class YogaCheckoutController(http.Controller):
         tz_dt = fields.Datetime.context_timestamp(request.env.user, dt)
         return tz_dt.strftime("%d %b %Y, %H:%M")
 
+    def _format_per_session(self, pkg):
+        credits = pkg.session_credits or 0
+        if credits <= 1 or not pkg.list_price:
+            return ""
+        return self._format_idr(pkg.list_price / float(credits))
+
+    def _get_studio_meta(self, partner):
+        window_raw = request.env["ir.config_parameter"].sudo().get_param(
+            "yoga_studio_management.cancellation_window_hours", "6.0"
+        )
+        try:
+            window_hours = int(round(float(window_raw)))
+        except (TypeError, ValueError):
+            window_hours = 6
+
+        studio_name = "KYM'S YOGA"
+        if request.website and request.website.name and request.website.name != "My Website":
+            studio_name = request.website.name
+
+        active_passes = request.env["yoga.member.pass"].sudo().search([
+            ("partner_id", "=", partner.id),
+            ("state", "=", "active"),
+        ])
+        member_credits = sum(active_passes.mapped("remaining_credits"))
+        return {
+            "studio_name": studio_name,
+            "cancellation_window_hours": window_hours,
+            "member_credits": member_credits,
+        }
+
     @http.route(["/yoga/checkout/<int:product_tmpl_id>"], type="http", auth="public", methods=["GET", "POST"], website=True, sitemap=False)
     def yoga_checkout_package(self, product_tmpl_id, **post):
         if request.env.user._is_public():
@@ -49,12 +79,15 @@ class YogaCheckoutController(http.Controller):
                 _logger.exception("Checkout error for package %s: %s", pkg.id, exc)
                 error = _("Gagal menginisiasi pembayaran QRIS. Silakan coba kembali.")
 
+        meta = self._get_studio_meta(partner)
         values = {
             "pkg": pkg,
             "partner": partner,
             "error": error,
             "format_idr": self._format_idr,
+            "format_per_session": self._format_per_session,
             "active_nav": "packages",
+            **meta,
         }
         return request.render("yoga_studio_management.yoga_checkout_page", values)
 
@@ -68,6 +101,7 @@ class YogaCheckoutController(http.Controller):
         if not txn.exists() or txn.partner_id.id != partner.id:
             return request.redirect("/my/yoga")
 
+        meta = self._get_studio_meta(partner)
         values = {
             "txn": txn,
             "pkg": txn.product_tmpl_id,
@@ -75,6 +109,7 @@ class YogaCheckoutController(http.Controller):
             "format_idr": self._format_idr,
             "format_dt": self._format_dt,
             "active_nav": "packages",
+            **meta,
         }
         return request.render("yoga_studio_management.yoga_payment_qris_page", values)
 

@@ -1,81 +1,154 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- 1. CHECKOUT KONFIRMASI PAKET: /yoga/checkout/<product_tmpl_id> -->
-    <template id="yoga_checkout_page" name="Checkout Paket Class Pass — Surya Shala Jakarta">
+    <template id="yoga_checkout_page" name="Checkout Paket Class Pass">
         <t t-call="website.layout">
-            <t t-set="title">Checkout Paket — Surya Shala Jakarta</t>
+            <t t-set="title">Ringkasan Pembelian | <t t-out="studio_name or 'KYM\'S YOGA'"/></t>
             <t t-set="no_header" t-value="True"/>
             <t t-set="no_footer" t-value="True"/>
 
             <div class="ys-page">
                 <t t-call="yoga_studio_management.yoga_navbar"/>
 
-                <main id="main-content" class="ys-main ys-auth-wrap">
-                    <div class="ys-container">
-                        <div class="ys-register-shell">
-                            <div class="mb-4">
-                                <a href="/packages" class="ys-text-link small">Kembali ke daftar paket</a>
-                                <h1 class="ys-section-title mt-3 mb-1">Ringkasan pembelian paket</h1>
-                                <p class="ys-muted mb-0">Setelah pembayaran QRIS terverifikasi, kuota sesi langsung aktif di akun Anda.</p>
-                            </div>
-
-                            <div t-if="error" class="ys-alert-banner is-error" role="alert">
-                                <t t-out="error"/>
-                            </div>
-
-                            <div class="ys-wallet-grid">
-                                <!-- Detail Paket -->
-                                <div class="ys-solid-panel">
-                                    <div class="ys-pass-credits ys-tabular"><t t-out="pkg.session_credits"/> sesi · aktif <t t-out="pkg.validity_days"/> hari</div>
-                                    <h2 class="ys-pass-name" t-out="pkg.name"/>
-                                    <div class="ys-pass-price ys-tabular" t-out="format_idr(pkg.list_price)"/>
-
-                                    <ul class="ys-pass-meta mb-0">
-                                        <li>
-                                            Aturan aktivasi:
-                                            <strong style="color: var(--ys-ink);">
-                                                <t t-if="pkg.activation_rule == 'first_booking'">Aktif saat booking kelas pertama</t>
-                                                <t t-else="">Langsung aktif saat lunas</t>
-                                            </strong>
-                                        </li>
-                                        <li>
-                                            Akses kelas:
-                                            <strong style="color: var(--ys-ink);">
-                                                <t t-if="pkg.allowed_class_type_ids">
-                                                    <t t-out="', '.join(pkg.allowed_class_type_ids.mapped('name'))"/>
-                                                </t>
-                                                <t t-else="">All-Access seluruh tipe kelas</t>
-                                            </strong>
-                                        </li>
-                                        <li class="ys-tabular">Hak cuti (freeze) hingga <t t-out="pkg.max_freeze_days"/> hari</li>
-                                    </ul>
+                <main id="main-content" class="ys-main">
+                    <!-- Deep Forest Grounded Header Band -->
+                    <section class="ys-subhero-forest">
+                        <div class="ys-container">
+                            <div class="ys-subhero-grid">
+                                <div>
+                                    <a href="/packages" class="ys-text-link-light small">Kembali ke daftar paket</a>
+                                    <h1 class="ys-section-title ys-title-light mt-3">Ringkasan pembelian paket</h1>
+                                    <p class="ys-section-sub ys-sub-light">
+                                        Periksa detail paket dan penerima kuota sebelum membuat kode QRIS. Begitu pembayaran diterima, kuota aktif di akun Anda.
+                                    </p>
                                 </div>
-
-                                <!-- Konfirmasi Member & Tombol Bayar QRIS -->
-                                <div class="ys-wallet-glass d-flex flex-column justify-content-between">
-                                    <div>
-                                        <h3 class="h4 mb-3">Data penerima kuota</h3>
-                                        <div class="small mb-3 pb-3 border-bottom" style="border-color: var(--ys-hairline) !important;">
-                                            <div class="fw-semibold" t-out="partner.name"/>
-                                            <div class="ys-muted" t-out="partner.email"/>
-                                            <div class="ys-muted ys-tabular" t-out="partner.mobile or partner.phone or '-'"/>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-baseline mb-4">
-                                            <span class="small ys-muted">Total bayar (QRIS)</span>
-                                            <strong class="fs-4 ys-tabular" t-out="format_idr(pkg.list_price)"/>
-                                        </div>
+                                <div class="ys-subhero-stats">
+                                    <div class="ys-substat">
+                                        <span class="ys-substat-val ys-tabular"><t t-out="pkg.session_credits"/> sesi</span>
+                                        <span class="ys-substat-label">Kuota paket</span>
                                     </div>
-
-                                    <form t-attf-action="/yoga/checkout/{{pkg.id}}" method="post">
-                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                        <button type="submit" class="ys-btn-primary w-100">
-                                            Buat kode QRIS &amp; bayar
-                                        </button>
-                                    </form>
+                                    <div class="ys-substat">
+                                        <span class="ys-substat-val ys-tabular"><t t-out="pkg.validity_days"/> hari</span>
+                                        <span class="ys-substat-label">Masa berlaku</span>
+                                    </div>
+                                    <div class="ys-substat">
+                                        <span class="ys-substat-val ys-tabular"><t t-out="member_credits"/> sesi</span>
+                                        <span class="ys-substat-label">Saldo aktif saat ini</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </section>
+
+                    <!-- Checkout Two-Column Ledger -->
+                    <section class="ys-schedule-body">
+                        <div class="ys-container">
+                            <div t-if="error" class="ys-alert-banner is-error mb-4" role="alert">
+                                <t t-out="error"/>
+                            </div>
+
+                            <div class="ys-checkout-grid">
+                                <!-- Left: Package Specification Card -->
+                                <div class="ys-solid-panel ys-checkout-main">
+                                    <div class="ys-pass-top">
+                                        <span class="ys-pass-credits ys-tabular"><t t-out="pkg.session_credits"/> sesi</span>
+                                        <span class="ys-pass-validity ys-tabular">Aktif <t t-out="pkg.validity_days"/> hari</span>
+                                    </div>
+                                    <h2 class="ys-pass-name" t-out="pkg.name"/>
+                                    <div class="ys-pass-price-block">
+                                        <div class="ys-pass-price ys-tabular" t-out="format_idr(pkg.list_price)"/>
+                                        <div t-if="format_per_session(pkg)" class="ys-pass-unit ys-tabular">
+                                            <t t-out="format_per_session(pkg)"/> per sesi
+                                        </div>
+                                    </div>
+
+                                    <dl class="ys-pass-specs">
+                                        <div class="ys-spec-row">
+                                            <dt>Aturan aktivasi</dt>
+                                            <dd>
+                                                <t t-if="pkg.activation_rule == 'first_booking'">Saat booking kelas pertama</t>
+                                                <t t-else="">Langsung aktif saat lunas</t>
+                                            </dd>
+                                        </div>
+                                        <div class="ys-spec-row">
+                                            <dt>Akses kelas</dt>
+                                            <dd>
+                                                <t t-if="pkg.allowed_class_type_ids">
+                                                    <t t-out="', '.join(pkg.allowed_class_type_ids.mapped('name'))"/>
+                                                </t>
+                                                <t t-else="">Semua tipe kelas</t>
+                                            </dd>
+                                        </div>
+                                        <div class="ys-spec-row">
+                                            <dt>Fasilitas cuti</dt>
+                                            <dd class="ys-tabular">
+                                                <t t-if="(pkg.session_credits or 0) &gt; 1 and (pkg.max_freeze_days or 0) &gt; 0 and (pkg.max_freeze_count or 0) &gt; 0">
+                                                    Maks. <t t-out="pkg.max_freeze_days"/> hari
+                                                </t>
+                                                <t t-else="">Tidak termasuk</t>
+                                            </dd>
+                                        </div>
+                                        <div class="ys-spec-row">
+                                            <dt>Pembatalan kelas</dt>
+                                            <dd class="ys-tabular">Gratis s/d <t t-out="cancellation_window_hours"/> jam sebelum mulai</dd>
+                                        </div>
+                                    </dl>
+
+                                    <p class="ys-checkout-note">
+                                        Pembelian ini menambah saldo ke Dompet Kuota Anda. Saat memesan kelas nanti, sistem memotong sesi dari paket yang tanggal kedaluwarsanya paling dekat lebih dulu.
+                                    </p>
+                                </div>
+
+                                <!-- Right: Recipient Details & QRIS Action -->
+                                <aside class="ys-checkout-summary" aria-label="Konfirmasi pembayaran">
+                                    <div>
+                                        <h2 class="ys-checkout-box-title">Penerima kuota &amp; pembayaran</h2>
+                                        <dl class="ys-checkout-recipient">
+                                            <div class="ys-spec-row">
+                                                <dt>Nama penerima</dt>
+                                                <dd t-out="partner.name"/>
+                                            </div>
+                                            <div class="ys-spec-row">
+                                                <dt>Email akun</dt>
+                                                <dd class="ys-break-email" t-out="partner.email or 'Belum dicantumkan'"/>
+                                            </div>
+                                            <div class="ys-spec-row">
+                                                <dt>Nomor WhatsApp</dt>
+                                                <dd class="ys-tabular">
+                                                    <t t-if="partner.mobile or partner.phone" t-out="partner.mobile or partner.phone"/>
+                                                    <t t-else="">Belum dicantumkan</t>
+                                                </dd>
+                                            </div>
+                                            <div class="ys-spec-row">
+                                                <dt>Estimasi saldo akhir</dt>
+                                                <dd class="ys-tabular">
+                                                    <t t-out="member_credits + (pkg.session_credits or 0)"/> sesi aktif
+                                                </dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+
+                                    <div class="ys-checkout-action-block">
+                                        <div class="ys-checkout-total-row">
+                                            <span class="ys-checkout-total-label">Total bayar (QRIS)</span>
+                                            <strong class="ys-checkout-total-val ys-tabular" t-out="format_idr(pkg.list_price)"/>
+                                        </div>
+
+                                        <form t-attf-action="/yoga/checkout/{{pkg.id}}" method="post">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <button type="submit" class="ys-btn-primary ys-btn-touch w-100">
+                                                Buat kode QRIS &amp; bayar
+                                            </button>
+                                        </form>
+
+                                        <p class="ys-checkout-subhint">
+                                            Mendukung GoPay, OVO, DANA, ShopeePay, dan mobile banking berlogo QRIS.
+                                        </p>
+                                    </div>
+                                </aside>
+                            </div>
+                        </div>
+                    </section>
                 </main>
 
                 <t t-call="yoga_studio_management.yoga_footer"/>
@@ -84,9 +157,9 @@
     </template>
 
     <!-- 2. HALAMAN PEMBAYARAN QRIS & AUTO-POLLING: /yoga/payment/<txn_id> -->
-    <template id="yoga_payment_qris_page" name="Pembayaran QRIS — Surya Shala Jakarta">
+    <template id="yoga_payment_qris_page" name="Pembayaran QRIS">
         <t t-call="website.layout">
-            <t t-set="title">Pembayaran QRIS — Surya Shala Jakarta</t>
+            <t t-set="title">Pembayaran QRIS | <t t-out="studio_name or 'KYM\'S YOGA'"/></t>
             <t t-set="no_header" t-value="True"/>
             <t t-set="no_footer" t-value="True"/>
 

@@ -2136,3 +2136,115 @@ html {
         transition: none;
     }
 }
+
+/* ==========================================================================
+   16. CHECKOUT SUMMARY PAGE (/yoga/checkout/<id>)
+   ========================================================================== */
+.ys-checkout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+}
+
+.ys-checkout-main {
+    padding: 2rem;
+}
+
+.ys-checkout-note {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--ys-ink-secondary);
+}
+
+.ys-checkout-summary {
+    background: var(--ys-surface);
+    border: 1px solid rgba(30, 40, 33, 0.16);
+    border-radius: var(--ys-radius-md);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 96px;
+}
+
+.ys-checkout-box-title {
+    font-family: var(--ys-font-display);
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+    color: var(--ys-ink);
+}
+
+.ys-checkout-recipient {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ys-hairline);
+}
+
+.ys-break-email {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.ys-checkout-action-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ys-checkout-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    background: var(--ys-surface-soft);
+    border: 1px solid var(--ys-hairline);
+    border-radius: var(--ys-radius-sm);
+}
+
+.ys-checkout-total-label {
+    font-size: 0.88rem;
+    color: var(--ys-ink-secondary);
+    font-weight: 500;
+}
+
+.ys-checkout-total-val {
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-weight: 700;
+    color: var(--ys-ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ys-checkout-subhint {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ys-ink-secondary);
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .ys-checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ys-checkout-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .ys-checkout-main,
+    .ys-checkout-summary {
+        padding: 1.35rem 1.25rem;
+    }
+
+    .ys-checkout-total-row {
+        padding: 0.85rem 1rem;
+    }
+}
