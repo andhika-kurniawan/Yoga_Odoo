@@ -1,0 +1,462 @@
+/* ==========================================================================
+   YOGA STUDIO ERP — ENTERPRISE-STYLE DARK HOME MENU & BACKEND THEME (Odoo 18)
+   ========================================================================== */
+
+/* Systray Toolbar Controls (works in both Light & Dark mode) */
+.ys-systray-tools {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.25rem;
+}
+
+.ys-systray-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ys-systray-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   1. FULLSCREEN APP LAUNCHER OVERLAY (Enterprise Home Menu Style)
+   ========================================================================== */
+.ys-home-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    display: flex;
+    flex-direction: column;
+    color: #F1F5F9;
+    background:
+        radial-gradient(circle at 26% 24%, rgba(36, 76, 98, 0.36) 0%, transparent 52%),
+        radial-gradient(circle at 76% 74%, rgba(50, 48, 96, 0.28) 0%, transparent 56%),
+        linear-gradient(155deg, #070C14 0%, #0D1624 52%, #070B12 100%);
+    overflow-y: auto;
+    padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+
+.ys-home-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 48px;
+    margin-bottom: clamp(1.5rem, 6vh, 4rem);
+}
+
+.ys-home-close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 40px;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #E2E8F0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ys-home-close-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ys-home-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.ys-home-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #E2E8F0;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.ys-home-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+}
+
+.ys-home-company {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #CBD5E1;
+    padding-left: 0.35rem;
+    text-transform: uppercase;
+}
+
+.ys-home-center {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.ys-home-search-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 2.5rem;
+}
+
+.ys-home-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.ys-home-search {
+    width: 100%;
+    height: 42px;
+    padding: 0.5rem 1rem 0.5rem 2.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #F1F5F9;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ys-home-search::placeholder {
+    color: #94A3B8;
+}
+
+.ys-home-search:focus {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(148, 210, 189, 0.55);
+}
+
+.ys-home-empty {
+    color: #94A3B8;
+    font-size: 0.92rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+.ys-home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(108px, 118px));
+    justify-content: center;
+    gap: 1.75rem 1.25rem;
+    width: 100%;
+}
+
+.ys-home-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.35rem;
+    background: transparent;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    text-align: center;
+}
+
+.ys-home-app-tile {
+    width: 74px;
+    height: 74px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ys-home-app:hover .ys-home-app-tile,
+.ys-home-app:focus-visible .ys-home-app-tile {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(148, 210, 189, 0.5);
+}
+
+.ys-home-app.is-active .ys-home-app-tile {
+    background: rgba(59, 122, 105, 0.24);
+    border-color: rgba(148, 210, 189, 0.6);
+}
+
+.ys-home-app:focus-visible {
+    outline: 2px solid #94D2BD;
+    outline-offset: 4px;
+    border-radius: 14px;
+}
+
+.ys-home-app-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.ys-home-app-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #F1F5F9;
+    max-width: 112px;
+    word-break: break-word;
+}
+
+/* ==========================================================================
+   2. ODOO 18 BACKEND DARK MODE (Scoped strictly to Webclient)
+   ========================================================================== */
+body.o_web_client.ys-backend-dark {
+    --o-view-background-color: #0B111C;
+    --o-brand-odoo: #2F6658;
+    --o-brand-primary: #3B7A69;
+    --bs-body-bg: #0B111C;
+    --bs-body-color: #E2E8F0;
+    --bs-border-color: rgba(255, 255, 255, 0.1);
+    background-color: #0B111C;
+    color: #E2E8F0;
+}
+
+body.o_web_client.ys-backend-dark .o_main_navbar {
+    background-color: #0E1522 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #E2E8F0 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_main_navbar .o_menu_brand,
+body.o_web_client.ys-backend-dark .o_main_navbar .o_menu_sections .o_nav_entry,
+body.o_web_client.ys-backend-dark .o_main_navbar .o_menu_sections .dropdown-toggle,
+body.o_web_client.ys-backend-dark .o_main_navbar .o_navbar_apps_menu > button,
+body.o_web_client.ys-backend-dark .o_main_navbar .o_menu_systray button,
+body.o_web_client.ys-backend-dark .o_main_navbar .o_menu_systray a,
+body.o_web_client.ys-backend-dark .o_main_navbar .o_menu_systray .dropdown-toggle {
+    color: #E2E8F0 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_main_navbar .o_nav_entry:hover,
+body.o_web_client.ys-backend-dark .o_main_navbar .dropdown-toggle:hover,
+body.o_web_client.ys-backend-dark .o_main_navbar .o_navbar_apps_menu > button:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 6px;
+}
+
+body.o_web_client.ys-backend-dark .o_action_manager,
+body.o_web_client.ys-backend-dark .o_content,
+body.o_web_client.ys-backend-dark .o_view_controller {
+    background-color: #0B111C !important;
+    color: #E2E8F0;
+}
+
+body.o_web_client.ys-backend-dark .o_control_panel {
+    background-color: #101827 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #E2E8F0;
+}
+
+body.o_web_client.ys-backend-dark .o_breadcrumb .breadcrumb-item,
+body.o_web_client.ys-backend-dark .o_breadcrumb .breadcrumb-item a,
+body.o_web_client.ys-backend-dark .o_control_panel .text-muted {
+    color: #94A3B8 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_breadcrumb .breadcrumb-item.active {
+    color: #F1F5F9 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_searchview {
+    background-color: #162133 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #E2E8F0 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_searchview input {
+    background-color: transparent !important;
+    color: #F1F5F9 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_searchview .o_searchview_facet {
+    background-color: #1E2C42 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #E2E8F0 !important;
+}
+
+/* List View */
+body.o_web_client.ys-backend-dark .o_list_view .o_list_renderer,
+body.o_web_client.ys-backend-dark .o_list_view .o_list_table {
+    background-color: #0F1724 !important;
+    color: #E2E8F0 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_list_view .o_list_table thead,
+body.o_web_client.ys-backend-dark .o_list_view .o_list_table thead th {
+    background-color: #141F31 !important;
+    color: #94A3B8 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.o_web_client.ys-backend-dark .o_list_view .o_list_table tbody td,
+body.o_web_client.ys-backend-dark .o_list_view .o_list_table tfoot td {
+    background-color: transparent !important;
+    color: #E2E8F0 !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+body.o_web_client.ys-backend-dark .o_list_view .o_list_table tbody tr.o_data_row:hover {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Form View & Sheet */
+body.o_web_client.ys-backend-dark .o_form_view .o_form_sheet_bg {
+    background-color: #0B111C !important;
+}
+
+body.o_web_client.ys-backend-dark .o_form_view .o_form_sheet {
+    background-color: #131C2D !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    color: #E2E8F0 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.o_web_client.ys-backend-dark .o_form_view .o_form_statusbar {
+    background-color: #101827 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.o_web_client.ys-backend-dark .o_form_view .o_form_label,
+body.o_web_client.ys-backend-dark .o_form_view .o_horizontal_separator {
+    color: #94A3B8 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_form_view .o_input,
+body.o_web_client.ys-backend-dark .o_form_view input,
+body.o_web_client.ys-backend-dark .o_form_view select,
+body.o_web_client.ys-backend-dark .o_form_view textarea {
+    color: #F1F5F9 !important;
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+body.o_web_client.ys-backend-dark .o_form_view .nav-tabs {
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.o_web_client.ys-backend-dark .o_form_view .nav-tabs .nav-link {
+    color: #94A3B8 !important;
+}
+
+body.o_web_client.ys-backend-dark .o_form_view .nav-tabs .nav-link.active {
+    background-color: #1A263A !important;
+    border-color: rgba(255, 255, 255, 0.12) rgba(255, 255, 255, 0.12) transparent !important;
+    color: #F1F5F9 !important;
+}
+
+body.o_web_client.ys-backend-dark .o-mail-ChatterContainer,
+body.o_web_client.ys-backend-dark .o-mail-Chatter {
+    background-color: #0E1522 !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #E2E8F0 !important;
+}
+
+/* Kanban View */
+body.o_web_client.ys-backend-dark .o_kanban_view {
+    background-color: #0B111C !important;
+}
+
+body.o_web_client.ys-backend-dark .o_kanban_view .o_kanban_record {
+    background-color: #141F31 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    color: #E2E8F0 !important;
+}
+
+/* Dropdowns & Modals */
+body.o_web_client.ys-backend-dark .dropdown-menu,
+body.o_web_client.ys-backend-dark .o_popover,
+body.o_web_client.ys-backend-dark .modal-content {
+    background-color: #141F31 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #E2E8F0 !important;
+}
+
+body.o_web_client.ys-backend-dark .dropdown-item {
+    color: #E2E8F0 !important;
+}
+
+body.o_web_client.ys-backend-dark .dropdown-item:hover,
+body.o_web_client.ys-backend-dark .dropdown-item:focus {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+}
+
+body.o_web_client.ys-backend-dark .btn-primary {
+    background-color: #2F6658 !important;
+    border-color: #2F6658 !important;
+    color: #FFFFFF !important;
+}
+
+body.o_web_client.ys-backend-dark .btn-primary:hover {
+    background-color: #397968 !important;
+    border-color: #397968 !important;
+}
+
+body.o_web_client.ys-backend-dark .btn-secondary {
+    background-color: #1C293D !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #E2E8F0 !important;
+}
+
+body.o_web_client.ys-backend-dark .btn-secondary:hover {
+    background-color: #24344D !important;
+}
+
+@media (max-width: 640px) {
+    .ys-home-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem 0.75rem;
+    }
+
+    .ys-home-app-tile {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ys-home-app-tile,
+    .ys-home-search,
+    .ys-systray-btn {
+        transition: none;
+    }
+}

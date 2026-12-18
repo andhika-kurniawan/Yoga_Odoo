@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Root Menu -->
+    <!-- ===================================================================
+         1. APPOINTMENTS APP (Jadwal Kelas, Booking, Check-in & Ruangan)
+         =================================================================== -->
     <menuitem id="menu_yoga_studio_root"
-              name="Yoga Studio"
+              name="Appointments"
+              web_icon="yoga_studio_management,static/description/icon_appointments.png"
               sequence="15"/>
 
-    <!-- Front Desk Check-in Console -->
     <menuitem id="menu_yoga_checkin_console"
               name="Check-in Console"
               parent="menu_yoga_studio_root"
@@ -13,7 +15,6 @@
               groups="group_yoga_instructor"
               sequence="5"/>
 
-    <!-- Schedule & Booking Parent Menu -->
     <menuitem id="menu_yoga_schedule_root"
               name="Jadwal &amp; Booking"
               parent="menu_yoga_studio_root"
@@ -38,32 +39,101 @@
               action="action_yoga_class_booking_all"
               sequence="30"/>
 
-    <!-- Members Menu -->
-    <menuitem id="menu_yoga_members"
-              name="Members"
+    <menuitem id="menu_yoga_bi_occupancy"
+              name="Keterisian Kelas (Occupancy)"
               parent="menu_yoga_studio_root"
-              action="action_yoga_members"
+              action="action_yoga_class_session"
+              groups="group_yoga_frontdesk,group_yoga_manager"
               sequence="20"/>
 
-    <!-- Passes / Wallet Menu -->
-    <menuitem id="menu_yoga_passes"
-              name="Dompet Kuota (Passes)"
+    <menuitem id="menu_yoga_configuration"
+              name="Konfigurasi"
               parent="menu_yoga_studio_root"
-              action="action_yoga_member_pass"
+              groups="group_yoga_frontdesk"
+              sequence="90"/>
+
+    <menuitem id="menu_yoga_studio_room"
+              name="Ruangan Studio"
+              parent="menu_yoga_configuration"
+              action="action_yoga_studio_room"
+              sequence="10"/>
+
+    <menuitem id="menu_yoga_class_type"
+              name="Jenis Kelas"
+              parent="menu_yoga_configuration"
+              action="action_yoga_class_type"
+              sequence="20"/>
+
+    <menuitem id="menu_yoga_settings"
+              name="Pengaturan Studio (Settings)"
+              parent="menu_yoga_configuration"
+              action="action_yoga_studio_settings"
+              groups="group_yoga_manager"
+              sequence="90"/>
+
+    <!-- ===================================================================
+         2. CRM APP (Data Member Yoga & Notifikasi WhatsApp)
+         =================================================================== -->
+    <menuitem id="menu_yoga_members"
+              name="Members Yoga"
+              parent="crm.crm_menu_root"
+              action="action_yoga_members"
+              sequence="25"/>
+
+    <menuitem id="menu_yoga_whatsapp_root"
+              name="WhatsApp"
+              parent="crm.crm_menu_root"
+              groups="group_yoga_frontdesk"
               sequence="30"/>
 
-    <menuitem id="menu_yoga_payment_transactions"
-              name="Transaksi QRIS Online"
-              parent="menu_yoga_studio_root"
-              action="action_yoga_payment_transaction"
-              groups="group_yoga_frontdesk,group_yoga_finance,group_yoga_manager"
-              sequence="35"/>
+    <menuitem id="menu_yoga_whatsapp_logs"
+              name="Log Pengiriman WA"
+              parent="menu_yoga_whatsapp_root"
+              action="action_yoga_whatsapp_log"
+              sequence="10"/>
 
-    <!-- Komisi & Payroll Instruktur Menu -->
+    <menuitem id="menu_yoga_whatsapp_templates"
+              name="Template Pesan (WA-01..07)"
+              parent="menu_yoga_whatsapp_root"
+              action="action_yoga_whatsapp_template"
+              groups="group_yoga_manager"
+              sequence="20"/>
+
+    <!-- ===================================================================
+         3. SALES APP (Katalog Paket & Dompet Kuota / Passes)
+         =================================================================== -->
+    <menuitem id="menu_yoga_sales_passes_root"
+              name="Paket &amp; Kuota Yoga"
+              parent="sale.sale_menu_root"
+              sequence="25"/>
+
+    <menuitem id="menu_yoga_pass_products"
+              name="Katalog Paket Yoga"
+              parent="menu_yoga_sales_passes_root"
+              action="action_yoga_pass_products"
+              groups="group_yoga_frontdesk"
+              sequence="10"/>
+
+    <menuitem id="menu_yoga_passes"
+              name="Dompet Kuota (Passes)"
+              parent="menu_yoga_sales_passes_root"
+              action="action_yoga_member_pass"
+              sequence="20"/>
+
+    <!-- ===================================================================
+         4. EMPLOYEES (HR) APP (Instruktur Yoga, Komisi & Slip Gaji)
+         =================================================================== -->
+    <menuitem id="menu_yoga_instructors"
+              name="Instruktur Yoga"
+              parent="hr.menu_hr_employee_payroll"
+              action="action_yoga_instructors"
+              groups="group_yoga_frontdesk"
+              sequence="25"/>
+
     <menuitem id="menu_yoga_payroll_root"
               name="Komisi &amp; Payroll"
-              parent="menu_yoga_studio_root"
-              sequence="40"/>
+              parent="hr.menu_hr_root"
+              sequence="35"/>
 
     <menuitem id="menu_yoga_commission_lines"
               name="Komisi per Sesi"
@@ -85,92 +155,40 @@
               groups="group_yoga_manager"
               sequence="30"/>
 
-    <!-- Notifikasi WhatsApp Menu -->
-    <menuitem id="menu_yoga_whatsapp_root"
-              name="WhatsApp"
-              parent="menu_yoga_studio_root"
-              groups="group_yoga_frontdesk"
-              sequence="50"/>
-
-    <menuitem id="menu_yoga_whatsapp_logs"
-              name="Log Pengiriman WA"
-              parent="menu_yoga_whatsapp_root"
-              action="action_yoga_whatsapp_log"
-              sequence="10"/>
-
-    <menuitem id="menu_yoga_whatsapp_templates"
-              name="Template Pesan (WA-01..07)"
-              parent="menu_yoga_whatsapp_root"
-              action="action_yoga_whatsapp_template"
-              groups="group_yoga_manager"
-              sequence="20"/>
-
-    <!-- Laporan & BI Menu -->
-    <menuitem id="menu_yoga_reporting_root"
-              name="Laporan &amp; BI"
-              parent="menu_yoga_studio_root"
+    <menuitem id="menu_yoga_bi_commission"
+              name="Performa &amp; Komisi Instruktur"
+              parent="menu_yoga_payroll_root"
+              action="action_yoga_commission_line"
               groups="group_yoga_finance,group_yoga_manager"
-              sequence="60"/>
+              sequence="40"/>
+
+    <!-- ===================================================================
+         5. INVOICING / ACCOUNTING APP (QRIS, Deferred Revenue & Jurnal)
+         =================================================================== -->
+    <menuitem id="menu_yoga_reporting_root"
+              name="Keuangan Yoga &amp; QRIS"
+              parent="account.menu_finance"
+              groups="group_yoga_frontdesk,group_yoga_finance,group_yoga_manager"
+              sequence="25"/>
+
+    <menuitem id="menu_yoga_payment_transactions"
+              name="Transaksi QRIS Online"
+              parent="menu_yoga_reporting_root"
+              action="action_yoga_payment_transaction"
+              groups="group_yoga_frontdesk,group_yoga_finance,group_yoga_manager"
+              sequence="10"/>
 
     <menuitem id="menu_yoga_pass_liability"
               name="Kewajiban Kuota (Deferred)"
               parent="menu_yoga_reporting_root"
               action="action_yoga_pass_liability"
-              sequence="10"/>
-
-    <menuitem id="menu_yoga_bi_occupancy"
-              name="Keterisian Kelas (Occupancy)"
-              parent="menu_yoga_reporting_root"
-              action="action_yoga_class_session"
+              groups="group_yoga_finance,group_yoga_manager"
               sequence="20"/>
-
-    <menuitem id="menu_yoga_bi_commission"
-              name="Performa &amp; Komisi Instruktur"
-              parent="menu_yoga_reporting_root"
-              action="action_yoga_commission_line"
-              sequence="30"/>
 
     <menuitem id="menu_yoga_deferred_journals"
               name="Jurnal Deferred Revenue"
               parent="menu_yoga_reporting_root"
               action="action_yoga_deferred_journal_entries"
-              sequence="40"/>
-
-    <!-- Configuration Menu -->
-    <menuitem id="menu_yoga_configuration"
-              name="Konfigurasi"
-              parent="menu_yoga_studio_root"
-              groups="group_yoga_frontdesk"
-              sequence="90"/>
-
-    <menuitem id="menu_yoga_studio_room"
-              name="Ruangan Studio"
-              parent="menu_yoga_configuration"
-              action="action_yoga_studio_room"
-              sequence="10"/>
-
-    <menuitem id="menu_yoga_class_type"
-              name="Jenis Kelas"
-              parent="menu_yoga_configuration"
-              action="action_yoga_class_type"
-              sequence="20"/>
-
-    <menuitem id="menu_yoga_pass_products"
-              name="Katalog Paket Yoga"
-              parent="menu_yoga_configuration"
-              action="action_yoga_pass_products"
+              groups="group_yoga_finance,group_yoga_manager"
               sequence="30"/>
-
-    <menuitem id="menu_yoga_instructors"
-              name="Instruktur Yoga"
-              parent="menu_yoga_configuration"
-              action="action_yoga_instructors"
-              sequence="40"/>
-
-    <menuitem id="menu_yoga_settings"
-              name="Pengaturan Studio (Settings)"
-              parent="menu_yoga_configuration"
-              action="action_yoga_studio_settings"
-              groups="group_yoga_manager"
-              sequence="90"/>
 </odoo>

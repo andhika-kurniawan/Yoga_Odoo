@@ -1,6 +1,6 @@
 {
     "name": "Yoga Studio Management",
-    "version": "18.0.6.8.0",
+    "version": "18.0.6.10.0",
     "category": "Services/Wellness",
     "summary": "Integrated ERP for Yoga Studio: Class Pass Wallet (FEFO), Online QRIS Checkout, POS/Invoice Auto-Pass, Portal Booking & Commission",
     "description": """
@@ -22,9 +22,11 @@
         "hr",
         "account",
         "sale_management",
+        "crm",
         "point_of_sale",
         "portal",
         "website",
+        "website_event",
         "auth_signup",
     ],
     "data": [
@@ -57,6 +59,11 @@
     "assets": {
         "web.assets_frontend": [
             "yoga_studio_management/static/src/css/yoga_website.css",
+        ],
+        "web.assets_backend": [
+            "yoga_studio_management/static/src/css/yoga_backend_theme.css",
+            "yoga_studio_management/static/src/js/yoga_home_menu.js",
+            "yoga_studio_management/static/src/xml/yoga_home_menu.xml",
         ],
     },
     "application": True,

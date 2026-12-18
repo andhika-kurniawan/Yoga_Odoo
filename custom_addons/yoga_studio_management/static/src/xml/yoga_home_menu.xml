@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="yoga_studio_management.YogaHomeSystrayItem">
+        <div class="ys-systray-tools d-flex align-items-center gap-1">
+            <button type="button"
+                    class="ys-systray-btn"
+                    title="Buka Home Menu Aplikasi (Alt+H)"
+                    aria-label="Buka Home Menu Aplikasi"
+                    t-on-click="openHomeMenu">
+                <i class="fa fa-th-large" aria-hidden="true"/>
+            </button>
+            <button type="button"
+                    class="ys-systray-btn"
+                    t-att-title="state.isDark ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap'"
+                    aria-label="Ganti Tema Gelap atau Terang"
+                    t-on-click="toggleDarkMode">
+                <i t-attf-class="fa {{state.isDark ? 'fa-sun-o' : 'fa-moon-o'}}" aria-hidden="true"/>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="yoga_studio_management.YogaHomeMenuOverlay">
+        <div t-if="state.open"
+             class="ys-home-overlay"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Menu Utama Aplikasi ERP">
+            <!-- Top Minimal Bar matching Dark ERP Home Menu -->
+            <header class="ys-home-topbar">
+                <div class="ys-home-brand">
+                    <button type="button"
+                            class="ys-home-close-btn"
+                            title="Kembali ke halaman aktif (Esc)"
+                            t-on-click="close">
+                        <i class="fa fa-arrow-left" aria-hidden="true"/>
+                        <span>Kembali</span>
+                    </button>
+                </div>
+
+                <div class="ys-home-topbar-right">
+                    <button type="button"
+                            class="ys-home-icon-btn"
+                            t-att-title="state.isDark ? 'Mode Terang' : 'Mode Gelap'"
+                            t-on-click="toggleTheme">
+                        <i t-attf-class="fa {{state.isDark ? 'fa-sun-o' : 'fa-moon-o'}}" aria-hidden="true"/>
+                    </button>
+                    <a href="/" class="ys-home-icon-btn" title="Lihat Website Studio">
+                        <i class="fa fa-globe" aria-hidden="true"/>
+                    </a>
+                    <span class="ys-home-company" t-out="companyName"/>
+                </div>
+            </header>
+
+            <!-- Centered App Grid -->
+            <div class="ys-home-center">
+                <div class="ys-home-search-wrap">
+                    <i class="fa fa-search ys-home-search-icon" aria-hidden="true"/>
+                    <input t-ref="searchInput"
+                           type="search"
+                           class="ys-home-search"
+                           placeholder="Cari aplikasi..."
+                           t-att-value="state.query"
+                           t-on-input="onSearchInput"
+                           t-on-keydown="onSearchKeyDown"
+                           aria-label="Cari aplikasi"/>
+                </div>
+
+                <div t-if="!filteredApps.length" class="ys-home-empty">
+                    Tidak ada aplikasi yang cocok dengan pencarian Anda.
+                </div>
+
+                <div t-else="" class="ys-home-grid">
+                    <button t-foreach="filteredApps"
+                            t-as="app"
+                            t-key="app.id"
+                            type="button"
+                            t-attf-class="ys-home-app {{app.id === currentAppId ? 'is-active' : ''}}"
+                            t-on-click="() => this.onSelectApp(app)">
+                        <div class="ys-home-app-tile">
+                            <img t-att-src="getAppIconSrc(app)"
+                                 t-att-alt="app.name"
+                                 class="ys-home-app-img"
+                                 t-on-error="onIconError"/>
+                        </div>
+                        <span class="ys-home-app-label" t-out="app.name"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
