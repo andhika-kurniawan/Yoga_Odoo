@@ -35,8 +35,8 @@
         </record>
     </data>
 
-    <!-- Reusable Symmetrical 3-Column Sage Navbar -->
-    <template id="yoga_navbar" name="Surya Shala Minimal Navbar">
+    <!-- Reusable Symmetrical 3-Column Sage Navbar + Mobile Slide-Over Sidebar -->
+    <template id="yoga_navbar" name="KYM'S YOGA Navbar &amp; Mobile Sidebar">
         <a href="#main-content" class="ys-skip-link">Langsung ke konten utama</a>
         <header class="ys-header">
             <div class="ys-header-wrap">
@@ -48,12 +48,11 @@
                             <path d="M16 21C20.5 19.5 24.5 16.2 25.5 11.5C21.5 12.2 18.2 15 16 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
                             <path d="M9 24.5C13.5 23.2 18.5 23.2 23 24.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                         </svg>
-                        Surya Shala<span>Jakarta</span>
+                        <t t-out="studio_name or 'KYM\'S YOGA'"/>
                     </a>
                     <nav class="ys-nav" aria-label="Navigasi Utama">
                         <a href="/" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'home' else ''}">Beranda</a>
-                        <a href="/#tentang-studio" class="ys-nav-link">Ruang Studio</a>
-                        <a href="/classes" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'classes' else ''}">Jadwal Kelas</a>
+                        <a href="/classes" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'classes' else ''}">Jadwal</a>
                         <a href="/packages" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'packages' else ''}">Paket Pass</a>
                         <a href="/my/yoga" t-attf-class="ys-nav-link #{'is-active' if active_nav == 'portal' else ''}">Portal Member</a>
                     </nav>
@@ -63,13 +62,94 @@
                             <a href="/yoga/login?redirect=/my/yoga" class="ys-btn-primary">Masuk Portal</a>
                         </t>
                         <t t-else="">
-                            <a href="/web/session/logout?redirect=/" class="ys-nav-quiet-link">Keluar</a>
                             <a href="/my/yoga" class="ys-btn-primary">Dompet Kuota</a>
+                            <a href="/web/session/logout?redirect=/" class="ys-nav-quiet-link">Keluar</a>
                         </t>
                     </div>
+                    <button type="button"
+                            class="ys-mobile-menu-btn"
+                            id="ysMobileMenuOpen"
+                            aria-label="Buka menu navigasi"
+                            aria-expanded="false"
+                            aria-controls="ysMobileSidebar">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </header>
+
+        <!-- Mobile Sidebar Backdrop & Drawer -->
+        <div id="ysDrawerBackdrop" class="ys-drawer-backdrop" aria-hidden="true"/>
+        <aside id="ysMobileSidebar" class="ys-mobile-drawer" aria-label="Menu Navigasi Mobile" aria-hidden="true">
+            <div class="ys-drawer-head">
+                <a href="/" class="ys-drawer-brand">
+                    <t t-out="studio_name or 'KYM\'S YOGA'"/>
+                </a>
+                <button type="button" id="ysMobileMenuClose" class="ys-drawer-close" aria-label="Tutup menu">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="ys-drawer-nav" aria-label="Daftar Halaman">
+                <a href="/" t-attf-class="ys-drawer-link #{'is-active' if active_nav == 'home' else ''}">Beranda</a>
+                <a href="/classes" t-attf-class="ys-drawer-link #{'is-active' if active_nav == 'classes' else ''}">Jadwal Kelas</a>
+                <a href="/packages" t-attf-class="ys-drawer-link #{'is-active' if active_nav == 'packages' else ''}">Paket Class Pass</a>
+                <a href="/my/yoga" t-attf-class="ys-drawer-link #{'is-active' if active_nav == 'portal' else ''}">Portal Member</a>
+            </nav>
+
+            <div class="ys-drawer-footer">
+                <t t-if="request.env.user._is_public()">
+                    <a href="/yoga/login?redirect=/my/yoga" class="ys-btn-primary ys-btn-touch w-100">Masuk Portal</a>
+                    <a href="/yoga/register" class="ys-btn-outline ys-btn-touch w-100">Daftar Akun</a>
+                </t>
+                <t t-else="">
+                    <a href="/my/yoga" class="ys-btn-primary ys-btn-touch w-100">Dompet Kuota</a>
+                    <a href="/web/session/logout?redirect=/" class="ys-btn-outline ys-btn-touch w-100">Keluar</a>
+                </t>
+            </div>
+        </aside>
+
+        <script type="text/javascript">
+            (function() {
+                var openBtn = document.getElementById('ysMobileMenuOpen');
+                var closeBtn = document.getElementById('ysMobileMenuClose');
+                var drawer = document.getElementById('ysMobileSidebar');
+                var backdrop = document.getElementById('ysDrawerBackdrop');
+                if (!openBtn || !drawer || !backdrop || drawer.dataset.ysInit) return;
+                drawer.dataset.ysInit = '1';
+
+                function setDrawerOpen(isOpen) {
+                    drawer.classList.toggle('is-open', isOpen);
+                    backdrop.classList.toggle('is-open', isOpen);
+                    document.body.classList.toggle('ys-drawer-locked', isOpen);
+                    openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+                    if (isOpen &amp;&amp; closeBtn) {
+                        closeBtn.focus();
+                    }
+                }
+
+                openBtn.addEventListener('click', function() { setDrawerOpen(true); });
+                if (closeBtn) closeBtn.addEventListener('click', function() { setDrawerOpen(false); });
+                backdrop.addEventListener('click', function() { setDrawerOpen(false); });
+                drawer.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('click', function() { setDrawerOpen(false); });
+                });
+                document.addEventListener('keydown', function(ev) {
+                    if (ev.key === 'Escape' &amp;&amp; drawer.classList.contains('is-open')) {
+                        setDrawerOpen(false);
+                        openBtn.focus();
+                    }
+                });
+            })();
+        </script>
     </template>
 
     <!-- Reusable Compact Honest Footer (Antislop R-05, R-02) -->
@@ -127,20 +207,8 @@
                                 </div>
                                 <div class="ys-hero-right">
                                     <p class="ys-hero-desc">
-                                        Kelas berkapasitas terbatas, pengajar tersertifikasi, dan ruang tenang di jantung Jakarta. Temukan latihan yang menyatu dengan minggu Anda.
+                                        Kelas berkapasitas terbatas, pengajar tersertifikasi, dan ruang tenang di jantung kota. Temukan latihan yang menyatu dengan minggu Anda.
                                     </p>
-                                    <div class="ys-hero-proof">
-                                        <div class="ys-avatar-stack" aria-hidden="true">
-                                            <span class="ys-avatar-dot">A</span>
-                                            <span class="ys-avatar-dot">N</span>
-                                            <span class="ys-avatar-dot">R</span>
-                                            <span class="ys-avatar-dot">S</span>
-                                        </div>
-                                        <div>
-                                            <div class="ys-proof-stars" aria-hidden="true">★★★★★</div>
-                                            <div class="ys-proof-label ys-tabular">4.9/5 Studio Jakarta</div>
-                                        </div>
-                                    </div>
                                     <a href="/classes" class="ys-btn-hero-light">Mulai Latihan</a>
                                 </div>
                             </div>
