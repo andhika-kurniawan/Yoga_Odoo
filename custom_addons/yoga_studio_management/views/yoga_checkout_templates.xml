@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. CHECKOUT KONFIRMASI PAKET: /yoga/checkout/<product_tmpl_id> -->
+    <template id="yoga_checkout_page" name="Checkout Paket Class Pass — Surya Shala Jakarta">
+        <t t-call="website.layout">
+            <t t-set="title">Checkout Paket — Surya Shala Jakarta</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+
+            <div class="ys-page">
+                <t t-call="yoga_studio_management.yoga_navbar"/>
+
+                <main id="main-content" class="ys-main ys-auth-wrap">
+                    <div class="ys-container">
+                        <div class="ys-register-shell">
+                            <div class="mb-4">
+                                <a href="/packages" class="ys-text-link small">Kembali ke daftar paket</a>
+                                <h1 class="ys-section-title mt-3 mb-1">Ringkasan pembelian paket</h1>
+                                <p class="ys-muted mb-0">Setelah pembayaran QRIS terverifikasi, kuota sesi langsung aktif di akun Anda.</p>
+                            </div>
+
+                            <div t-if="error" class="ys-alert-banner is-error" role="alert">
+                                <t t-out="error"/>
+                            </div>
+
+                            <div class="ys-wallet-grid">
+                                <!-- Detail Paket -->
+                                <div class="ys-solid-panel">
+                                    <div class="ys-pass-credits ys-tabular"><t t-out="pkg.session_credits"/> sesi · aktif <t t-out="pkg.validity_days"/> hari</div>
+                                    <h2 class="ys-pass-name" t-out="pkg.name"/>
+                                    <div class="ys-pass-price ys-tabular" t-out="format_idr(pkg.list_price)"/>
+
+                                    <ul class="ys-pass-meta mb-0">
+                                        <li>
+                                            Aturan aktivasi:
+                                            <strong style="color: var(--ys-ink);">
+                                                <t t-if="pkg.activation_rule == 'first_booking'">Aktif saat booking kelas pertama</t>
+                                                <t t-else="">Langsung aktif saat lunas</t>
+                                            </strong>
+                                        </li>
+                                        <li>
+                                            Akses kelas:
+                                            <strong style="color: var(--ys-ink);">
+                                                <t t-if="pkg.allowed_class_type_ids">
+                                                    <t t-out="', '.join(pkg.allowed_class_type_ids.mapped('name'))"/>
+                                                </t>
+                                                <t t-else="">All-Access seluruh tipe kelas</t>
+                                            </strong>
+                                        </li>
+                                        <li class="ys-tabular">Hak cuti (freeze) hingga <t t-out="pkg.max_freeze_days"/> hari</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Konfirmasi Member & Tombol Bayar QRIS -->
+                                <div class="ys-wallet-glass d-flex flex-column justify-content-between">
+                                    <div>
+                                        <h3 class="h4 mb-3">Data penerima kuota</h3>
+                                        <div class="small mb-3 pb-3 border-bottom" style="border-color: var(--ys-hairline) !important;">
+                                            <div class="fw-semibold" t-out="partner.name"/>
+                                            <div class="ys-muted" t-out="partner.email"/>
+                                            <div class="ys-muted ys-tabular" t-out="partner.mobile or partner.phone or '-'"/>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-baseline mb-4">
+                                            <span class="small ys-muted">Total bayar (QRIS)</span>
+                                            <strong class="fs-4 ys-tabular" t-out="format_idr(pkg.list_price)"/>
+                                        </div>
+                                    </div>
+
+                                    <form t-attf-action="/yoga/checkout/{{pkg.id}}" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <button type="submit" class="ys-btn-primary w-100">
+                                            Buat kode QRIS &amp; bayar
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+                <t t-call="yoga_studio_management.yoga_footer"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- 2. HALAMAN PEMBAYARAN QRIS & AUTO-POLLING: /yoga/payment/<txn_id> -->
+    <template id="yoga_payment_qris_page" name="Pembayaran QRIS — Surya Shala Jakarta">
+        <t t-call="website.layout">
+            <t t-set="title">Pembayaran QRIS — Surya Shala Jakarta</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+
+            <div class="ys-page">
+                <t t-call="yoga_studio_management.yoga_navbar"/>
+
+                <main id="main-content" class="ys-main ys-auth-wrap">
+                    <div class="ys-container">
+                        <div class="ys-register-shell">
+
+                            <!-- STATE: PENDING QRIS -->
+                            <div t-if="txn.state == 'pending'" class="ys-auth-card text-center">
+                                <div class="mb-2">
+                                    <span class="ys-slot-tag">QRIS Pembayaran Instan</span>
+                                </div>
+                                <h1 class="ys-section-title mb-1">Pindai QRIS untuk membayar</h1>
+                                <p class="small ys-muted mb-4">
+                                    No. Transaksi: <strong class="ys-tabular" style="color: var(--ys-ink);" t-out="txn.name"/>
+                                </p>
+
+                                <div class="mx-auto mb-3 p-3 bg-white rounded-4 d-inline-block" style="border: 1px solid var(--ys-hairline);">
+                                    <img t-if="txn.qris_string and not txn.qris_string.startswith('http')"
+                                         t-attf-src="/report/barcode/?barcode_type=QR&amp;value={{txn.qris_string}}&amp;width=240&amp;height=240"
+                                         alt="Kode QRIS Pembayaran"
+                                         class="img-fluid"
+                                         style="width: 240px; height: 240px;"/>
+                                    <img t-elif="txn.payment_url and txn.provider == 'midtrans_qris'"
+                                         t-att-src="txn.payment_url"
+                                         alt="Kode QRIS Midtrans"
+                                         class="img-fluid"
+                                         style="width: 240px; height: 240px;"/>
+                                    <div t-else="" class="p-4">
+                                        <a t-if="txn.payment_url" t-att-href="txn.payment_url" target="_blank" class="ys-btn-primary">
+                                            Buka Halaman Pembayaran Xendit
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="ys-pass-price ys-tabular mb-1" t-out="format_idr(txn.amount)"/>
+                                <p class="small ys-muted mb-4">
+                                    <strong t-out="pkg.name"/> (<t t-out="pkg.session_credits"/> sesi) · Berlaku s/d <span class="ys-tabular" t-out="format_dt(txn.expiry_datetime)"/>
+                                </p>
+
+                                <div class="small ys-muted pb-3 mb-3 border-bottom" style="border-color: var(--ys-hairline) !important;">
+                                    Mendukung GoPay · OVO · DANA · ShopeePay · BCA · Mandiri · BNI · BRI · QRIS Nasional.
+                                    <br/>Halaman ini otomatis diperbarui begitu pembayaran diterima.
+                                </div>
+
+                                <!-- Sandbox Simulator Button (Only shown in local Simulator mode) -->
+                                <div t-if="txn.provider == 'simulator'" class="p-3 rounded-3 mb-3" style="background: var(--ys-surface-soft); border: 1px dashed var(--ys-sage);">
+                                    <div class="small mb-2" style="color: var(--ys-ink);">
+                                        <strong>Mode Sandbox Simulator:</strong> Uji konfirmasi otomatis QRIS tanpa transaksi uang asli.
+                                    </div>
+                                    <form t-attf-action="/yoga/payment/simulate/{{txn.id}}" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <button type="submit" class="ys-btn-primary">
+                                            Simulasikan Pembayaran QRIS Berhasil
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <a href="/my/yoga" class="ys-text-link small">Kembali ke Portal Member</a>
+
+                                <!-- Auto Polling Script -->
+                                <script type="text/javascript">
+                                    (function() {
+                                        var txnId = <t t-out="txn.id"/>;
+                                        setInterval(function() {
+                                            fetch('/yoga/payment/status/' + txnId, {credentials: 'same-origin'})
+                                                .then(function(r) { return r.json(); })
+                                                .then(function(data) {
+                                                    if (data &amp;&amp; data.state &amp;&amp; data.state !== 'pending') {
+                                                        window.location.reload();
+                                                    }
+                                                })
+                                                .catch(function() {});
+                                        }, 3000);
+                                    })();
+                                </script>
+                            </div>
+
+                            <!-- STATE: PAID / LUNAS -->
+                            <div t-elif="txn.state == 'paid'" class="ys-auth-card text-center">
+                                <div class="mb-3">
+                                    <span class="ys-slot-tag">Pembayaran Lunas</span>
+                                </div>
+                                <h1 class="ys-section-title mb-2">Kuota Class Pass Anda telah siap</h1>
+                                <p class="ys-muted mb-4">
+                                    Terima kasih, <strong style="color: var(--ys-ink);" t-out="partner.name"/>. Pembayaran sebesar <strong class="ys-tabular" t-out="format_idr(txn.amount)"/> telah terverifikasi.
+                                </p>
+
+                                <div t-if="txn.pass_id" class="ys-solid-panel text-start mb-4 mx-auto" style="max-width: 460px;">
+                                    <div class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--ys-hairline) !important;">
+                                        <span class="small ys-muted">Kode Pass</span>
+                                        <strong class="ys-tabular" t-out="txn.pass_id.name"/>
+                                    </div>
+                                    <div t-if="txn.invoice_id" class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--ys-hairline) !important;">
+                                        <span class="small ys-muted">Nomor Invoice</span>
+                                        <strong class="ys-tabular" t-out="txn.invoice_id.name"/>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--ys-hairline) !important;">
+                                        <span class="small ys-muted">Paket</span>
+                                        <strong t-out="pkg.name"/>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--ys-hairline) !important;">
+                                        <span class="small ys-muted">Jumlah Kuota</span>
+                                        <strong class="ys-tabular" style="color: var(--ys-sage);"><t t-out="txn.pass_id.total_credits"/> sesi</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-2">
+                                        <span class="small ys-muted">Status</span>
+                                        <span class="ys-slot-tag text-capitalize" t-out="txn.pass_id.state"/>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex flex-wrap justify-content-center gap-3">
+                                    <a href="/my/yoga" class="ys-btn-primary">Buka Dompet Kuota &amp; Pesan Kelas</a>
+                                    <a href="/classes" class="ys-btn-outline">Lihat Jadwal Kelas</a>
+                                </div>
+                            </div>
+
+                            <!-- STATE: EXPIRED / FAILED / CANCELLED -->
+                            <div t-else="" class="ys-auth-card text-center">
+                                <h1 class="ys-section-title mb-2">Transaksi tidak aktif (<t t-out="txn.state"/>)</h1>
+                                <p class="ys-muted mb-4">Batas waktu pembayaran QRIS telah berakhir atau transaksi dibatalkan.</p>
+                                <a t-attf-href="/yoga/checkout/{{pkg.id}}" class="ys-btn-primary">Ulangi Pembelian Paket</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </main>
+
+                <t t-call="yoga_studio_management.yoga_footer"/>
+            </div>
+        </t>
+    </template>
+</odoo>

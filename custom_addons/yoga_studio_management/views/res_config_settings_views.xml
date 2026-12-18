@@ -45,8 +45,79 @@
                             <field name="yoga_portal_url"/>
                         </setting>
                     </block>
+                    <block title="Payment Gateway QRIS Online (Midtrans / Xendit)" name="yoga_payment_gateway">
+                        <setting id="yoga_pg_provider_setting" help="Pilih penyedia QRIS untuk checkout paket mandiri 24/7 di website.">
+                            <field name="yoga_pg_provider"/>
+                            <div class="content-group mt-2" invisible="yoga_pg_provider == 'simulator'">
+                                <div class="row mt-1">
+                                    <label for="yoga_pg_is_production" class="col-lg-4 o_light_label"/>
+                                    <field name="yoga_pg_is_production"/>
+                                </div>
+                                <div class="row mt-1" invisible="yoga_pg_provider != 'midtrans_qris'">
+                                    <label for="yoga_pg_midtrans_server_key" class="col-lg-4 o_light_label"/>
+                                    <field name="yoga_pg_midtrans_server_key" password="True"/>
+                                </div>
+                                <div class="row mt-1" invisible="yoga_pg_provider != 'xendit_invoice'">
+                                    <label for="yoga_pg_xendit_secret_key" class="col-lg-4 o_light_label"/>
+                                    <field name="yoga_pg_xendit_secret_key" password="True"/>
+                                </div>
+                                <div class="row mt-1" invisible="yoga_pg_provider != 'xendit_invoice'">
+                                    <label for="yoga_pg_xendit_callback_token" class="col-lg-4 o_light_label"/>
+                                    <field name="yoga_pg_xendit_callback_token" password="True"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Akuntansi Deferred Revenue (Pendapatan Bertahap)" name="yoga_deferred_accounting">
+                        <setting id="yoga_deferred_revenue_setting" help="Otomatis akui pendapatan saat kuota sesi hadir, hangus, atau kedaluwarsa (Breakage).">
+                            <field name="yoga_deferred_revenue_enabled"/>
+                            <div class="mt-2">
+                                <button name="action_setup_yoga_deferred_accounts"
+                                        string="Buat &amp; Isi Akun COA Default Otomatis"
+                                        type="object"
+                                        class="btn-secondary"/>
+                            </div>
+                            <div class="content-group mt-3" invisible="not yoga_deferred_revenue_enabled">
+                                <div class="row mt-1">
+                                    <label for="yoga_deferred_journal_id" class="col-lg-5 o_light_label"/>
+                                    <field name="yoga_deferred_journal_id"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="yoga_qris_clearing_account_id" class="col-lg-5 o_light_label"/>
+                                    <field name="yoga_qris_clearing_account_id"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="yoga_deferred_liability_account_id" class="col-lg-5 o_light_label"/>
+                                    <field name="yoga_deferred_liability_account_id"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="yoga_earned_revenue_account_id" class="col-lg-5 o_light_label"/>
+                                    <field name="yoga_earned_revenue_account_id"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="yoga_breakage_revenue_account_id" class="col-lg-5 o_light_label"/>
+                                    <field name="yoga_breakage_revenue_account_id"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>
+    </record>
+
+    <record id="action_yoga_studio_settings" model="ir.actions.act_window">
+        <field name="name">Pengaturan Studio</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'yoga_studio_management', 'bin_size': False}</field>
+    </record>
+
+    <record id="action_yoga_deferred_journal_entries" model="ir.actions.act_window">
+        <field name="name">Jurnal Deferred Revenue</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('yoga_pass_id', '!=', False)]</field>
     </record>
 </odoo>

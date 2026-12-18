@@ -468,16 +468,43 @@ html {
 }
 
 /* ==========================================================================
-   4. SECTIONS & EDITORIAL LAYOUTS (Clean Solid Surfaces + Hairlines)
+   4. STUDIO SECTION & VARIED EDITORIAL RHYTHM (Antislop UI + Human + Mobile)
    ========================================================================== */
+.ys-page button:not(:disabled),
+.ys-page a[href],
+.ys-page label,
+.ys-page select:not(:disabled),
+.ys-page summary {
+    cursor: pointer;
+}
+
+.ys-page button:disabled,
+.ys-page input:disabled,
+.ys-page select:disabled {
+    cursor: not-allowed;
+}
+
 .ys-section {
-    padding: clamp(4rem, 7vw, 6.5rem) 0;
+    padding: clamp(3.75rem, 6.5vw, 6.25rem) 0;
+}
+
+.ys-section-studio {
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(4rem, 7vw, 6.5rem);
 }
 
 .ys-section-soft {
-    background-color: var(--ys-surface-soft);
+    background-color: #E9EFE8;
     border-top: 1px solid var(--ys-hairline);
     border-bottom: 1px solid var(--ys-hairline);
+}
+
+.ys-section-forest {
+    background-color: var(--ys-ink);
+    color: var(--ys-canvas);
+}
+
+.ys-section-passes {
+    padding: clamp(4.25rem, 7.5vw, 7rem) 0;
 }
 
 .ys-section-head {
@@ -486,29 +513,66 @@ html {
     justify-content: space-between;
     align-items: flex-end;
     gap: 1.25rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
 .ys-section-title {
-    font-size: clamp(2rem, 3.4vw, 2.9rem);
-    line-height: 1.1;
+    font-size: clamp(2rem, 3.4vw, 2.95rem);
+    line-height: 1.08;
     margin: 0;
 }
 
-.ys-section-sub {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    color: var(--ys-ink-secondary);
-    max-width: 52ch;
-    margin: 0.5rem 0 0;
+.ys-title-light {
+    color: var(--ys-canvas) !important;
 }
 
-/* Asymmetric Sanctuary Split */
+.ys-section-sub {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--ys-ink-secondary);
+    max-width: 54ch;
+    margin: 0.65rem 0 0;
+}
+
+.ys-sub-light {
+    color: #C5D0C7;
+}
+
+.ys-text-link-light {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ys-canvas) !important;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(246, 247, 243, 0.45);
+    padding: 0.45rem 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ys-text-link-light:hover {
+    border-bottom-color: var(--ys-canvas);
+    opacity: 0.88;
+}
+
+.ys-text-link-light:active {
+    opacity: 0.72;
+}
+
+/* Asymmetric Studio Split + Real Facts Bar */
 .ys-split {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4.75rem);
+    align-items: start;
+}
+
+.ys-studio-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
 }
 
 .ys-photo-frame {
@@ -525,33 +589,202 @@ html {
     display: block;
 }
 
+.ys-studio-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    background: var(--ys-surface);
+    border: 1px solid var(--ys-hairline);
+    border-radius: var(--ys-radius-md);
+    overflow: hidden;
+}
+
+.ys-fact-cell {
+    padding: 1.15rem 1.25rem;
+    border-right: 1px solid var(--ys-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.ys-fact-cell:last-child {
+    border-right: none;
+}
+
+.ys-fact-val {
+    font-family: var(--ys-font-display);
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 600;
+    color: var(--ys-ink);
+}
+
+.ys-fact-label {
+    font-size: 0.8rem;
+    color: var(--ys-ink-secondary);
+}
+
+.ys-studio-copy {
+    padding-top: 0.5rem;
+    min-width: 0;
+}
+
 .ys-room-list {
     margin-top: 2rem;
-    border-top: 1px solid var(--ys-hairline);
+    border-top: 1px solid var(--ys-hairline-strong);
 }
 
 .ys-room-row {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 1rem;
-    padding: 0.95rem 0;
+    padding: 1rem 0;
     border-bottom: 1px solid var(--ys-hairline);
 }
 
 .ys-room-name {
-    font-weight: 500;
-    font-size: 0.95rem;
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--ys-ink);
 }
 
-.ys-room-meta {
-    font-size: 0.85rem;
+.ys-room-sub {
+    font-size: 0.82rem;
+    color: var(--ys-ink-secondary);
+    margin-top: 0.15rem;
+}
+
+.ys-room-cap {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ys-ink);
+    background: #E9EFE8;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--ys-radius-sm);
+    white-space: nowrap;
+}
+
+.ys-studio-cta {
+    margin-top: 1.75rem;
+}
+
+.ys-empty-inline {
+    margin-top: 1.75rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--ys-surface);
+    border: 1px solid var(--ys-hairline);
+    border-radius: var(--ys-radius-sm);
+    font-size: 0.88rem;
     color: var(--ys-ink-secondary);
 }
 
 /* ==========================================================================
-   5. ARCHITECTURAL TIMETABLE (Schedule — Hairline Rows, Zero Card Clutter)
+   5. DEEP FOREST TIMETABLE (Dark Band) + LIGHT TIMETABLE (/classes, /my/yoga)
    ========================================================================== */
+.ys-timetable-dark {
+    border-top: 1px solid rgba(246, 247, 243, 0.24);
+}
+
+.ys-tt-dark-row {
+    display: grid;
+    grid-template-columns: 155px 1.45fr 1fr 145px auto;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 1.35rem 0.75rem;
+    border-bottom: 1px solid rgba(246, 247, 243, 0.14);
+    transition: background-color 0.2s ease;
+}
+
+.ys-tt-dark-row:hover {
+    background-color: rgba(246, 247, 243, 0.05);
+}
+
+.ys-tt-dark-time {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ys-canvas);
+}
+
+.ys-tt-dark-date {
+    font-size: 0.8rem;
+    color: #C5D0C7;
+    margin-top: 0.2rem;
+}
+
+.ys-tt-dark-name {
+    font-family: var(--ys-font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ys-canvas);
+}
+
+.ys-tt-dark-meta {
+    font-size: 0.85rem;
+    color: #C5D0C7;
+    margin-top: 0.2rem;
+}
+
+.ys-meta-sep {
+    margin: 0 0.4rem;
+    opacity: 0.55;
+}
+
+.ys-tt-dark-room {
+    font-size: 0.86rem;
+    color: #C5D0C7;
+}
+
+.ys-dark-status {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--ys-radius-sm);
+    background: #29372D;
+    color: #D8E4DA;
+    border: 1px solid rgba(216, 228, 218, 0.22);
+    white-space: nowrap;
+}
+
+.ys-dark-status.is-waitlist {
+    background: #3A3222;
+    color: #F2DFB6;
+    border-color: rgba(242, 223, 182, 0.3);
+}
+
+.ys-btn-forest-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.55rem 1.3rem;
+    border-radius: var(--ys-radius-pill);
+    background: var(--ys-canvas);
+    color: var(--ys-ink) !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ys-btn-forest-action:hover {
+    background: #FFFFFF;
+    color: var(--ys-ink) !important;
+}
+
+.ys-btn-forest-action:active {
+    transform: scale(0.98);
+}
+
+.ys-empty-dark {
+    padding: 2.25rem;
+    border: 1px solid rgba(246, 247, 243, 0.2);
+    border-radius: var(--ys-radius-md);
+    color: #C5D0C7;
+}
+
 .ys-timetable {
     border-top: 1px solid var(--ys-hairline-strong);
 }
@@ -600,60 +833,124 @@ html {
     display: inline-block;
     font-size: 0.78rem;
     font-weight: 500;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.68rem;
     border-radius: var(--ys-radius-sm);
     background: var(--ys-sage-tint);
     color: var(--ys-ink);
 }
 
 .ys-slot-tag.is-waitlist {
-    background: rgba(168, 128, 68, 0.14);
+    background: rgba(168, 128, 68, 0.16);
     color: #5E431A;
 }
 
 /* ==========================================================================
-   6. MINIMALIST CLASS PASS GRID (Clean Architectural Borders, Aligned Baselines)
+   6. CLASS PASS LEDGER (Structured Pricing, Clear Spec Rows, Touch-Ready)
    ========================================================================== */
+.ys-passes-header {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 1.5rem 3rem;
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.ys-passes-header .ys-section-sub {
+    margin-top: 0;
+}
+
 .ys-pass-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
 }
 
 .ys-pass-item {
     background: var(--ys-surface);
-    border: 1px solid var(--ys-hairline);
+    border: 1px solid rgba(30, 40, 33, 0.15);
     border-radius: var(--ys-radius-md);
     padding: 2rem 1.75rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transition: border-color 0.2s ease;
+    min-width: 0;
 }
 
 .ys-pass-item:hover {
     border-color: var(--ys-sage);
 }
 
+.ys-pass-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+}
+
 .ys-pass-credits {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--ys-sage);
-    margin-bottom: 0.5rem;
+}
+
+.ys-pass-validity {
+    font-size: 0.8rem;
+    color: var(--ys-ink-secondary);
 }
 
 .ys-pass-name {
     font-family: var(--ys-font-display);
-    font-size: 1.65rem;
-    margin: 0 0 0.75rem;
-    line-height: 1.15;
+    font-size: 1.75rem;
+    margin: 0 0 1rem;
+    line-height: 1.12;
+}
+
+.ys-pass-price-block {
+    margin-bottom: 1.35rem;
 }
 
 .ys-pass-price {
-    font-size: 1.5rem;
+    font-size: 1.55rem;
     font-weight: 600;
     color: var(--ys-ink);
-    margin-bottom: 1.25rem;
+    line-height: 1.2;
+}
+
+.ys-pass-unit {
+    font-size: 0.82rem;
+    color: var(--ys-ink-secondary);
+    margin-top: 0.25rem;
+}
+
+.ys-pass-specs {
+    margin: 0 0 1.75rem;
+    padding: 0;
+    border-top: 1px solid var(--ys-hairline);
+}
+
+.ys-spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.68rem 0;
+    border-bottom: 1px solid var(--ys-hairline);
+    font-size: 0.85rem;
+}
+
+.ys-spec-row dt {
+    font-weight: 400;
+    color: var(--ys-ink-secondary);
+    margin: 0;
+}
+
+.ys-spec-row dd {
+    font-weight: 500;
+    color: var(--ys-ink);
+    margin: 0;
+    text-align: right;
 }
 
 .ys-pass-meta {
@@ -668,37 +965,71 @@ html {
     color: var(--ys-ink-secondary);
 }
 
+.ys-btn-touch {
+    min-height: 46px;
+}
+
+.ys-empty-box {
+    padding: 2.25rem;
+    background: var(--ys-surface);
+    border: 1px solid var(--ys-hairline);
+    border-radius: var(--ys-radius-md);
+}
+
 /* ==========================================================================
-   7. QUIET INSTRUCTOR INDEX
+   7. GROUNDED INSTRUCTOR ROSTER
    ========================================================================== */
 .ys-instructor-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.25rem 2rem;
-    border-top: 1px solid var(--ys-hairline);
-    padding-top: 1.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.25rem;
 }
 
 .ys-instructor-item {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.95rem;
+    background: var(--ys-surface);
+    border: 1px solid var(--ys-hairline);
+    border-radius: var(--ys-radius-md);
+    padding: 1rem 1.15rem;
+}
+
+.ys-avatar-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--ys-hairline);
 }
 
 .ys-avatar-sq {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     border-radius: 10px;
-    background: var(--ys-sage-tint);
-    border: 1px solid var(--ys-hairline);
+    background: #E9EFE8;
+    border: 1px solid rgba(30, 40, 33, 0.14);
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--ys-font-display);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 600;
-    color: var(--ys-sage);
+    color: var(--ys-ink);
     flex-shrink: 0;
+}
+
+.ys-inst-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ys-ink);
+}
+
+.ys-inst-role {
+    font-size: 0.82rem;
+    color: var(--ys-ink-secondary);
+    margin-top: 0.15rem;
 }
 
 /* ==========================================================================
@@ -802,6 +1133,44 @@ html {
     border-bottom: 1px solid var(--ys-hairline);
 }
 
+.ys-footer-brand {
+    font-family: var(--ys-font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--ys-ink);
+    margin-bottom: 0.4rem;
+}
+
+.ys-footer-desc {
+    max-width: 42ch;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.ys-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    align-items: center;
+}
+
+.ys-footer-link {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ys-ink) !important;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ys-footer-link:hover {
+    color: var(--ys-sage) !important;
+    border-bottom-color: var(--ys-sage);
+}
+
 .ys-footer-bottom {
     display: flex;
     flex-wrap: wrap;
@@ -820,8 +1189,27 @@ html {
 }
 
 /* ==========================================================================
-   10. RESPONSIVE BREAKPOINTS (375px / 768px / 1440px)
+   10. 3-STATE RESPONSIVE REFLOW (Desktop > 1024px / Tablet / Mobile <= 640px)
    ========================================================================== */
+@media (max-width: 1024px) {
+    .ys-pass-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ys-passes-header {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .ys-tt-dark-row {
+        grid-template-columns: 130px 1.3fr 1fr auto;
+    }
+
+    .ys-tt-dark-room {
+        display: none;
+    }
+}
+
 @media (max-width: 991px) {
     .ys-header-inner {
         grid-template-columns: 1fr auto;
@@ -854,6 +1242,12 @@ html {
 }
 
 @media (max-width: 640px) {
+    .ys-section,
+    .ys-section-studio,
+    .ys-section-passes {
+        padding: 2.75rem 0;
+    }
+
     .ys-header-inner {
         min-height: 64px;
         padding-top: 0.5rem;
@@ -875,8 +1269,48 @@ html {
         gap: 1.5rem;
     }
 
+    .ys-studio-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .ys-fact-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--ys-hairline);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+
+    .ys-fact-cell:last-child {
+        border-bottom: none;
+    }
+
+    .ys-tt-dark-row {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+        padding: 1.25rem 0;
+    }
+
+    .ys-tt-dark-room {
+        display: block;
+    }
+
+    .ys-btn-forest-action {
+        width: 100%;
+    }
+
+    .ys-pass-grid {
+        grid-template-columns: 1fr;
+    }
+
     .ys-timetable-row {
         grid-template-columns: 1fr;
+    }
+
+    .ys-btn-primary,
+    .ys-btn-outline,
+    .ys-text-link {
+        min-height: 44px;
     }
 }
 
@@ -1024,5 +1458,681 @@ html {
     .ys-form-row,
     .ys-check-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   12. SCHEDULE PAGE (/classes) — ANTISLOP DAY-GROUPED LEDGER & FILTER BAR
+   ========================================================================== */
+.ys-subhero-forest {
+    background-color: var(--ys-ink);
+    color: var(--ys-canvas);
+    padding: clamp(2.75rem, 5vw, 4.25rem) 0;
+}
+
+.ys-subhero-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+}
+
+.ys-subhero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-top: 0.5rem;
+}
+
+.ys-substat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    border-left: 1px solid rgba(246, 247, 243, 0.22);
+    padding-left: 1.25rem;
+}
+
+.ys-substat-val {
+    font-family: var(--ys-font-display);
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--ys-canvas);
+}
+
+.ys-substat-label {
+    font-size: 0.8rem;
+    color: #C5D0C7;
+}
+
+.ys-schedule-body {
+    padding: clamp(2.25rem, 4.5vw, 3.75rem) 0 clamp(4rem, 7vw, 6rem);
+}
+
+.ys-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid var(--ys-hairline-strong);
+}
+
+.ys-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+}
+
+.ys-filter-caption {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ys-ink-secondary);
+}
+
+.ys-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ys-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.42rem 0.95rem;
+    border-radius: var(--ys-radius-pill);
+    border: 1px solid var(--ys-hairline-strong);
+    background: var(--ys-surface);
+    color: var(--ys-ink) !important;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.ys-filter-chip:hover {
+    border-color: var(--ys-sage);
+    background: #E9EFE8;
+}
+
+.ys-filter-chip.is-selected {
+    background: var(--ys-sage);
+    border-color: var(--ys-sage);
+    color: #FFFFFF !important;
+}
+
+.ys-day-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.ys-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.ys-day-title {
+    font-family: var(--ys-font-display);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    margin: 0;
+    color: var(--ys-ink);
+}
+
+.ys-day-count {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ys-ink-secondary);
+}
+
+.ys-schedule-ledger {
+    background: var(--ys-surface);
+    border: 1px solid var(--ys-hairline);
+    border-radius: var(--ys-radius-md);
+    overflow: hidden;
+}
+
+.ys-sched-row {
+    display: grid;
+    grid-template-columns: 110px 1.6fr 0.9fr 165px auto;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--ys-hairline);
+    transition: background-color 0.2s ease;
+}
+
+.ys-sched-row:last-child {
+    border-bottom: none;
+}
+
+.ys-sched-row:hover {
+    background-color: #FAFBF8;
+}
+
+.ys-sched-hour {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ys-ink);
+    line-height: 1.15;
+}
+
+.ys-sched-dur {
+    font-size: 0.8rem;
+    color: var(--ys-ink-secondary);
+    margin-top: 0.2rem;
+}
+
+.ys-sched-title {
+    font-family: var(--ys-font-display);
+    font-size: 1.48rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ys-ink);
+}
+
+.ys-sched-meta {
+    font-size: 0.85rem;
+    color: var(--ys-ink-secondary);
+    margin-top: 0.2rem;
+}
+
+.ys-sched-room {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ys-ink);
+}
+
+.ys-sched-cap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.ys-cap-text {
+    font-size: 0.82rem;
+    color: var(--ys-ink-secondary);
+}
+
+.ys-cap-text strong {
+    color: var(--ys-ink);
+}
+
+.ys-cap-track {
+    width: 100%;
+    height: 6px;
+    background: #DCE4DC;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.ys-cap-fill {
+    height: 100%;
+    background: var(--ys-sage);
+    border-radius: 999px;
+}
+
+.ys-cap-fill.is-full {
+    background: #8B6930;
+}
+
+.ys-btn-sched {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--ys-radius-pill);
+    background-color: var(--ys-sage);
+    color: #FFFFFF !important;
+    border: 1px solid var(--ys-sage);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ys-btn-sched:hover {
+    background-color: var(--ys-sage-hover);
+    border-color: var(--ys-sage-hover);
+    color: #FFFFFF !important;
+}
+
+.ys-btn-sched:active {
+    transform: scale(0.98);
+}
+
+.ys-btn-sched.is-waitlist {
+    background-color: #FFFFFF;
+    color: #5E431A !important;
+    border-color: rgba(94, 67, 26, 0.45);
+}
+
+.ys-btn-sched.is-waitlist:hover {
+    background-color: #F5ECDA;
+}
+
+.ys-booked-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.45rem 1rem;
+    border-radius: var(--ys-radius-pill);
+    background: #E9EFE8;
+    border: 1px solid rgba(66, 85, 71, 0.35);
+    color: #1E2821 !important;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .ys-sched-row {
+        grid-template-columns: 95px 1.4fr 150px auto;
+        padding: 1.15rem 1.25rem;
+    }
+
+    .ys-sched-room {
+        grid-column: 2;
+        font-size: 0.82rem;
+        color: var(--ys-ink-secondary);
+    }
+}
+
+@media (max-width: 640px) {
+    .ys-subhero-stats {
+        gap: 1.25rem;
+    }
+
+    .ys-substat {
+        padding-left: 0.9rem;
+    }
+
+    .ys-filter-chip {
+        min-height: 44px;
+    }
+
+    .ys-sched-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        padding: 1.15rem 1rem;
+    }
+
+    .ys-sched-room {
+        grid-column: 1;
+    }
+
+    .ys-btn-sched,
+    .ys-booked-pill {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   13. PORTAL MEMBER REDESIGN (/my/yoga) — ANTISLOP LEDGERS & INLINE CANCEL
+   ========================================================================== */
+.ys-alert-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: var(--ys-sage);
+    color: #FFFFFF;
+}
+
+.ys-alert-badge.is-err {
+    background: #8B2626;
+}
+
+.ys-pass-ledger {
+    display: flex;
+    flex-direction: column;
+}
+
+.ys-pass-ledger-row {
+    display: grid;
+    grid-template-columns: 1.5fr auto auto;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--ys-hairline);
+}
+
+.ys-pass-ledger-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ys-pass-ledger-credits {
+    font-size: 0.9rem;
+    color: var(--ys-ink);
+    white-space: nowrap;
+}
+
+.ys-pass-ledger-credits strong {
+    color: var(--ys-sage);
+}
+
+.ys-qr-panel {
+    background: #E9EFE8;
+    border: 1px solid rgba(30, 40, 33, 0.14);
+    border-radius: var(--ys-radius-md);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.ys-qr-box {
+    background: #FFFFFF;
+    padding: 0.75rem;
+    border-radius: 14px;
+    border: 1px solid var(--ys-hairline);
+    margin-bottom: 0.9rem;
+}
+
+.ys-booking-row {
+    display: grid;
+    grid-template-columns: 175px 1.5fr auto auto;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid var(--ys-hairline);
+}
+
+.ys-booking-row:last-child {
+    border-bottom: none;
+}
+
+.ys-cancel-details {
+    position: relative;
+}
+
+.ys-btn-cancel-trigger {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--ys-radius-pill);
+    border: 1px solid rgba(139, 38, 38, 0.35);
+    color: #7A2323;
+    background: #FFFFFF;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ys-btn-cancel-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.ys-btn-cancel-trigger:hover {
+    background: #FBF1F1;
+    border-color: #8B2626;
+}
+
+.ys-cancel-popover {
+    margin-top: 0.65rem;
+    padding: 0.85rem;
+    background: #FBF1F1;
+    border: 1px solid rgba(139, 38, 38, 0.28);
+    border-radius: var(--ys-radius-sm);
+    max-width: 240px;
+}
+
+.ys-btn-danger-solid {
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    border: none;
+    border-radius: var(--ys-radius-pill);
+    background: #8B2626;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ys-btn-danger-solid:hover {
+    background: #6F1B1B;
+}
+
+@media (max-width: 900px) {
+    .ys-booking-row {
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem 1rem;
+        padding: 1.15rem 1.25rem;
+    }
+
+    .ys-booking-action {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .ys-pass-ledger-row {
+        grid-template-columns: 1fr auto;
+    }
+
+    .ys-pass-ledger-status {
+        grid-column: 1 / -1;
+    }
+
+    .ys-booking-row {
+        grid-template-columns: 1fr;
+        padding: 1.1rem 1rem;
+    }
+
+    .ys-btn-cancel-trigger {
+        width: 100%;
+    }
+
+    .ys-cancel-popover {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================================================
+   15. PACKAGES PAGE (/packages: Drop-in Strip, Balanced Grid, Policy Ledger)
+   ========================================================================== */
+.ys-subhero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+}
+
+.ys-dropin-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ys-dropin-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    background: var(--ys-surface);
+    border: 1px solid rgba(30, 40, 33, 0.15);
+    border-radius: var(--ys-radius-md);
+    padding: 1.5rem 1.75rem;
+    transition: border-color 0.2s ease;
+}
+
+.ys-dropin-bar:hover {
+    border-color: var(--ys-sage);
+}
+
+.ys-dropin-info {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.ys-dropin-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ys-sage);
+    margin-bottom: 0.25rem;
+}
+
+.ys-dropin-title {
+    font-family: var(--ys-font-display);
+    font-size: 1.45rem;
+    margin: 0 0 0.35rem;
+    line-height: 1.15;
+    color: var(--ys-ink);
+}
+
+.ys-dropin-meta {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ys-ink-secondary);
+}
+
+.ys-dropin-cta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.ys-dropin-price-wrap {
+    text-align: right;
+}
+
+.ys-dropin-price {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ys-ink);
+    line-height: 1.15;
+}
+
+.ys-dropin-unit {
+    font-size: 0.78rem;
+    color: var(--ys-ink-secondary);
+    margin-top: 0.15rem;
+}
+
+.ys-pass-grid.is-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ys-pass-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.ys-savings-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--ys-radius-pill);
+    background: #E9EFE8;
+    color: #425547;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ys-policy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--ys-hairline);
+}
+
+.ys-policy-cell {
+    padding: 1.65rem 1.75rem 1.65rem 0;
+    border-bottom: 1px solid var(--ys-hairline);
+}
+
+.ys-policy-cell:nth-child(even) {
+    padding-left: 1.75rem;
+    padding-right: 0;
+    border-left: 1px solid var(--ys-hairline);
+}
+
+.ys-policy-title {
+    font-family: var(--ys-font-display);
+    font-size: 1.18rem;
+    margin: 0 0 0.45rem;
+    color: var(--ys-ink);
+    line-height: 1.25;
+}
+
+.ys-policy-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ys-ink-secondary);
+}
+
+@media (max-width: 1024px) {
+    .ys-pass-grid.is-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ys-policy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ys-policy-cell,
+    .ys-policy-cell:nth-child(even) {
+        padding: 1.25rem 0;
+        border-left: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .ys-pass-grid.is-two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .ys-dropin-bar {
+        padding: 1.25rem;
+        gap: 1rem;
+    }
+
+    .ys-dropin-cta {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .ys-dropin-price-wrap {
+        text-align: left;
+    }
+
+    .ys-dropin-cta .ys-btn-outline {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ys-dropin-bar {
+        transition: none;
     }
 }

@@ -89,6 +89,12 @@ class YogaClassBooking(models.Model):
     pregnancy = fields.Boolean(related="partner_id.yoga_pregnancy")
     reminder_24h_sent = fields.Boolean(default=False, copy=False)
     reminder_2h_sent = fields.Boolean(default=False, copy=False)
+    recognition_move_id = fields.Many2one(
+        comodel_name="account.move",
+        string="Jurnal Pengakuan Pendapatan",
+        readonly=True,
+        copy=False,
+    )
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -187,11 +193,13 @@ class YogaClassBooking(models.Model):
             if rec.session_id.state in ("draft", "cancelled", "completed"):
                 raise UserError(_("Check-in tidak diizinkan untuk sesi berstatus %s.") % rec.session_id.state)
 
+            rec_move = False
             if rec.pass_id:
-                rec.pass_id.consume_reserved_credit()
+                rec_move = rec.pass_id.consume_reserved_credit(booking_ref=rec.name)
             rec.write({
                 "state": "attended",
                 "checkin_datetime": now,
+                "recognition_move_id": rec_move.id if rec_move else False,
             })
             rec.message_post(body=_("Member melakukan Check-in dan hadir di kelas."))
             if rec.pass_id and 0 < rec.pass_id.remaining_credits <= 2:
@@ -239,7 +247,9 @@ class YogaClassBooking(models.Model):
                 )
             else:
                 if rec.pass_id:
-                    rec.pass_id.consume_reserved_credit()
+                    rec_move = rec.pass_id.consume_reserved_credit(booking_ref=rec.name)
+                    if rec_move:
+                        rec.recognition_move_id = rec_move.id
                 rec.state = "late_cancelled"
                 rec.message_post(
                     body=_("Late Cancellation (< %.1f jam sebelum kelas). 1 kuota sesi hangus.") % window_hours
@@ -262,6 +272,13 @@ class YogaClassBooking(models.Model):
                 rec.pass_id.used_credits -= 1
                 if rec.pass_id.state == "depleted" and rec.pass_id.remaining_credits > 0:
                     rec.pass_id.state = "active"
+                if rec.recognition_move_id:
+                    rev_label = _("Pembalikan Pengakuan Pendapatan (Override) - %s") % rec.name
+                    rec.pass_id._create_deferred_recognition_entry(
+                        rec.pass_id.price_per_credit,
+                        label=rev_label,
+                        is_reversal=True,
+                    )
             rec.state = "cancelled"
             rec.message_post(
                 body=_("Override Penalty oleh %s: Status diubah ke Cancelled dan 1 kuota dikembalikan ke Pass.")

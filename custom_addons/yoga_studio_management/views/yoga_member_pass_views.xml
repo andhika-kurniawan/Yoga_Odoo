@@ -36,6 +36,10 @@
                     <button name="%(action_yoga_freeze_pass_wizard)d" string="Cuti / Freeze Pass" type="action" class="btn-warning"
                             invisible="state != 'active'" context="{'default_pass_id': id}"/>
                     <button name="action_unfreeze" string="Batal Cuti / Unfreeze" type="object" class="btn-info" invisible="state != 'frozen'"/>
+                    <button name="action_expire_with_breakage" string="Tutup Kedaluwarsa &amp; Akui Breakage" type="object"
+                            class="btn-secondary" groups="yoga_studio_management.group_yoga_finance,yoga_studio_management.group_yoga_manager"
+                            invisible="state not in ('active', 'frozen')"
+                            confirm="Menutup paket sebagai Expired akan mengakui sisa kuota sebagai Breakage Revenue. Lanjutkan?"/>
                     <button name="action_cancel" string="Batalkan Paket" type="object" class="btn-secondary" invisible="state in ('cancelled', 'expired', 'depleted')"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,active,depleted,expired"/>
                 </header>
@@ -91,6 +95,18 @@
                                     <field name="pos_order_line_id"/>
                                 </group>
                             </group>
+                        </page>
+                        <page string="Jurnal Akuntansi (Deferred)" name="deferred_journals">
+                            <field name="revenue_move_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="ref"/>
+                                    <field name="journal_id"/>
+                                    <field name="amount_total_signed" string="Nominal"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>

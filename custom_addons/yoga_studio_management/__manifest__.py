@@ -1,15 +1,15 @@
 {
     "name": "Yoga Studio Management",
-    "version": "18.0.5.4.0",
+    "version": "18.0.6.6.0",
     "category": "Services/Wellness",
-    "summary": "Integrated ERP for Yoga Studio: Class Pass Wallet (FEFO), POS/Invoice Auto-Pass, Portal Booking, Check-in & Commission",
+    "summary": "Integrated ERP for Yoga Studio: Class Pass Wallet (FEFO), Online QRIS Checkout, POS/Invoice Auto-Pass, Portal Booking & Commission",
     "description": """
         Custom module implementing Yoga Studio ERP based on PRD v1.0:
         - Sprint 1: Master Studio Rooms, Class Types, Member 360° Health & Waiver Profile, RBAC Security.
         - Sprint 2: Class Pass Wallet Engine, FEFO Credit Consumption, Freeze Pass Wizard, Product Template Config.
         - Sprint 3: Class Scheduling, Conflict Detection, Recurring Generator, Booking & Waitlist Engine, Front Desk Check-in Console.
         - Sprint 4: 3-Tier Instructor Commission & Payout Engine, PDF Payslip Report, WhatsApp Automated Triggers (WA-01..07), Cron Jobs & BI Pivot/Graph Views.
-        - Fase 2: Auto-generate Member Pass on POS & Invoice Payment, Deferred Revenue Valuation & Liability BI, Minimalist Website, Self-Service Portal Auth (/yoga/login & /yoga/register) & Member Portal (/my/yoga).
+        - Fase 2: Auto-generate Member Pass on POS & Invoice Payment, Online Checkout & QRIS Payment (Midtrans/Xendit + Sandbox Simulator), Deferred Revenue Valuation & Liability BI, Minimalist Website, Self-Service Auth & Member Portal (/my/yoga).
     """,
     "author": "Yoga Studio ERP Team",
     "website": "https://localhost:8069",
@@ -44,8 +44,10 @@
         "views/yoga_class_booking_views.xml",
         "views/yoga_instructor_commission_views.xml",
         "views/yoga_whatsapp_views.xml",
+        "views/yoga_payment_transaction_views.xml",
         "views/yoga_website_templates.xml",
         "views/yoga_auth_templates.xml",
+        "views/yoga_checkout_templates.xml",
         "views/yoga_portal_templates.xml",
         "views/res_partner_views.xml",
         "views/hr_employee_views.xml",

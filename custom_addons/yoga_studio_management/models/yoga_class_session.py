@@ -303,7 +303,9 @@ class YogaClassSession(models.Model):
             no_show_bookings = rec.booking_ids.filtered(lambda b: b.state == "booked")
             for b in no_show_bookings:
                 if b.pass_id:
-                    b.pass_id.consume_reserved_credit()
+                    rec_move = b.pass_id.consume_reserved_credit(booking_ref=b.name)
+                    if rec_move:
+                        b.recognition_move_id = rec_move.id
                 b.state = "no_show"
                 b.message_post(body=_("Otomatis ditandai No-Show saat sesi ditutup; 1 kuota sesi hangus."))
 

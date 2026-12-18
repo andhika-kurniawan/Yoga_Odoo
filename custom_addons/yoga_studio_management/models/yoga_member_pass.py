@@ -53,7 +53,7 @@ class YogaMemberPass(models.Model):
     )
     validity_days = fields.Integer(
         string="Masa Aktif (Hari)",
-        default=60,
+        default=0,
         required=True,
     )
     expiry_date = fields.Date(
@@ -65,7 +65,7 @@ class YogaMemberPass(models.Model):
     total_credits = fields.Integer(
         string="Total Kuota Sesi",
         required=True,
-        default=10,
+        default=0,
         tracking=True,
     )
     reserved_credits = fields.Integer(
@@ -155,23 +155,51 @@ class YogaMemberPass(models.Model):
         copy=False,
         ondelete="set null",
     )
+    revenue_move_ids = fields.One2many(
+        comodel_name="account.move",
+        inverse_name="yoga_pass_id",
+        string="Jurnal Akuntansi (Deferred)",
+        readonly=True,
+    )
+
+    @api.onchange("product_id")
+    def _onchange_product_id(self):
+        if not self.product_id:
+            return
+        tmpl = self.product_id.product_tmpl_id
+        self.total_credits = tmpl.session_credits or 1
+        self.validity_days = tmpl.validity_days or 30
+        self.allowed_class_type_ids = [(6, 0, tmpl.allowed_class_type_ids.ids)]
+        self.purchase_price = self.product_id.lst_price
+        if not self.start_date:
+            self.start_date = fields.Date.context_today(self)
+        if self.start_date and self.validity_days:
+            self.expiry_date = self.start_date + timedelta(days=self.validity_days)
+
+    @api.onchange("start_date", "validity_days")
+    def _onchange_dates(self):
+        if self.start_date and self.validity_days and self.validity_days > 0:
+            self.expiry_date = self.start_date + timedelta(days=self.validity_days)
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get("name", _("New")) == _("New"):
                 vals["name"] = self.env["ir.sequence"].next_by_code("yoga.member.pass") or _("New")
-            # Auto set initial values from product if not provided
+            # Auto set initial values from product if not provided or zero
             if vals.get("product_id"):
                 product = self.env["product.product"].browse(vals["product_id"])
-                if not vals.get("total_credits") and product.session_credits:
-                    vals["total_credits"] = product.session_credits
-                if not vals.get("validity_days") and product.validity_days:
-                    vals["validity_days"] = product.validity_days
-                if not vals.get("allowed_class_type_ids") and product.allowed_class_type_ids:
-                    vals["allowed_class_type_ids"] = [(6, 0, product.allowed_class_type_ids.ids)]
+                tmpl = product.product_tmpl_id
+                if not vals.get("total_credits") or vals["total_credits"] <= 0:
+                    vals["total_credits"] = tmpl.session_credits or 1
+                if not vals.get("validity_days") or vals["validity_days"] <= 0:
+                    vals["validity_days"] = tmpl.validity_days or 30
+                if not vals.get("allowed_class_type_ids") and tmpl.allowed_class_type_ids:
+                    vals["allowed_class_type_ids"] = [(6, 0, tmpl.allowed_class_type_ids.ids)]
                 if not vals.get("purchase_price") and product.lst_price:
                     vals["purchase_price"] = product.lst_price
+                if not vals.get("start_date"):
+                    vals["start_date"] = fields.Date.context_today(self)
                 if not vals.get("expiry_date") and vals.get("start_date") and vals.get("validity_days"):
                     start = fields.Date.to_date(vals["start_date"])
                     vals["expiry_date"] = start + timedelta(days=vals["validity_days"])
@@ -285,19 +313,117 @@ class YogaMemberPass(models.Model):
         if self.reserved_credits > 0:
             self.reserved_credits -= 1
 
-    def consume_reserved_credit(self):
+    def consume_reserved_credit(self, booking_ref=None):
         self.ensure_one()
         if self.reserved_credits > 0:
             self.reserved_credits -= 1
         self.used_credits += 1
+        label = _("Pengakuan Pendapatan Sesi - %s (%s)") % (self.name, booking_ref or _("Kehadiran/Hangus"))
+        return self._create_deferred_recognition_entry(self.price_per_credit, label=label)
+
+    # =========================================================================
+    # DEFERRED REVENUE ACCOUNTING AUTOMATION (PRD 3.2.E.2 & FASE 2)
+    # =========================================================================
+    def _get_deferred_revenue_config(self):
+        params = self.env["ir.config_parameter"].sudo()
+        enabled = params.get_param("yoga_studio_management.deferred_revenue_enabled", "False") == "True"
+        if not enabled:
+            return None
+
+        def _get_rec(model_name, key):
+            val = params.get_param(key)
+            if val and str(val).isdigit():
+                rec = self.env[model_name].sudo().browse(int(val))
+                if rec.exists():
+                    return rec
+            return self.env[model_name].browse()
+
+        journal = _get_rec("account.journal", "yoga_studio_management.deferred_journal_id")
+        if not journal:
+            journal = self.env["account.journal"].sudo().search(
+                [("company_id", "=", self.company_id.id), ("type", "=", "general")], limit=1
+            )
+        liability_acc = _get_rec("account.account", "yoga_studio_management.deferred_liability_account_id")
+        earned_acc = _get_rec("account.account", "yoga_studio_management.earned_revenue_account_id")
+        breakage_acc = _get_rec("account.account", "yoga_studio_management.breakage_revenue_account_id") or earned_acc
+        clearing_acc = _get_rec("account.account", "yoga_studio_management.qris_clearing_account_id")
+
+        return {
+            "journal": journal,
+            "liability_acc": liability_acc,
+            "earned_acc": earned_acc,
+            "breakage_acc": breakage_acc,
+            "clearing_acc": clearing_acc,
+        }
+
+    def _create_deferred_recognition_entry(self, amount, label, is_breakage=False, is_reversal=False):
+        self.ensure_one()
+        if not amount or amount <= 0:
+            return self.env["account.move"]
+        cfg = self._get_deferred_revenue_config()
+        if not cfg:
+            return self.env["account.move"]
+
+        journal = cfg["journal"]
+        liability_acc = cfg["liability_acc"]
+        revenue_acc = cfg["breakage_acc"] if is_breakage else cfg["earned_acc"]
+        if not (journal and liability_acc and revenue_acc):
+            return self.env["account.move"]
+
+        debit_acc = revenue_acc if is_reversal else liability_acc
+        credit_acc = liability_acc if is_reversal else revenue_acc
+        today = fields.Date.context_today(self)
+
+        move = self.env["account.move"].sudo().create({
+            "move_type": "entry",
+            "journal_id": journal.id,
+            "date": today,
+            "ref": label,
+            "yoga_pass_id": self.id,
+            "line_ids": [
+                (0, 0, {
+                    "account_id": debit_acc.id,
+                    "partner_id": self.partner_id.id,
+                    "name": label,
+                    "debit": amount,
+                    "credit": 0.0,
+                }),
+                (0, 0, {
+                    "account_id": credit_acc.id,
+                    "partner_id": self.partner_id.id,
+                    "name": label,
+                    "debit": 0.0,
+                    "credit": amount,
+                }),
+            ],
+        })
+        move.action_post()
+        return move
+
+    def action_expire_with_breakage(self):
+        """Menandai paket kedaluwarsa & mengakui sisa kuota hangus sebagai Breakage Revenue."""
+        for rec in self:
+            if rec.state not in ("active", "frozen"):
+                continue
+            breakage_val = rec.unredeemed_value
+            rec.state = "expired"
+            if breakage_val > 0:
+                label = _("Pengakuan Breakage Kuota Kedaluwarsa - %s (%s sesi)") % (rec.name, rec.remaining_credits)
+                move = rec._create_deferred_recognition_entry(breakage_val, label=label, is_breakage=True)
+                if move:
+                    rec.message_post(
+                        body=_("Paket kedaluwarsa. Jurnal Breakage Revenue %s telah diposting.") % move.name
+                    )
 
     @api.model
     def _cron_check_pass_expiry(self):
         """
         Cron harian (09:00):
-        1. Menandai paket aktif yang melewati expiry_date menjadi 'expired'.
-        2. Mengirim pengingat WhatsApp WA-06 (H-7 dan H-3 sebelum kedaluwarsa).
+        1. Auto-aktivasi pass 'first_booking' setelah 14 hari sejak pembelian.
+        2. Menandai paket aktif yang melewati expiry_date menjadi 'expired' + posting Breakage Revenue.
+        3. Mengirim pengingat WhatsApp WA-06 (H-7 dan H-3 sebelum kedaluwarsa).
         """
+        today = fields.Date.context_today(self)
         # Auto-aktivasi pass 'first_booking' yang sudah melebihi batas 14 hari sejak pembelian (PRD 3.2.B.1)
         cutoff_14d = fields.Datetime.now() - timedelta(days=14)
         stale_draft_passes = self.search([
@@ -311,13 +437,12 @@ class YogaMemberPass(models.Model):
             dp.action_activate()
             dp.message_post(body=_("Diaktifkan otomatis karena melewati batas maksimal aktivasi 14 hari sejak pembelian."))
 
-        today = fields.Date.context_today(self)
         expired_passes = self.search([
             ("state", "=", "active"),
             ("expiry_date", "<", today),
         ])
         for p in expired_passes:
-            p.state = "expired"
+            p.action_expire_with_breakage()
             p.message_post(body=_("Paket otomatis berstatus Expired karena melewati tanggal %s.") % p.expiry_date)
 
         # WA-06 H-7 Warning

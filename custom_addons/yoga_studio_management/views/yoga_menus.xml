@@ -52,6 +52,13 @@
               action="action_yoga_member_pass"
               sequence="30"/>
 
+    <menuitem id="menu_yoga_payment_transactions"
+              name="Transaksi QRIS Online"
+              parent="menu_yoga_studio_root"
+              action="action_yoga_payment_transaction"
+              groups="group_yoga_frontdesk,group_yoga_finance,group_yoga_manager"
+              sequence="35"/>
+
     <!-- Komisi & Payroll Instruktur Menu -->
     <menuitem id="menu_yoga_payroll_root"
               name="Komisi &amp; Payroll"
@@ -123,6 +130,12 @@
               action="action_yoga_commission_line"
               sequence="30"/>
 
+    <menuitem id="menu_yoga_deferred_journals"
+              name="Jurnal Deferred Revenue"
+              parent="menu_yoga_reporting_root"
+              action="action_yoga_deferred_journal_entries"
+              sequence="40"/>
+
     <!-- Configuration Menu -->
     <menuitem id="menu_yoga_configuration"
               name="Konfigurasi"
@@ -153,4 +166,11 @@
               parent="menu_yoga_configuration"
               action="action_yoga_instructors"
               sequence="40"/>
+
+    <menuitem id="menu_yoga_settings"
+              name="Pengaturan Studio (Settings)"
+              parent="menu_yoga_configuration"
+              action="action_yoga_studio_settings"
+              groups="group_yoga_manager"
+              sequence="90"/>
 </odoo>

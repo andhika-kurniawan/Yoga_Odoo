@@ -5,12 +5,23 @@ from odoo import fields, models, _
 class AccountMove(models.Model):
     _inherit = "account.move"
 
+    yoga_pass_id = fields.Many2one(
+        comodel_name="yoga.member.pass",
+        string="Yoga Pass Terkait",
+        readonly=True,
+        copy=False,
+        ondelete="set null",
+        index=True,
+    )
+
     def _compute_payment_state(self):
         res = super()._compute_payment_state()
         self._generate_yoga_passes_from_invoices()
         return res
 
     def _generate_yoga_passes_from_invoices(self):
+        if self.env.context.get("skip_yoga_pass_generation"):
+            return
         YogaPass = self.env["yoga.member.pass"].sudo()
         today = fields.Date.context_today(self)
 
@@ -20,6 +31,7 @@ class AccountMove(models.Model):
                 or move.state != "posted"
                 or move.payment_state not in ("paid", "in_payment")
                 or not move.partner_id
+                or move.yoga_pass_id
             ):
                 continue
             # Hindari duplikasi jika invoice dibuat otomatis dari POS Order

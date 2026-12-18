@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_yoga_payment_transaction_list" model="ir.ui.view">
+        <field name="name">yoga.payment.transaction.list</field>
+        <field name="model">yoga.payment.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Transaksi Pembayaran QRIS"
+                  decoration-success="state == 'paid'"
+                  decoration-info="state == 'pending'"
+                  decoration-muted="state in ('expired', 'cancelled')"
+                  decoration-danger="state == 'failed'">
+                <field name="name"/>
+                <field name="create_date"/>
+                <field name="partner_id"/>
+                <field name="product_tmpl_id"/>
+                <field name="provider"/>
+                <field name="amount" sum="Total Nominal"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="pass_id"/>
+                <field name="invoice_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'paid'"
+                       decoration-info="state == 'pending'"
+                       decoration-danger="state in ('failed', 'expired')"/>
+                <button name="action_simulate_paid" string="Simulasikan Lunas" type="object"
+                        class="btn-primary" icon="fa-check"
+                        invisible="state != 'pending' or provider != 'simulator'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_yoga_payment_transaction_form" model="ir.ui.view">
+        <field name="name">yoga.payment.transaction.form</field>
+        <field name="model">yoga.payment.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Detail Transaksi QRIS">
+                <header>
+                    <button name="action_simulate_paid" string="Simulasikan Pembayaran Lunas" type="object"
+                            class="btn-primary" invisible="state != 'pending' or provider != 'simulator'"/>
+                    <button name="action_mark_paid" string="Konfirmasi Manual Lunas (Manager)" type="object"
+                            class="btn-secondary" groups="yoga_studio_management.group_yoga_manager"
+                            invisible="state != 'pending'"
+                            confirm="Tandai transaksi ini lunas dan terbitkan Class Pass untuk member?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,paid,expired"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Detail Pembeli &amp; Paket">
+                            <field name="partner_id"/>
+                            <field name="product_tmpl_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount"/>
+                            <field name="pass_id"/>
+                            <field name="invoice_id" invisible="not invoice_id"/>
+                            <field name="move_id" invisible="not move_id"/>
+                        </group>
+                        <group string="Gateway &amp; Waktu">
+                            <field name="provider"/>
+                            <field name="external_ref"/>
+                            <field name="expiry_datetime"/>
+                            <field name="paid_datetime"/>
+                            <field name="payment_url" widget="url"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="QRIS Payload &amp; Log Gateway" name="gateway_log">
+                            <group>
+                                <field name="qris_string"/>
+                                <field name="raw_response"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_yoga_payment_transaction_search" model="ir.ui.view">
+        <field name="name">yoga.payment.transaction.search</field>
+        <field name="model">yoga.payment.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Cari Transaksi QRIS">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="external_ref"/>
+                <separator/>
+                <filter name="filter_pending" string="Menunggu Pembayaran" domain="[('state', '=', 'pending')]"/>
+                <filter name="filter_paid" string="Lunas (Paid)" domain="[('state', '=', 'paid')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Provider" name="group_provider" context="{'group_by': 'provider'}"/>
+                    <filter string="Member" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_yoga_payment_transaction" model="ir.actions.act_window">
+        <field name="name">Transaksi QRIS Online</field>
+        <field name="res_model">yoga.payment.transaction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

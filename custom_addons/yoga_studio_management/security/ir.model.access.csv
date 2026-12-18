@@ -32,3 +32,7 @@ access_yoga_wa_template_frontdesk,yoga.wa.template.frontdesk,model_yoga_whatsapp
 access_yoga_wa_template_manager,yoga.wa.template.manager,model_yoga_whatsapp_template,group_yoga_manager,1,1,1,1
 access_yoga_wa_log_frontdesk,yoga.wa.log.frontdesk,model_yoga_whatsapp_log,group_yoga_frontdesk,1,1,1,0
 access_yoga_wa_log_manager,yoga.wa.log.manager,model_yoga_whatsapp_log,group_yoga_manager,1,1,1,1
+access_yoga_payment_txn_user,yoga.payment.transaction.user,model_yoga_payment_transaction,base.group_user,1,0,0,0
+access_yoga_payment_txn_frontdesk,yoga.payment.transaction.frontdesk,model_yoga_payment_transaction,group_yoga_frontdesk,1,1,1,0
+access_yoga_payment_txn_finance,yoga.payment.transaction.finance,model_yoga_payment_transaction,group_yoga_finance,1,1,0,0
+access_yoga_payment_txn_manager,yoga.payment.transaction.manager,model_yoga_payment_transaction,group_yoga_manager,1,1,1,1

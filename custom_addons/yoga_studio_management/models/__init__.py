@@ -11,3 +11,4 @@ from . import yoga_class_session
 from . import yoga_class_booking
 from . import account_move
 from . import pos_order
+from . import yoga_payment_transaction

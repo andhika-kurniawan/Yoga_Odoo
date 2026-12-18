@@ -70,6 +70,7 @@
                             <field name="partner_mobile"/>
                             <field name="partner_phone"/>
                             <field name="pass_id"/>
+                            <field name="recognition_move_id" invisible="not recognition_move_id"/>
                         </group>
                         <group string="Detail Sesi &amp; Kehadiran">
                             <field name="session_id" readonly="id" domain="[('state', 'in', ('open', 'full', 'in_progress'))]"/>
